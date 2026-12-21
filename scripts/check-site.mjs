@@ -28,6 +28,8 @@ for (const dir of ['viewport', 'full']) await mkdir(join(destination, dir), { re
 const browser = await puppeteer.launch();
 try {
   const tab = await browser.newPage();
+  // Repeated viewport checks should each validate a fresh HTTP response.
+  await tab.setCacheEnabled(false);
   await tab.setRequestInterception(true);
   tab.on('request', request => {
     if (new URL(request.url()).origin === base.origin || request.url().startsWith('data:')) {
@@ -43,7 +45,7 @@ try {
   await tab.setJavaScriptEnabled(false);
   async function openPage(path) {
     const response = await tab.goto(new URL(path, base).href);
-    assert(response.ok(), path);
+    assert(response?.ok(), path + ' returned ' + (response ? 'HTTP ' + response.status() : 'no response'));
     await tab.evaluate(async () => {
       await document.fonts.ready;
       for (const image of document.images) {
