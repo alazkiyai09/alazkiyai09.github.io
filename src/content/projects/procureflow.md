@@ -12,7 +12,7 @@ decisionOwner: "Purchasing manager"
 summary: "Supplier A quotes Rp400,000 less for the same order. Only B includes delivery. Which offer should the buyer take to the purchasing manager?"
 homeOrder: 2
 shortLabel: "Simulated purchase"
-homeTeaser: "Freight makes Supplier B cheaper. In a separate ERPNext sandbox test, I retried a failed export and verified that only one draft order remained."
+homeTeaser: "I built a workspace for checking quotes and approving revisions. In an ERPNext sandbox, I retried a failed export and verified that only one draft order remained."
 linkLabel: "Compare the quotes"
 figures:
   - filename: "supplier-quotes.svg"
@@ -25,9 +25,13 @@ figures:
 
 ## What I built
 
-I built a React and TypeScript workspace where a buyer can check extracted terms against the original quote. A second reviewer approves a specific revision. If the buyer changes the price, the old approval covers only the original revision.
+I built a React and TypeScript workspace that keeps each quote beside the terms extracted from it.
 
-FastAPI records the decision in PostgreSQL. Once the buyer confirms, a worker sends a draft order to ERPNext. The export keeps its original reference so a reviewer can trace an interrupted request.
+1. **The buyer** checks the amounts and freight against the original quote.
+2. **A second reviewer** approves a specific revision. FastAPI records the decision in PostgreSQL. If the buyer changes the price, the approval still applies only to the earlier revision.
+3. **The export worker** sends a draft order to ERPNext once the buyer confirms. The original reference lets the team trace an interrupted export.
+
+[Check the ERPNext retry result](#verification)
 
 ## What I’d pilot
 

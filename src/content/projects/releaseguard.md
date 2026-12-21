@@ -12,7 +12,7 @@ decisionOwner: "Release lead"
 summary: "A retailer schedules pickup from the delivery date in its order response. I’d hold this release. The request still succeeds, but the new response has no date for the dispatcher to use."
 homeOrder: 3
 shortLabel: "Simulated dispatch"
-homeTeaser: "A missing date would stop dispatch. In a separate local test, ReleaseGuard caught a change that let buyers approve orders."
+homeTeaser: "I built a tool that runs approved API tests. In a separate local test, it blocked a change that let buyers approve orders."
 linkLabel: "Review the change"
 figures:
   - filename: "release-contract.svg"

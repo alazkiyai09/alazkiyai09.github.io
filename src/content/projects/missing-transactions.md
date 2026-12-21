@@ -22,6 +22,10 @@ figures:
 
 Start by comparing the records on either side of the converter. If several inputs share a single output, check the mapping before changing a fraud rule. In the illustration, A-01, A-02 and A-03 converge into B-01.
 
+**Example customer update**
+
+I traced the lower count to the converter. It combined several transactions into one record. We can check the affected records by hand today. I’d replay a small sample first and share any mismatches before your team decides whether to change a fraud rule.
+
 ## How I’d check a fix
 
 I’d replay a small set of distinct transactions in a test environment, then repeat the test with a valid repeated identifier. I’d compare the expected and actual records under the mapping specification. Matching totals alone could hide two different errors, so I’d check each output against its input.

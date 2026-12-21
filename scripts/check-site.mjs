@@ -14,13 +14,14 @@ assert(['127.0.0.1', 'localhost', '[::1]'].includes(base.hostname), 'Use a local
 const destination = process.argv[3] || '.astro/screenshots';
 const lead = '/projects/missing-transactions/';
 const independent = ['/projects/procureflow/', '/projects/releaseguard/', '/projects/fraudshield-rag/'];
-const pages = ['/', '/experience/', '/about/', '/projects/', lead, ...independent];
+const pages = ['/', '/experience/', '/about/', '/projects/', '/contact/', lead, ...independent];
 const blocked = new Set();
 const failures = new Set();
 const ids = new Map();
 const links = [];
 const figures = new Set();
 const productImages = new Set();
+const profile = JSON.parse(await readFile('src/data/profile.json', 'utf8'));
 const { fraudShield } = JSON.parse(await readFile('src/data/case-data.json', 'utf8'));
 const shortcut = '.intro a[href="#independent"]';
 const stale = /run\.app|live demo|try it\b|swagger|services live|live (?:cloud run )?services|AI Security Researcher|MPhil|40\/40|99[.]9|94[.]5|\+62[\s-]?8/i;
@@ -93,6 +94,17 @@ try {
         assert(alt.length > 30);
         figures.add(src);
       }
+    }
+    if (path === '/' || path === '/contact/') {
+      const availability = path === '/' ? '.intro .eyebrow' : '.opening .standfirst';
+      assert((await tab.$eval(availability, el => el.textContent)).includes(profile.availability), path);
+    }
+    if (path === '/' || path === '/projects/') {
+      const label = await tab.$eval('a[href="/projects/fraudshield-rag/"]', el => el.textContent.trim());
+      assert.equal(label, 'Check the records');
+    }
+    if (path === '/projects/procureflow/') {
+      assert(await tab.$('.case-body #what-i-built ~ p a[href="#verification"]'));
     }
     ids.set(path, new Set(result.ids));
     for (const href of result.links) links.push([path, new URL(href)]);
@@ -202,6 +214,13 @@ try {
     await tab.keyboard.press('Enter');
     assert(await tab.$('main details[open]'), path);
   }
+  await openPage('/projects/procureflow/');
+  await tabTo('.case-body a[href="#verification"]');
+  await Promise.all([tab.waitForNavigation(), tab.keyboard.press('Enter')]);
+  assert(await tab.$eval('#verification h2', el => {
+    const { top, bottom } = el.getBoundingClientRect();
+    return top >= 0 && bottom <= innerHeight;
+  }), 'ERPNext retry result is visible after keyboard navigation');
   await tab.setJavaScriptEnabled(true);
   await tab.goto(base.href, { waitUntil: 'networkidle0' });
   assert.deepEqual([...blocked], []);

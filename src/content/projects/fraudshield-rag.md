@@ -13,8 +13,8 @@ decisionOwner: "Investigating analyst"
 summary: "An analyst needs to decide how many transfers to include in a case summary. I’d qualify the count until the underlying rows support the note."
 homeOrder: 4
 shortLabel: "Public sample"
-homeTeaser: "I checked the CSV by sending account and date. The two matching transfers are 27 minutes apart."
-linkLabel: "Review the answer"
+homeTeaser: "I built a search tool that returns source excerpts for review. In this manual CSV check, I could verify two transfers, 27 minutes apart."
+linkLabel: "Check the records"
 figures:
   - filename: "transfer-timeline.svg"
     caption: "Manual source check. The sample rows are 27 minutes apart."

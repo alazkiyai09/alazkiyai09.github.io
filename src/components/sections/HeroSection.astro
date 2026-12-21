@@ -5,7 +5,7 @@ const [first, second, last] = profile.title.split(/ (?=Implementation|Engineer)/
 <section class="intro">
   <h1>{first} <br />{second} <br /><em>{last}</em></h1>
   <div>
-    <p class="eyebrow">{profile.location}</p>
+    <p class="eyebrow">{profile.location} · <span class="inline-block">{profile.availability}</span></p>
     <p>{profile.intro}</p>
     <p class="link-row">
       <a href="#independent">Selected projects</a>
