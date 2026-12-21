@@ -1,4 +1,4 @@
-name: Verify portfolio release ec8e43b
+name: Verify published portfolio 02f42f4
 on:
   push:
     branches: [portfolio/verify-ec8e43b]
@@ -15,6 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: 02f42f447ef3cd5764c3d48696b45e925c9dd9cb
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
