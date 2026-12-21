@@ -1,149 +1,26 @@
 ---
 import BaseLayout from '../components/layout/BaseLayout.astro';
-import SectionHeader from '../components/ui/SectionHeader.astro';
-
-const title = 'Research - Azka';
-const description = 'Securing federated learning for collaborative fraud detection in emerging financial markets.';
+import Publications from '../components/sections/Publications.astro';
+import { inProgress } from '../data/publications.json';
 ---
-
-<BaseLayout title={title} description={description}>
-  <div class="min-h-screen bg-bg-primary section-padding">
-    <div class="container-custom">
-      <div class="max-w-5xl mx-auto space-y-16">
-        <!-- Hero Section with Research Statement -->
-        <section class="text-center space-y-6">
-          <h1 class="font-display font-bold text-text-primary text-4xl md:text-5xl">
-            Research
-          </h1>
-          <p class="text-text-primary text-xl md:text-2xl font-light max-w-3xl mx-auto leading-relaxed">
-            Securing federated learning for collaborative fraud detection in emerging financial markets.
-          </p>
-        </section>
-
-        <!-- Research Narrative -->
-        <section class="space-y-12">
-          <!-- The Problem -->
-          <div class="glass-card p-8 md:p-10">
-            <h2 class="font-display font-bold text-accent text-2xl mb-6">
-              The Problem
-            </h2>
-            <p class="text-text-muted leading-relaxed">
-              Indonesia's banking sector is rapidly adopting AI for fraud detection, but individual banks can't train effective models alone — fraudsters operate across institutions. Federated learning enables banks to collaboratively train shared models without exposing sensitive customer data. But this distributed training introduces critical vulnerabilities: a compromised participant can poison the shared model, degrading detection across all banks.
-            </p>
-          </div>
-
-          <!-- My Approach -->
-          <div class="glass-card p-8 md:p-10">
-            <h2 class="font-display font-bold text-accent text-2xl mb-6">
-              My Approach
-            </h2>
-            <p class="text-text-muted leading-relaxed mb-4">
-              My research combines cryptographic verification with robust aggregation to secure federated learning against poisoning attacks. SignGuard, my primary contribution, uses ECDSA digital signatures to authenticate model updates, statistical anomaly detection to flag suspicious gradients, and a time-decay reputation system to progressively isolate malicious participants.
-            </p>
-            <p class="text-text-muted leading-relaxed">
-              The framework achieves 94.5% attack detection across four attack types (data poisoning, model poisoning, label flipping, and backdoor injection) while maintaining model accuracy within 0.2% of undefended performance on clean data.
-            </p>
-          </div>
-
-          <!-- Why It Matters -->
-          <div class="glass-card p-8 md:p-10">
-            <h2 class="font-display font-bold text-accent text-2xl mb-6">
-              Why It Matters
-            </h2>
-            <p class="text-text-muted leading-relaxed">
-              As Indonesia's OJK (Financial Services Authority) pushes for greater inter-bank data collaboration, the security of federated systems becomes a regulatory and practical necessity. My work bridges the gap between academic FL security research and the operational realities of Southeast Asian banking infrastructure.
-            </p>
-          </div>
-        </section>
-
-        <!-- Publications -->
-        <section>
-          <SectionHeader
-            label="PUBLICATIONS"
-            title="Publications"
-            description="Peer-reviewed research and working papers"
-          />
-
-          <div class="space-y-6">
-            <div class="glass-card p-6 md:p-8">
-              <h3 class="font-display font-semibold text-text-primary text-lg mb-2">
-                Cryptographic Steganography using CTR DRBG and AES Methods
-              </h3>
-              <p class="text-text-muted text-sm mb-3">
-                Published research in secure information hiding techniques.
-              </p>
-              <div class="flex flex-wrap gap-2">
-                <span class="px-3 py-1 bg-accent/10 text-accent text-xs rounded-full">Steganography</span>
-                <span class="px-3 py-1 bg-accent/10 text-accent text-xs rounded-full">Cryptography</span>
-                <span class="px-3 py-1 bg-accent/10 text-accent text-xs rounded-full">Information Security</span>
-              </div>
-            </div>
-
-            <div class="glass-card p-6 md:p-8 border-l-4 border-accent">
-              <div class="flex items-center gap-2 mb-2">
-                <span class="px-2 py-1 bg-accent/20 text-accent text-xs font-semibold rounded">WORKING PAPER</span>
-              </div>
-              <h3 class="font-display font-semibold text-text-primary text-lg mb-2">
-                SignGuard: Cryptographic Signature-Based Defense for Federated Learning
-              </h3>
-              <p class="text-text-muted text-sm mb-3">
-                Ahmad Whafa Azka Al Azkiyai. Working paper / preprint, 2024-2025.
-              </p>
-              <div class="flex flex-wrap gap-2 mb-4">
-                <span class="px-3 py-1 bg-accent/10 text-accent text-xs rounded-full">Federated Learning</span>
-                <span class="px-3 py-1 bg-accent/10 text-accent text-xs rounded-full">ECDSA</span>
-                <span class="px-3 py-1 bg-accent/10 text-accent text-xs rounded-full">Byzantine Robustness</span>
-              </div>
-              <a
-                href="https://github.com/alazkiyai09/signguard"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="text-accent hover:text-accent/80 text-sm font-medium inline-flex items-center gap-1"
-              >
-                View on GitHub
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                </svg>
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <!-- Research Interests -->
-        <section>
-          <SectionHeader
-            label="FOCUS"
-            title="Research Interests"
-            description="Core areas of investigation for future work"
-          />
-
-          <div class="glass-card p-8 md:p-10">
-            <ul class="space-y-4">
-              <li class="flex items-start gap-3">
-                <span class="text-accent text-xl">•</span>
-                <span class="text-text-muted">Privacy-preserving federated learning for financial systems</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="text-accent text-xl">•</span>
-                <span class="text-text-muted">Cryptographic verification of distributed model updates</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="text-accent text-xl">•</span>
-                <span class="text-text-muted">Byzantine-robust aggregation under realistic threat models</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="text-accent text-xl">•</span>
-                <span class="text-text-muted">Adversarial attacks and defenses in collaborative ML</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="text-accent text-xl">•</span>
-                <span class="text-text-muted">Bridging AI security research and Indonesian banking infrastructure</span>
-              </li>
-            </ul>
-          </div>
-        </section>
-
-      </div>
+<BaseLayout title="Research" description="Published work in image processing and forecasting, educational software and separate proposals.">
+  <h1 class="page-title">Research</h1>
+  <h2>Published work</h2>
+  <Publications />
+  <p><a href="/publications/">Publication list</a></p>
+  <section class="entry">
+    <h2>Educational builds</h2>
+    <ul>
+      <li><a href="/projects/signguard/">SignGuard</a> separates signature verification from anomaly review.</li>
+      <li><a href="/projects/fl-security-ecosystem/">Federated learning experiments</a> explore how training inputs affect an aggregate model.</li>
+      <li><a href="/projects/paperstego-research/">Image quality experiments</a> accompany the published chapter.</li>
+    </ul>
+  </section>
+  <section class="entry">
+    <h2>Proposals</h2>
+    <div>
+      <p>These are unpublished working titles. No acceptance or publication date is implied.</p>
+      <ul>{inProgress.map(paper => <li>{paper.title}</li>)}</ul>
     </div>
-  </div>
+  </section>
 </BaseLayout>

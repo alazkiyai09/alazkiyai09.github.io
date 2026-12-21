@@ -26,8 +26,20 @@ yarn-error.log*
 Thumbs.db
 
 # Build outputs
+/dist/
+/pdfs/
+/check_errs.txt
 .vercel/
 .netlify/
+
+# Keep drafts and application materials outside the public site.
+*.tex
+*.pdf
+!/public/resume.pdf
+/Applications/
+/Portfolio/
+/Profiles/
+/Website_Review/
 
 # Temporary files
 *.tmp

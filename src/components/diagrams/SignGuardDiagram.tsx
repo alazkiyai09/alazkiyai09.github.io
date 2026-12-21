@@ -45,7 +45,6 @@ const SignGuardDiagram: React.FC = () => {
     <DiagramWrapper
       title="SignGuard Defense Pipeline"
       description="Multi-layered defense against adversarial attacks in federated learning environments"
-      showKeyMetric={{ value: '94.5%', label: 'Attack Detection Rate' }}
     >
       {/* Attack Toggle */}
       <div className="flex items-center justify-center gap-4 mb-6">

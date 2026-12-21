@@ -1,62 +1,28 @@
 ---
-title: "MedicaidGuard Deploy"
+title: "The API responds. Can it score a request?"
+accent: "Can it score a request?"
+projectName: "MedicaidGuard Deploy"
+kind: "simulated"
 status: "completed"
-category: "healthcare"
-tags:
-  - healthcare
-  - fraud-detection
-  - fastapi
-  - streamlit
-  - cloud-run
-summary: "Production-style Medicaid fraud inference stack with Cloud Run API + dashboard deployment, batch scoring, and model health telemetry."
-technologies:
-  - Python
-  - FastAPI
-  - XGBoost
-  - Streamlit
-  - Cloud Run
-metrics:
-  cloudRunServices: 2
-  apiEndpoints: 4
-  p0Checks: "10/10"
-  auprc: "0.8379"
-startDate: "2026-03-28"
-completedDate: "2026-04-05"
+category: "Claims operations"
+tags: ["readiness"]
+technologies: ["FastAPI"]
 repository: "https://github.com/alazkiyai09/medicaidguard-deploy"
-demo: "https://medicaidguard-demo-5tphgb6fsa-as.a.run.app"
+evidenceBasis: "Simulated claims operations · Code walkthrough"
+decisionOwner: "Operations lead"
+summary: "I’d hold a batch until the expected model is loaded and one approved synthetic request succeeds. A running web process alone tells the operator too little."
+linkLabel: "Check batch readiness"
+figures:
+  - filename: "batch-readiness.svg"
+    caption: "Proposed readiness check before sending the batch."
 ---
 
-## Overview
+## Two paths through the code
 
-MedicaidGuard Deploy packages healthcare fraud modeling into a deployable FastAPI service and Streamlit analyst interface. It is designed for practical Cloud Run operations, including model health checks, inference metrics, and batch throughput controls.
+The [health route](https://github.com/alazkiyai09/medicaidguard-deploy/blob/main/app/routers/health.py) can report `status="degraded"` and `model_loaded=false`. The [predictor dependency](https://github.com/alazkiyai09/medicaidguard-deploy/blob/main/app/dependencies.py) raises HTTP 503 when there is no predictor. Hold the queue and inspect the configured artifact and startup logs.
 
-## Live Deployment
+With a model loaded, check the version, source and feature count. Hold on a mismatch. Otherwise run the single synthetic request first. This walkthrough covers the FastAPI service. The [separate model project](/projects/medicaid-guard/) has its own evaluation.
 
-- UI: https://medicaidguard-demo-5tphgb6fsa-as.a.run.app
-- API docs: https://medicaidguard-api-5tphgb6fsa-as.a.run.app/docs
-- Latest ready revisions:
-  - `medicaidguard-demo-00005-c5d`
-  - `medicaidguard-api-00004-5lz`
-- Traffic split: 100% on latest revisions
+## When to automate
 
-## API Surface
-
-- `POST /predict` for single-claim fraud risk scoring
-- `POST /predict/batch` for bulk scoring
-- `GET /health` for model/runtime health
-- `GET /metrics` for aggregated inference telemetry
-
-## Validation Snapshot
-
-Phase 3 automated checks validated all core MedicaidGuard demo scenarios (`10/10`), including:
-
-- normal/suspicious/high-risk examples,
-- batch run behavior,
-- risk factor visualization,
-- model tab consistency (AUPRC `0.8379`),
-- inference time target checks (`<100ms` scenarios).
-
-## GitHub Status
-
-- Repository: [medicaidguard-deploy](https://github.com/alazkiyai09/medicaidguard-deploy)
-- Latest `main` commit verified on April 5, 2026: `f51b4e0`
+FastAPI exposes readiness separately from scoring, so a low-volume team can start with a checklist. I’d pilot an automated preflight check on synthetic batches only. Compare stalled batches per 100 attempts and minutes to recover against manual checks. The operations lead should keep manual review if the check can pass with the wrong artifact.

@@ -3,26 +3,34 @@
     {
       "id": "steganography-2021",
       "title": "Improving the Imperceptibility of Pixel Value Difference and LSB Substitution Based Steganography Using Modulo Encoding",
-      "authors": ["Al Azkiyai, A.W.A.", "Barmawi, A.M.", "Wahyudi, B.A."],
-      "venue": "Intelligent Computing (Lecture Notes in Networks and Systems)",
+      "authors": [
+        "Ahmad Whafa Azka Al Azkiyai",
+        "Ari Moesriami Barmawi",
+        "Bambang Ari Wahyudi"
+      ],
+      "venue": "Intelligent Computing, Proceedings of the 2021 Computing Conference, Volume 3",
       "publisher": "Springer, Cham",
       "volume": "vol 285",
       "year": 2021,
       "doi": "10.1007/978-3-030-80129-8_57",
-      "type": "journal",
+      "type": "Conference proceedings chapter",
       "url": "https://doi.org/10.1007/978-3-030-80129-8_57",
-      "description": "Proposed steganographic method combining PVD, LSB substitution, and modulo encoding with NIST SP 800-90A CTR_DRBG for improved imperceptibility."
+      "description": "Proposed steganographic method combining PVD, LSB substitution, and modulo encoding with NIST SP 800-90A CTR_DRBG for improved imperceptibility.",
+      "pages": "851–867"
     },
     {
       "id": "crypto-2020",
       "title": "Monitoring Financial Stability Based on Prediction of Cryptocurrencies Price Using Intelligent Algorithm",
-      "authors": ["Saadah, S.", "Al Azkiyai, A.W.A."],
+      "authors": [
+        "Siti Sa’adah",
+        "Ahmad Whafa Azka Al Azkiyai"
+      ],
       "venue": "2020 International Conference on Data Science and Its Applications (ICoDSA)",
       "publisher": "IEEE",
       "pages": "1-10",
       "year": 2020,
       "doi": "10.1109/ICoDSA50139.2020.9212968",
-      "type": "conference",
+      "type": "Conference paper",
       "url": "https://doi.org/10.1109/ICoDSA50139.2020.9212968",
       "description": "Cryptocurrency price prediction using intelligent algorithms for financial stability monitoring."
     }
@@ -32,8 +40,7 @@
       "id": "signguard-paper",
       "title": "SignGuard: Multi-Layer Defense System for Federated Learning",
       "status": "In Progress",
-      "description": "Comprehensive defense system combining ECDSA authentication, multi-factor anomaly detection, time-decay reputation system, and adaptive aggregation weights.",
-      "targetVenues": ["IEEE S&P", "USENIX Security", "ACM CCS", "NDSS", "ICML", "NeurIPS"]
+      "description": "Comprehensive defense system combining ECDSA authentication, multi-factor anomaly detection, time-decay reputation system, and adaptive aggregation weights."
     },
     {
       "id": "fedphish-paper",

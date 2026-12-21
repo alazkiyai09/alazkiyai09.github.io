@@ -1,0 +1,22 @@
+---
+interface Props {
+  caption: string;
+  headings: string[];
+  rows: string[][];
+}
+const { caption, headings, rows } = Astro.props;
+---
+<table class="evidence">
+  <caption>{caption}</caption>
+  <thead><tr>{headings.map(heading => <th scope="col">{heading}</th>)}</tr></thead>
+  <tbody>
+    {rows.map(([label, ...cells]) => (
+      <tr>
+        <th scope="row">{label}</th>
+        {cells.map((cell, index) => (
+          <td><span aria-hidden="true">{headings[index + 1]}</span><span>{cell}</span></td>
+        ))}
+      </tr>
+    ))}
+  </tbody>
+</table>

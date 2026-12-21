@@ -1,221 +1,49 @@
 ---
 import Header from './Header.astro';
 import Footer from './Footer.astro';
+import profile from '../../data/profile.json';
 import '../../styles/global.css';
 
 interface Props {
   title?: string;
   description?: string;
-  image?: string;
-  keywords?: string[];
-  noindex?: boolean;
-  structuredData?: any;
+  article?: boolean;
 }
-
-const {
-  title = 'Azka Al Azkiyai — AI Security Researcher',
-  description = 'AI Security Researcher specializing in federated learning defense, adversarial robustness, and cryptographic verification. 3+ years in Indonesian banking. Open to opportunities.',
-  image = '/og-image.png',
-  keywords = ['AI Security', 'Federated Learning', 'Fraud Detection', 'Machine Learning', 'Cryptography', 'Adversarial ML'],
-  noindex = false,
-  structuredData = null
-} = Astro.props;
-
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
-const imageUrl = new URL(image, Astro.site).toString();
-
-// JSON-LD Person Schema
-const personSchema = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Ahmad Whafa Azka Al Azkiyai",
-  "alternateName": "Azka",
-  "url": "https://alazkiyai09.github.io",
-  "image": imageUrl,
-  "jobTitle": "AI Security Researcher & Fraud Detection Specialist",
-  "description": "AI Security Researcher specializing in federated learning defense, adversarial robustness, and cryptographic verification.",
-  "knowsAbout": [
-    "Federated Learning Security",
-    "Fraud Detection",
-    "Adversarial Machine Learning",
-    "Cryptographic Verification",
-    "Production AI Systems"
-  ],
-  "worksFor": {
-    "@type": "Organization",
-    "name": "Independent Research"
-  },
-  "sameAs": [
-    "https://github.com/alazkiyai09",
-    "https://linkedin.com/in/azka-alazkiyai"
-  ],
-  "address": {
-    "@type": "PostalAddress",
-    "addressLocality": "Jakarta",
-    "addressCountry": "ID"
-  }
+const { title, description = profile.intro, article = false } = Astro.props;
+const pageTitle = [title, profile.displayName, profile.title].filter(Boolean).join(' — ');
+const canonical = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site);
+const person = {
+  '@context': 'https://schema.org', '@type': 'Person',
+  name: profile.name, alternateName: profile.displayName,
+  jobTitle: profile.title, url: Astro.site, email: profile.contact.email,
+  sameAs: Object.values(profile.social),
 };
-
-const jsonLdData = structuredData || personSchema;
 ---
-
 <!doctype html>
-<html lang="en" class="dark scroll-smooth">
+<html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="generator" content={Astro.generator} />
-    <meta name="author" content="Ahmad Whafa Azka Al Azkiyai" />
-
-    <!-- Canonical URL -->
-    <link rel="canonical" href={canonicalURL} />
-
-    <!-- SEO -->
-    <title>{title}</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={canonical} />
+    <title>{pageTitle}</title>
+    <meta name="author" content={profile.name} />
     <meta name="description" content={description} />
-    <meta name="keywords" content={keywords.join(', ')} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
-
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonicalURL} />
-    <meta property="og:title" content={title} />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={new URL(image, Astro.url)} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content={canonicalURL} />
-    <meta name="twitter:title" content={title} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={new URL(image, Astro.url)} />
-
-    <!-- Preconnect & Preload Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="preload" href="https://fonts.gstatic.com/s/inter/v18/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hjp-Ek-_EeA.woff2" as="font" type="font/woff2" crossorigin />
-
-    <!-- JSON-LD Structured Data -->
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLdData)} />
-
-    <!-- Theme Script (dark only) -->
-    <script is:inline>
-      // Always use dark mode
-      document.documentElement.classList.add('dark');
-    </script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />
   </head>
-
-  <body class="min-h-screen flex flex-col bg-noise bg-gradient-orbs">
-    <!-- Skip to main content link for accessibility -->
-    <a
-      href="#main-content"
-      class="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:bg-accent focus:text-white focus:rounded-btn focus:shadow-lg"
-    >
-      Skip to main content
-    </a>
-
-    <!-- Scroll progress indicator -->
-    <div id="scroll-progress"></div>
-
-    <Header />
-
-    <main id="main-content" class="flex-1 relative z-10">
-      <slot />
-    </main>
-
-    <Footer />
-
-    <!-- Scroll progress bar script -->
-    <script is:inline>
-      const scrollProgress = document.getElementById('scroll-progress');
-      const updateScrollProgress = () => {
-        const scrollTop = window.scrollY;
-        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-        const scrollPercent = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-        if (scrollProgress) scrollProgress.style.width = scrollPercent + '%';
-      };
-      let scrollTick = false;
-      window.addEventListener('scroll', () => {
-        if (!scrollTick) {
-          window.requestAnimationFrame(() => {
-            updateScrollProgress();
-            scrollTick = false;
-          });
-          scrollTick = true;
-        }
-      }, { passive: true });
-    </script>
-
-    <!-- Glass card mouse tracking glow -->
-    <script is:inline>
-      document.addEventListener('mousemove', (e) => {
-        const target = e.target;
-        if (!(target instanceof Element)) return;
-
-        const card = target.closest('.glass-card');
-        if (!(card instanceof HTMLElement)) return;
-
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        card.style.setProperty('--mouse-x', x + 'px');
-        card.style.setProperty('--mouse-y', y + 'px');
-      });
-    </script>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="sheet">
+      <Header />
+      <main id="main" tabindex="-1"><slot /></main>
+      <Footer />
+    </div>
   </body>
 </html>
-
-<style is:global>
-  /* View Transitions */
-  @view-transition {
-    navigation: auto;
-  }
-
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation: none;
-    mix-blend-mode: normal;
-  }
-
-  ::view-transition-old(root) {
-    z-index: 1;
-  }
-
-  ::view-transition-new(root) {
-    z-index: 9999;
-  }
-
-  @supports (overflow-clip-margin: 1px) {
-    html {
-      overflow-clip-margin: 1px;
-    }
-  }
-
-  /* Screen reader only class */
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    padding: 0;
-    margin: -1px;
-    overflow: hidden;
-    clip: rect(0, 0, 0, 0);
-    white-space: nowrap;
-    border-width: 0;
-  }
-
-  .sr-only:focus {
-    position: static;
-    width: auto;
-    height: auto;
-    padding: inherit;
-    margin: inherit;
-    overflow: visible;
-    clip: auto;
-    white-space: normal;
-  }
-</style>

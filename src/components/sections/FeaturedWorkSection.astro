@@ -1,78 +1,34 @@
 ---
-import SectionHeader from '../ui/SectionHeader.astro';
-import ProjectCard from '../ui/ProjectCard.astro';
-import FadeIn from '../ui/FadeIn.astro';
-import Button from '../ui/Button.astro';
-import { getCollection } from 'astro:content';
-
-const allProjects = await getCollection('projects');
-const totalProjects = allProjects.length;
-
-const projects = [
-  {
-    title: 'FraudShield RAG',
-    description: 'Retrieval-augmented fraud investigation workflow with FastAPI + Streamlit, Qdrant vector search, reranking, and source-grounded answers.',
-    impact: '2 live services (API + UI) with latest deployment on April 7, 2026',
-    tags: ['FastAPI', 'LangChain', 'Qdrant', 'Streamlit'],
-    href: 'https://github.com/alazkiyai09/fraudshield-rag'
-  },
-  {
-    title: 'MedicaidGuard Deploy',
-    description: 'Cloud Run-ready healthcare fraud inference stack with FastAPI endpoints, operational metrics, and Streamlit analyst demo workflow.',
-    impact: '10/10 core P0 scenarios validated; 2 live services (API + UI)',
-    tags: ['FastAPI', 'XGBoost', 'Cloud Run', 'Streamlit'],
-    href: 'https://github.com/alazkiyai09/medicaidguard-deploy'
-  },
-  {
-    title: 'Fraud Agent Monitor',
-    description: 'LangGraph orchestration pipeline with 4 specialized agents for transaction analysis, pattern detection, risk scoring, and SAR-ready report generation.',
-    impact: '4-agent pipeline live with API + dashboard deployment on Cloud Run',
-    tags: ['LangGraph', 'FastAPI', 'Streamlit', 'Docker'],
-    href: 'https://github.com/alazkiyai09/fraud-agent-monitor'
-  },
-  {
-    title: 'Fraud LLM Finetune',
-    description: 'QLoRA fine-tuning and inference workflow for 3-class fraud narrative classification, deployed with a public interactive demo.',
-    impact: '3-class classifier live on Cloud Run with April 7, 2026 latest revision',
-    tags: ['QLoRA', 'Transformers', 'Gradio', 'FastAPI'],
-    href: 'https://github.com/alazkiyai09/fraud-llm-finetune'
-  }
-];
+import { fraudShield } from '../../data/case-data.json';
+import { getWork } from '../../utils/content-utils';
+import CaseFigure from '../cases/CaseFigure.astro';
+import QuoteComparison from '../cases/QuoteComparison.astro';
+const { featured } = await getWork();
+const [lead, ...others] = featured;
 ---
-
-<section class="section-padding">
-  <div class="container-custom">
-    <FadeIn delay="1">
-      <SectionHeader
-        label="PROVEN RESULTS"
-        title="Selected Projects"
-        description="Current live fraud AI systems with synchronized GitHub and Cloud Run deployments."
-      />
-    </FadeIn>
-
-    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
-      {projects.map((project, index) => (
-        <FadeIn delay={((index % 3) + 2).toString() as '2' | '3' | '4'}>
-          <ProjectCard
-            title={project.title}
-            description={project.description}
-            impact={project.impact}
-            tags={project.tags}
-            href={project.href}
-          />
-        </FadeIn>
-      ))}
+<section aria-label="Featured work">
+  <article class="spread lead">
+    <div>
+      <p class="eyebrow">{lead.data.evidenceBasis}</p>
+      <h2>{lead.data.title}</h2>
+      <p>{lead.data.homeTeaser}</p>
+      <a href={'/projects/' + lead.slug + '/'}>{lead.data.linkLabel}</a>
     </div>
-
-    <FadeIn delay="5">
-      <div class="mt-12 text-center">
-        <Button href="/projects/" variant="secondary" size="lg">
-          View All Projects ({totalProjects})
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-          </svg>
-        </Button>
+    {lead.data.figures && <CaseFigure figure={lead.data.figures[0]} eager />}
+  </article>
+  {others.map(({ slug, data }) => (
+    <article class="story-row">
+      <p class="eyebrow">{data.evidenceBasis}</p>
+      <div>
+        <h2>{data.projectName}</h2>
+        <p>{data.title}</p>
+        <p class="muted">{data.homeTeaser}</p>
       </div>
-    </FadeIn>
-  </div>
+      <div class="story-links">
+        <a href={'/projects/' + slug + '/'}>{data.linkLabel}</a>
+        {slug === 'fraudshield-rag' && <a href={fraudShield.source}>Inspect the source CSV</a>}
+      </div>
+      {slug === 'procureflow' && <div class="compact"><QuoteComparison /></div>}
+    </article>
+  ))}
 </section>

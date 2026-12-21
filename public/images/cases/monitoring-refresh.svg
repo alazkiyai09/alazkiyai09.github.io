@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320" width="560" height="320" role="img" aria-labelledby="monitoring-refresh-title monitoring-refresh-desc">
+<title id="monitoring-refresh-title">What a faster refresh changes</title>
+<desc id="monitoring-refresh-desc">A conceptual timeline shows the same observation window with fewer and more frequent refreshes. It does not represent actual counts or elapsed times. Incident response is a separate measure.</desc>
+<rect x="0" y="0" width="560" height="320" fill="#E6EEF2" stroke="none"/>
+<text x="26" y="39" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" fill="#1E2623">When can an operator see an update?</text>
+<text x="26" y="75" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" fill="#495950">Same time window</text>
+<text x="533" y="75" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" fill="#495950">Illustrative spacing</text>
+<text x="26" y="129" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" fill="#234F73">Earlier</text>
+<line x1="137" y1="123" x2="521" y2="123" stroke="#234F73" stroke-width="2"/>
+<circle cx="137.0" cy="123" r="7" fill="#234F73" stroke="none" stroke-width="2"/>
+<circle cx="137.0" cy="123" r="2.6" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<circle cx="329.0" cy="123" r="7" fill="#234F73" stroke="none" stroke-width="2"/>
+<circle cx="329.0" cy="123" r="2.6" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<circle cx="521.0" cy="123" r="7" fill="#234F73" stroke="none" stroke-width="2"/>
+<circle cx="521.0" cy="123" r="2.6" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<text x="26" y="198" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" fill="#176359">Revised</text>
+<line x1="137" y1="192" x2="521" y2="192" stroke="#176359" stroke-width="2"/>
+<circle cx="137.0" cy="192" r="7" fill="#176359" stroke="none" stroke-width="2"/>
+<circle cx="137.0" cy="192" r="2.6" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<circle cx="201.0" cy="192" r="7" fill="#176359" stroke="none" stroke-width="2"/>
+<circle cx="201.0" cy="192" r="2.6" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<circle cx="265.0" cy="192" r="7" fill="#176359" stroke="none" stroke-width="2"/>
+<circle cx="265.0" cy="192" r="2.6" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<circle cx="329.0" cy="192" r="7" fill="#176359" stroke="none" stroke-width="2"/>
+<circle cx="329.0" cy="192" r="2.6" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<circle cx="393.0" cy="192" r="7" fill="#176359" stroke="none" stroke-width="2"/>
+<circle cx="393.0" cy="192" r="2.6" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<circle cx="457.0" cy="192" r="7" fill="#176359" stroke="none" stroke-width="2"/>
+<circle cx="457.0" cy="192" r="2.6" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<circle cx="521.0" cy="192" r="7" fill="#176359" stroke="none" stroke-width="2"/>
+<circle cx="521.0" cy="192" r="2.6" fill="#FFFFFF" stroke="none" stroke-width="2"/>
+<line x1="26" y1="236" x2="534" y2="236" stroke="#C6CBC2" stroke-width="1"/>
+<text x="26" y="265" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" fill="#176359">Each dot represents a monitoring refresh.</text>
+<text x="26" y="292" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" fill="#495950">Incident response time is measured separately.</text>
+</svg>

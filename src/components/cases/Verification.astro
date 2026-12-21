@@ -1,0 +1,71 @@
+---
+import EvidenceTable from './EvidenceTable.astro';
+import procurement from '../../data/evidence/procureflow.json';
+import release from '../../data/evidence/releaseguard.json';
+import review from '../../data/evidence/fraudshield-rag.json';
+
+interface Props { slug: string }
+const { slug } = Astro.props;
+const records = { procureflow: procurement, releaseguard: release, 'fraudshield-rag': review };
+const record = Object.hasOwn(records, slug) ? records[slug as keyof typeof records] : undefined;
+const date = record && new Date(record.date).toLocaleDateString('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
+const [question, context] = review.prompt.split('\n\n');
+const { good, permission } = release;
+const count = (run: typeof good) => run.passed + ' of ' + run.required;
+---
+{record && (
+  <section class="verification" id="verification" aria-labelledby="result-title">
+    <p class="eyebrow">
+      {slug === 'fraudshield-rag' ? 'Independent AI answer review' : 'Local test · Synthetic data'}
+      {' · '}<time datetime={record.date}>{date}</time>
+    </p>
+    {slug === 'procureflow' && (
+      <>
+        <h2 id="result-title">Did a retry create a second order?</h2>
+        <p>In a separate test, an authenticated request to create a purchase order in a local ERPNext sandbox returned HTTP {procurement.initialResponse}. A failed response alone couldn’t tell the buyer whether the order existed.</p>
+        <p><strong>One draft remained after recovery and replay.</strong> Both confirmations pointed to the same export job. The order stayed unsubmitted.</p>
+        <details>
+          <summary>How the recovery worked</summary>
+          <p>ProcureFlow paused the export. A lookup by the original reference found no order in the API or database. After correcting the payload, I retried with the same reference and checked the approved amounts. The original server exception remains unknown.</p>
+          <p>The saved database recorded {procurement.workerAttempts} worker attempts, {procurement.exportJobs} export job and {procurement.draftCreatedEvents} draft creation event. For a timeout where a matching draft already exists, the worker should reuse that draft. I tested that branch separately with a simulated response.</p>
+          <p>In a separate drill with a simulated ERP, I restored PostgreSQL, rolled the schema back one version and upgraded it again. The approval, source file and single draft survived the round trip.</p>
+        </details>
+      </>
+    )}
+    {slug === 'releaseguard' && (
+      <>
+        <h2 id="result-title">Could a buyer approve an order?</h2>
+        <p>A separate inventory API test checked two roles. The approver could approve a request. The buyer should receive HTTP 403. I deliberately removed that restriction in the test version.</p>
+        <p><strong>ReleaseGuard blocked the change.</strong> The baseline passed {count(good)} required checks. The changed version passed {count(permission)}. Both versions passed the health check.</p>
+        <details>
+          <summary>Compare the two local runs</summary>
+          <EvidenceTable caption="Required checks from the local JSON and JUnit reports"
+            headings={['Check', 'Baseline', 'Changed']}
+            rows={[
+              ['API health', good.checks.health, permission.checks.health],
+              ['Buyer denied', good.checks.buyerReview, permission.checks.buyerReview],
+              ['Approver allowed', good.checks.approveReview, permission.checks.approveReview],
+              ['Exit code', String(good.exit_code), String(permission.exit_code)]
+            ]} />
+          <p>Both runs finished. Exit code 1 identified a failed requirement. An unavailable test worker would need a separate investigation. These results came from a local service and worker. The hosted workflow remains unverified.</p>
+          <p>A wider suite caught three deliberately introduced defects in permissions, price and currency. For the dispatch story above, I’d still need a confirmed order and its agreed API contract before claiming a test result.</p>
+        </details>
+      </>
+    )}
+    {slug === 'fraudshield-rag' && (
+      <>
+        <h2 id="result-title">Does the answer match the records?</h2>
+        <p>A CSV filter selected the two rows above by sending account and UTC date. OpenAI Codex received both rows outside FraudShield, in a conversation that already included this case.</p>
+        <p><strong>Question</strong><br />{question}</p>
+        <blockquote>{review.answer}</blockquote>
+        <p><strong>My assessment</strong> · The IDs match and the times are 27 minutes apart. I’d keep the qualification about the third wire. The note raises a question that only a more complete export can settle.</p>
+        <details>
+          <summary>Inspect the supplied rows and limits</summary>
+          <pre><code>{context}</code></pre>
+          <p>The filter returns two distinct IDs. A duplicate row would add no evidence. The model saw the selected records directly, so this check tells us nothing about which passages FraudShield would retrieve or how often its answers are correct.</p>
+        </details>
+      </>
+    )}
+    <a href={'/evidence/' + slug + '.json'}>{slug === 'fraudshield-rag' ? 'Read the prompt, answer and review' : 'Inspect the redacted test summary'} (JSON)</a>
+  </section>
+)}

@@ -1,0 +1,68 @@
+{
+  "bank-mapping": {
+    "title": "Where the record count changes",
+    "description": "Synthetic example. Three input records merge into one after a mapping error. These counts illustrate a real diagnosis.",
+    "width": 560,
+    "height": 320
+  },
+  "supplier-quotes": {
+    "title": "Two suppliers quote the same order",
+    "description": "Fictional quotes for the same goods. Supplier A quotes Rp12 million plus Rp900,000 freight. Supplier B quotes Rp12.4 million including freight.",
+    "width": 560,
+    "height": 320
+  },
+  "delivered-cost": {
+    "title": "Delivered cost reverses the ranking",
+    "description": "Illustrative delivered cost in millions of rupiah. A totals 12.9 including 0.9 freight. B totals 12.4 with freight included. B costs Rp500,000 less.",
+    "width": 560,
+    "height": 320
+  },
+  "review-capacity": {
+    "title": "Illustrative review capacity",
+    "description": "At eight minutes released per comparison and two hours of monthly administration, net time is minus two hours at zero comparisons, zero at fifteen, six at sixty and fourteen at one hundred and twenty. These are assumptions.",
+    "width": 560,
+    "height": 344
+  },
+  "release-contract": {
+    "title": "A successful request with a missing date",
+    "description": "Illustrative change. An orders endpoint responds with HTTP 200 in both versions. Delivery date changes from a date to null, so the release lead holds the rollout until the consumer can handle the missing value.",
+    "width": 560,
+    "height": 320
+  },
+  "transfer-timeline": {
+    "title": "Two verifiable transfers, 27 minutes apart",
+    "description": "Manual reading of the FraudShield sample for AC-77821 on 3 July 2025. TX-1001 at 10:15 for USD 9,500 and TX-1002 at 10:42 for USD 9,800. A third transfer is mentioned but is unverified.",
+    "width": 560,
+    "height": 320
+  },
+  "batch-readiness": {
+    "title": "Can the batch start?",
+    "description": "Proposed operator decision for MedicaidGuard. Check model_loaded. If false, hold the batch. If true, verify the model version and test one sample first.",
+    "width": 560,
+    "height": 320
+  },
+  "investigation-routing": {
+    "title": "When does a draft report get written?",
+    "description": "Source behavior in the Fraud Agent Monitor graph. After analysis, pattern detection and risk scoring, low risk ends the graph. Medium, high or critical risk routes to a draft report. Human review is a proposed operational step.",
+    "width": 560,
+    "height": 320
+  },
+  "research-checks": {
+    "title": "Two questions about an update",
+    "description": "Educational example. An authenticated model update may still look unusual. Check who signed it and review unusual behavior separately. No performance claims.",
+    "width": 560,
+    "height": 320
+  },
+  "reporting-workflow": {
+    "title": "From daily extracts to a monthly workbook",
+    "description": "The bank work involved scheduled SQL extracts and application logs. Python filters and combines the data into Excel-ready files for other engineers. Review and analysis follow separately.",
+    "width": 560,
+    "height": 320
+  },
+  "monitoring-refresh": {
+    "title": "What a faster refresh changes",
+    "description": "A conceptual timeline shows the same observation window with fewer and more frequent refreshes. It does not represent actual counts or elapsed times. Incident response is a separate measure.",
+    "width": 560,
+    "height": 320
+  }
+}

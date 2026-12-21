@@ -1,61 +1,34 @@
 ---
-title: "FraudShield RAG"
+title: "Three transfers in the note. Two I can verify."
+accent: "Two I can verify."
+projectName: "FraudShield"
+kind: "simulated"
 status: "completed"
-category: "production-ai"
-tags:
-  - fraud-detection
-  - rag
-  - llm
-  - fastapi
-  - streamlit
-summary: "Retrieval-augmented fraud investigation system with live API and UI deployment on Cloud Run, grounded responses, and source citations."
-technologies:
-  - Python
-  - FastAPI
-  - LangChain
-  - Qdrant
-  - Streamlit
-  - Docker
-metrics:
-  cloudRunServices: 2
-  apiEndpoints: 3
-  retrievalStages: 2
-  p0Checks: "8/8"
-startDate: "2026-03-28"
-completedDate: "2026-04-05"
+category: "Investigation"
+tags: ["retrieval", "evidence"]
+technologies: ["FastAPI", "Qdrant"]
 repository: "https://github.com/alazkiyai09/fraudshield-rag"
-demo: "https://fraudshield-demo-5tphgb6fsa-as.a.run.app"
+evidenceBasis: "Independent project · Simulated analyst review · Public sample"
+decisionOwner: "Investigating analyst"
+summary: "An analyst needs to decide how many transfers to include in a case summary. I’d qualify the count until the underlying rows support the note."
+homeOrder: 4
+homeTeaser: "Check a separate AI answer against two public records, 27 minutes apart."
+linkLabel: "Review the answer"
+figures:
+  - filename: "transfer-timeline.svg"
+    caption: "Manual source check. The sample rows are 27 minutes apart."
 ---
 
-## Overview
+## What FraudShield retrieves
 
-FraudShield RAG is a document-grounded assistant for fraud investigations. It ingests fraud documents (PDF/CSV/text), builds vector embeddings in Qdrant, and answers analyst questions with cited evidence.
+I read the CSV directly. The [Streamlit sample](https://github.com/alazkiyai09/fraudshield-rag/blob/main/demo/sample_data/sample_transactions.csv) uses different IDs. Neither sample can establish whether fraud occurred.
 
-## Live Deployment
+The [FastAPI query route](https://github.com/alazkiyai09/fraudshield-rag/blob/main/app/routers/query.py) can return retrieved text alongside an answer. Qdrant finds similar passages. [Optional reranking](https://github.com/alazkiyai09/fraudshield-rag/blob/main/app/services/retriever.py) can change which passages appear first, and the [generation fallback](https://github.com/alazkiyai09/fraudshield-rag/blob/main/app/services/chain.py) can return excerpts.
 
-- UI: https://fraudshield-demo-5tphgb6fsa-as.a.run.app
-- API docs: https://fraudshield-api-5tphgb6fsa-as.a.run.app/docs
-- Latest ready revisions:
-  - `fraudshield-demo-00004-z9d`
-  - `fraudshield-api-00013-fz7`
-- Traffic split: 100% on latest revisions
+A search for rapid transfers could surface exactly the right note and still leave the count unresolved. Quoting that note twice adds no transaction. I’d filter the source rows by sending account and UTC date, then compare distinct transaction IDs. For a small, clean CSV, that filter alone may be enough.
 
-## API Surface
+## How I’d evaluate assisted lookup
 
-- `POST /ingest` for file ingestion and chunking
-- `POST /query` for retrieval + generation
-- `GET /health` for service readiness and vector backend checks
+I’d give analysts synthetic questions with reviewed source IDs. I’d compare minutes to locate evidence and unsupported statements per 100 answers against manual lookup. Reviewers would flag contradictions, record the IDs they used and escalate missing records.
 
-## Retrieval Pipeline
-
-The service uses a two-stage retrieval strategy:
-
-1. Dense vector recall (`top_k`) from Qdrant.
-2. Cross-encoder rerank for higher precision before final LLM response generation.
-
-Default chunking is configured at `512` with `50` overlap to balance context quality and retrieval speed.
-
-## GitHub Status
-
-- Repository: [fraudshield-rag](https://github.com/alazkiyai09/fraudshield-rag)
-- Latest `main` commit verified on April 5, 2026: `68a04cd`
+I’d keep the original document workflow if analysts cannot reproduce an answer. Before adding a third transfer to this summary, which additional row can the reviewer point to?

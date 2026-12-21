@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://alazkiyai09.github.io/sitemap.xml

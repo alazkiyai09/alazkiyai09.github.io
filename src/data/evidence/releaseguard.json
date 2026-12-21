@@ -1,0 +1,28 @@
+{
+  "project": "ReleaseGuard",
+  "date": "2026-12-20",
+  "scope": "Two local command-line runs against a synthetic inventory API. Selected fields from JSON reports, checked against JUnit. No hosted workflow.",
+  "rule": "All required checks must pass.",
+  "good": {
+    "checks": {
+      "health": "PASSED",
+      "buyerReview": "PASSED",
+      "approveReview": "PASSED"
+    },
+    "passed": 3,
+    "required": 3,
+    "status": "PASS",
+    "exit_code": 0
+  },
+  "permission": {
+    "checks": {
+      "health": "PASSED",
+      "buyerReview": "FAILED",
+      "approveReview": "PASSED"
+    },
+    "passed": 2,
+    "required": 3,
+    "status": "FAIL",
+    "exit_code": 1
+  }
+}

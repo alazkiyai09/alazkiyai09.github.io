@@ -7,25 +7,6 @@ import { z } from 'zod';
 import activityContract from '../data/activity-contract.json';
 
 // ============ Profile Schema ============
-export const LocationSchema = z.object({
-  city: z.string(),
-  region: z.string(),
-  country: z.string(),
-  flag: z.string(),
-  timezone: z.string(),
-  availableForRemote: z.boolean().optional(),
-});
-
-export const StatusSchema = z.object({
-  current: z.string(),
-  openTo: z.array(z.string()),
-});
-
-export const BioSchema = z.object({
-  short: z.string(),
-  long: z.string(),
-});
-
 export const SocialSchema = z.object({
   github: z.string().url(),
   linkedin: z.string().url(),
@@ -35,10 +16,10 @@ export const SocialSchema = z.object({
 export const ProfileSchema = z.object({
   name: z.string(),
   title: z.string(),
-  tagline: z.string(),
-  location: LocationSchema,
-  status: StatusSchema,
-  bio: BioSchema,
+  displayName: z.string(),
+  location: z.string(),
+  intro: z.string(),
+  contact: z.object({ email: z.string().email() }),
   social: SocialSchema,
   resume: z.string(),
 });
@@ -93,32 +74,17 @@ export function validateSkills(data: unknown): Skills {
 }
 
 // ============ Experience Schema ============
-export const ExperiencePeriodSchema = z.object({
-  start: z.string(),
-  end: z.string().optional(),
-  current: z.boolean().optional(),
-});
-
 export const ExperienceItemSchema = z.object({
   id: z.string(),
-  company: z.string(),
   title: z.string(),
-  location: z.string().optional(),
-  period: ExperiencePeriodSchema,
-  description: z.string().optional(),
-  responsibilities: z.array(z.string()),
-  achievements: z.array(z.string()).optional(),
-  technologies: z.array(z.string()),
-  category: z.string().optional(),
+  dates: z.string(),
+  description: z.string(),
 });
 
-export const ExperienceSchema = z.object({
-  experience: z.array(ExperienceItemSchema),
-});
+export const ExperienceSchema = z.array(ExperienceItemSchema);
 
 export type Experience = z.infer<typeof ExperienceSchema>;
 export type ExperienceItem = z.infer<typeof ExperienceItemSchema>;
-export type ExperiencePeriod = z.infer<typeof ExperiencePeriodSchema>;
 
 export function validateExperience(data: unknown): Experience {
   return ExperienceSchema.parse(data);

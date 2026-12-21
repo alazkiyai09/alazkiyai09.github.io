@@ -1,57 +1,12 @@
 ---
-interface Props {
-  mobile?: boolean;
-}
-
-const { mobile = false } = Astro.props;
-
-const navItems = [
-  { name: 'Home', href: '/' },
-  { name: 'About', href: '/about/' },
-  { name: 'Projects', href: '/projects/' },
-  { name: 'Research', href: '/research/' },
-  { name: 'Blog', href: '/blog/' },
-  { name: 'Contact', href: '/contact/' },
+import profile from '../../data/profile.json';
+const links = [
+  ['Work', '/projects/'], ['About', '/about/'], ['Notes', '/blog/'],
+  ['Email', 'mailto:' + profile.contact.email],
 ];
-
-const normalizePath = (value: string) => {
-  if (value === '/') return '/';
-  return value.replace(/\/+$/, '');
-};
-
-const isActive = (href: string) => {
-  return normalizePath(Astro.url.pathname) === normalizePath(href);
-};
 ---
-
-{mobile ? (
-  <nav class="container py-4 space-y-1">
-    {navItems.map((item) => (
-      <a
-        href={item.href}
-        class={`block px-4 py-3 rounded-lg transition-colors text-base ${
-          isActive(item.href)
-            ? 'bg-accent-bg text-accent font-medium border border-accent-border'
-            : 'text-text-subtle hover:bg-bg-surface-hover hover:text-text-primary'
-        }`}
-      >
-        {item.name}
-      </a>
-    ))}
-  </nav>
-) : (
-  <nav class="flex items-center space-x-1">
-    {navItems.map((item) => (
-      <a
-        href={item.href}
-        class={`nav-link px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
-          isActive(item.href)
-            ? 'text-white bg-accent-bg border border-accent-border shadow-lg shadow-accent/10'
-            : 'text-text-subtle hover:text-text-primary hover:bg-bg-surface-hover'
-        }`}
-      >
-        {item.name}
-      </a>
-    ))}
-  </nav>
-)}
+<nav aria-label="Main">
+  {links.map(([label, url]) => (
+    <a href={url} aria-current={Astro.url.pathname === url ? 'page' : undefined}>{label}</a>
+  ))}
+</nav>

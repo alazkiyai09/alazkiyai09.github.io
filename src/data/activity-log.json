@@ -6,58 +6,89 @@
       "type": "milestone_reached",
       "title": "Major Repository Reorganization",
       "description": "Restructured three monolithic repos into focused, modular ecosystems: enterprise-ai-systems → 3 repos (agents, infra, RAG), fl-security-research → 3 repos (core, adversarial, privacy), privacy-preserving-phishing-detection → 2 repos (fedphish-platform, phishing-detection-engine). Also consolidated 4 finance repos into idx-trading-system.",
-      "tags": ["architecture", "reorganization", "modular-design"],
+      "tags": [
+        "architecture",
+        "reorganization",
+        "modular-design"
+      ],
       "metrics": {
         "reposCreated": 10,
         "reposArchived": 6,
         "ecosystems": 3
       },
       "links": [
-        { "label": "GitHub Profile", "url": "https://github.com/alazkiyai09" }
+        {
+          "label": "GitHub Profile",
+          "url": "https://github.com/alazkiyai09"
+        }
       ]
     },
     {
       "id": "act-2026-02-06-001",
       "date": "2026-02-06T10:00:00Z",
       "type": "portfolio_complete",
-      "title": "Completed Production AI Portfolio",
-      "description": "Finalized 10-project enterprise-grade AI portfolio featuring RAG systems, LangGraph agents, LLMOps pipelines, and production infrastructure. 304 Python files with 32 test files.",
+      "title": "Independent AI projects",
+      "description": "Collected examples of document retrieval, agent workflows and infrastructure for running experiments.",
       "projectRef": "enterprise-ai-platform",
-      "tags": ["llm", "rag", "langgraph", "llmops", "production"],
+      "tags": [
+        "llm",
+        "rag",
+        "langgraph",
+        "llmops",
+        "production"
+      ],
       "metrics": {
         "linesOfCode": 85000,
         "projectsCompleted": 10,
         "testCases": 32
       },
       "links": [
-        { "label": "GitHub Repo", "url": "https://github.com/alazkiyai09/enterprise-agents" }
+        {
+          "label": "GitHub Repo",
+          "url": "https://github.com/alazkiyai09/enterprise-agents"
+        }
       ]
     },
     {
       "id": "act-2026-02-05-001",
       "date": "2026-02-05T14:30:00Z",
       "type": "portfolio_complete",
-      "title": "Completed privacy-preserving-phishing-detection Portfolio",
-      "description": "Finished 21-project privacy-preserving federated phishing detection portfolio. Includes production system with React dashboard and research paper.",
+      "title": "Federated phishing detection",
+      "description": "Organized the educational phishing detection examples and dashboard.",
       "projectRef": "federated-phishing-platform",
-      "tags": ["federated-learning", "phishing-detection", "privacy", "differential-privacy", "production"],
+      "tags": [
+        "federated-learning",
+        "phishing-detection",
+        "privacy",
+        "differential-privacy",
+        "production"
+      ],
       "metrics": {
         "linesOfCode": 50000,
         "projectsCompleted": 21,
         "testCases": 461
       },
       "links": [
-        { "label": "GitHub Repo", "url": "https://github.com/alazkiyai09/fedphish-platform" }
+        {
+          "label": "GitHub Repo",
+          "url": "https://github.com/alazkiyai09/fedphish-platform"
+        }
       ]
     },
     {
       "id": "act-2026-02-04-001",
       "date": "2026-02-04T16:00:00Z",
       "type": "portfolio_complete",
-      "title": "Completed Federated Learning Security Portfolio",
-      "description": "Finalized comprehensive 31-project portfolio on FL security. Features SignGuard layered defense system achieving 94.5% detection rate. 165,000+ lines of production code.",
+      "title": "Federated learning experiments",
+      "description": "Grouped SignGuard and related work on update verification and anomaly review.",
       "projectRef": "fl-security-ecosystem",
-      "tags": ["federated-learning", "security", "fraud-detection", "signguard", "research"],
+      "tags": [
+        "federated-learning",
+        "security",
+        "fraud-detection",
+        "signguard",
+        "research"
+      ],
       "metrics": {
         "linesOfCode": 165000,
         "projectsCompleted": 31,
@@ -65,7 +96,10 @@
         "securityAudit": "STRIDE analysis completed"
       },
       "links": [
-        { "label": "GitHub Repo", "url": "https://github.com/alazkiyai09/federated-learning-core" }
+        {
+          "label": "GitHub Repo",
+          "url": "https://github.com/alazkiyai09/federated-learning-core"
+        }
       ]
     },
     {
@@ -75,14 +109,22 @@
       "title": "Completed SignGuard ECDSA Verification Module",
       "description": "Implemented cryptographic signature verification for federated learning model updates using ECDSA with dynamic reputation scoring.",
       "projectRef": "signguard-core",
-      "tags": ["federated-learning", "cryptography", "ecdsa", "security"],
+      "tags": [
+        "federated-learning",
+        "cryptography",
+        "ecdsa",
+        "security"
+      ],
       "metrics": {
         "linesOfCode": 2500,
         "experimentsRun": 45,
         "hoursSpent": 8
       },
       "links": [
-        { "label": "GitHub Repo", "url": "https://github.com/alazkiyai09/signguard" }
+        {
+          "label": "GitHub Repo",
+          "url": "https://github.com/alazkiyai09/signguard"
+        }
       ]
     },
     {
@@ -91,7 +133,11 @@
       "type": "paper_read",
       "title": "Study: Byzantine-Robust Federated Learning",
       "description": "Deep dive into recent papers on Byzantine-resilient aggregation strategies for federated learning systems.",
-      "tags": ["federated-learning", "research", "byzantine-robustness"],
+      "tags": [
+        "federated-learning",
+        "research",
+        "byzantine-robustness"
+      ],
       "metrics": {
         "papersRead": 3,
         "hoursSpent": 4
@@ -101,9 +147,13 @@
       "id": "act-2026-02-01-001",
       "date": "2026-02-01T09:15:00Z",
       "type": "milestone_reached",
-      "title": "Three Major GitHub Portfolios Completed",
-      "description": "Successfully completed three comprehensive portfolios: FL Security (30 projects), privacy-preserving-phishing-detection (21 projects), and Production AI (10 projects). Combined 265,000+ lines of production code.",
-      "tags": ["milestone", "portfolio", "achievement"],
+      "title": "Project collections",
+      "description": "Grouped the independent work on federated learning, phishing detection and AI applications.",
+      "tags": [
+        "milestone",
+        "portfolio",
+        "achievement"
+      ],
       "metrics": {
         "totalProjects": 62,
         "totalLinesOfCode": 265000,
@@ -114,10 +164,14 @@
       "id": "act-2026-01-30-001",
       "date": "2026-01-30T16:45:00Z",
       "type": "experiment_run",
-      "title": "FraudwareAnalyzer: 100 Malware Samples Analyzed",
-      "description": "Completed static analysis of 100 banking trojan samples. Extracted behavioral patterns and API call sequences.",
+      "title": "Static analysis notes",
+      "description": "Recorded patterns and API call sequences for a research exercise.",
       "projectRef": "malware-analyzer",
-      "tags": ["security", "malware-analysis", "static-analysis"],
+      "tags": [
+        "security",
+        "malware-analysis",
+        "static-analysis"
+      ],
       "metrics": {
         "experimentsRun": 1,
         "samplesAnalyzed": 100,
@@ -131,7 +185,11 @@
       "title": "Started Byzantine Robustness Research",
       "description": "Beginning research on Byzantine-robust aggregation strategies for federated learning, focusing on Krum, FoolsGold, and multi-layer defenses.",
       "projectRef": "fl-security-ecosystem",
-      "tags": ["byzantine-robustness", "federated-learning", "security"],
+      "tags": [
+        "byzantine-robustness",
+        "federated-learning",
+        "security"
+      ],
       "metrics": {
         "hoursSpent": 2
       }
@@ -142,9 +200,16 @@
       "type": "blog_post",
       "title": "Published: Understanding Byzantine Attacks in FL",
       "description": "Wrote comprehensive blog post explaining different types of Byzantine attacks in federated learning and defense strategies.",
-      "tags": ["blog", "federated-learning", "tutorial"],
+      "tags": [
+        "blog",
+        "federated-learning",
+        "tutorial"
+      ],
       "links": [
-        { "label": "Read Post", "url": "/blog/understanding-byzantine-attacks" }
+        {
+          "label": "Read Post",
+          "url": "/blog/understanding-byzantine-attacks"
+        }
       ]
     },
     {
@@ -154,7 +219,11 @@
       "title": "SignGuard: Reputation System Implementation",
       "description": "Implemented dynamic reputation scoring system for FL clients with decay mechanism and anomaly detection.",
       "projectRef": "signguard-core",
-      "tags": ["federated-learning", "reputation-system", "python"],
+      "tags": [
+        "federated-learning",
+        "reputation-system",
+        "python"
+      ],
       "metrics": {
         "linesOfCode": 280,
         "hoursSpent": 5

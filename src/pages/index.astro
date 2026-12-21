@@ -1,17 +1,13 @@
 ---
 import BaseLayout from '../components/layout/BaseLayout.astro';
 import HeroSection from '../components/sections/HeroSection.astro';
-import ExpertiseSection from '../components/sections/ExpertiseSection.astro';
 import FeaturedWorkSection from '../components/sections/FeaturedWorkSection.astro';
-import CallToActionSection from '../components/sections/CallToActionSection.astro';
 ---
-
-<BaseLayout
-  title="Azka Al Azkiyai — AI Security Researcher"
-  description="AI security engineer building and deploying fraud AI systems. Current stack: 5 synced repositories and 7 live Cloud Run services across API and UI workloads."
->
+<BaseLayout>
   <HeroSection />
-  <ExpertiseSection />
   <FeaturedWorkSection />
-  <CallToActionSection />
+  <p class="link-row more">
+    <a href="/projects/">All work</a>
+    <a href="/research/">Research and publications</a>
+  </p>
 </BaseLayout>

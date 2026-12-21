@@ -1,65 +1,28 @@
 ---
-title: "Fraud Agent Monitor"
+title: "Which cases get a draft?"
+accent: "a draft?"
+projectName: "Fraud Agent Monitor"
+kind: "simulated"
 status: "completed"
-category: "production-ai"
-tags:
-  - fraud-detection
-  - agents
-  - langgraph
-  - fastapi
-  - streamlit
-summary: "LangGraph-based monitoring pipeline with 4 specialized fraud agents, deployed as API and dashboard services on Cloud Run."
-technologies:
-  - Python
-  - LangGraph
-  - FastAPI
-  - Streamlit
-  - Docker
-metrics:
-  cloudRunServices: 2
-  agents: 4
-  pipelineStages: 4
-  p0Checks: "8/8"
-startDate: "2026-03-28"
-completedDate: "2026-04-05"
+category: "Fraud operations"
+tags: ["triage"]
+technologies: ["LangGraph"]
 repository: "https://github.com/alazkiyai09/fraud-agent-monitor"
-demo: "https://fraud-monitor-demo-5tphgb6fsa-as.a.run.app"
+evidenceBasis: "Simulated fraud operations · Code walkthrough"
+decisionOwner: "Fraud team lead"
+summary: "The risk level determines whether the workflow writes a draft. I’d have an analyst verify the draft before it leaves the team."
+linkLabel: "Trace the decision"
+figures:
+  - filename: "investigation-routing.svg"
+    caption: "The code routes cases. Analyst approval is a proposed handoff."
 ---
 
-## Overview
+## Follow the low-risk branch
 
-Fraud Agent Monitor orchestrates four task-specific agents to score suspicious financial behavior and produce analyst-ready output:
+After analysis and pattern detection, the [routing function](https://github.com/alazkiyai09/fraud-agent-monitor/blob/main/app/agents/graph.py) sends medium, high and critical risk to report generation. A low-risk case ends before drafting. A missing risk assessment also falls through. An empty draft queue alone cannot establish that the team reviewed every risk.
 
-1. Transaction Analyzer
-2. Pattern Detector
-3. Risk Scorer
-4. Report Generator
+## What the team lead should check
 
-## Live Deployment
+LangGraph makes the branch explicit. A simple function can handle a fixed workflow. I’d have a reviewer verify every draft against the input, flag incomplete assessments and audit a sample of low-risk cases. A draft always needs human review before filing.
 
-- UI: https://fraud-monitor-demo-5tphgb6fsa-as.a.run.app
-- API docs: https://fraud-monitor-api-5tphgb6fsa-as.a.run.app/docs
-- Latest ready revisions:
-  - `fraud-monitor-demo-00007-5n4`
-  - `fraud-monitor-api-00004-55b`
-- Traffic split: 100% on latest revisions
-
-## API Surface
-
-- `POST /monitor` to execute the full multi-agent orchestration
-- `POST /agents/{name}/invoke` to test an individual agent
-- `GET /health` for graph and runtime checks
-
-## Validation Snapshot
-
-Phase 3 automated checks passed `8/8` monitor scenarios, including:
-
-- suspicious wire execution with full trace,
-- elevated risk scoring and typology detection,
-- SAR report generation output,
-- normal payment low-risk behavior.
-
-## GitHub Status
-
-- Repository: [fraud-agent-monitor](https://github.com/alazkiyai09/fraud-agent-monitor)
-- Latest `main` commit verified on April 5, 2026: `2e75f91`
+Compare missed escalations per 100 reviewed cases and edits per draft with manual triage. Retain manual triage if the review burden grows or an important case bypasses review.

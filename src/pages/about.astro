@@ -1,166 +1,56 @@
 ---
 import BaseLayout from '../components/layout/BaseLayout.astro';
-import SectionHeader from '../components/ui/SectionHeader.astro';
-import Timeline from '../components/features/Timeline.astro';
+import CaseFigure from '../components/cases/CaseFigure.astro';
+import Publications from '../components/sections/Publications.astro';
 import profile from '../data/profile.json';
-import education from '../data/education.json';
 import experience from '../data/experience.json';
-
-const title = 'About - Azka';
-const description = 'Learn about my background in financial fraud detection, research in federated learning security, and academic journey in computer science.';
-
-// Timeline events from experience and education
-const timelineEvents = [
-  ...experience.experience.map(exp => ({
-    date: exp.period.start,
-    title: `${exp.title} at ${exp.company}`,
-    description: exp.description,
-    type: (exp.category === 'research' ? 'milestone' : 'project') as 'milestone' | 'project'
-  })),
-  ...education.education.map(edu => ({
-    date: edu.period.start,
-    title: `${edu.degree} - ${edu.institution}`,
-    description: edu.thesis || `GPA: ${edu.gpa}`,
-    type: 'milestone' as const
-  }))
-].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
-
-// Skills matrix grouped by domain
-const skillsMatrix = {
-  'Federated Learning & Security': ['PyTorch', 'Flower', 'PySyft', 'Opacus', 'TenSEAL', 'scikit-learn'],
-  'Fraud Detection & ML': ['TensorFlow', 'SAS Fraud Management', 'SAS Viya', 'Power BI', 'scikit-learn'],
-  'Security Research': ['Adversarial ML', 'Steganography', 'Penetration Testing', 'Threat Modeling', 'Byzantine Robustness'],
-  'Cryptography': ['ECDSA', 'AES', "Shamir's Secret Sharing", 'TenSEAL'],
-  'Engineering': ['FastAPI', 'Docker', 'LangChain', 'LangGraph', 'React', 'SQL', 'IBM DB2', 'Git']
-};
+import { education } from '../data/education.json';
+const degree = education[0];
 ---
-
-<BaseLayout title={title} description={description}>
-  <div class="min-h-screen bg-bg-primary section-padding">
-    <div class="container-custom">
-      <div class="max-w-4xl mx-auto space-y-12">
-        <!-- Hero Section -->
-        <SectionHeader
-          label="ABOUT"
-          title="Building Trustworthy AI Systems"
-          description="Bridging the gap between theoretical research and production-ready secure AI systems"
-          centered={true}
-          level={1}
-        />
-
-        <!-- Extended Bio -->
-        <section class="glass-card p-8 md:p-10">
-          <p class="text-text-primary text-lg leading-relaxed mb-6">
-            I'm an AI Security Researcher with a journey that took me from IT consulting to fraud detection operations, and now to the frontiers of federated learning security. My path wasn't linear—I started in software engineering, moved into detecting financial crimes at major Indonesian financial institutions, and found myself drawn to the deeper question: how do we build AI systems that remain secure when no single party can be fully trusted?
-          </p>
-          <p class="text-text-muted leading-relaxed mb-6">
-            For 3+ years, I led fraud detection operations at ITSEC Asia, maintaining 99.9%+ SLA on real-time systems processing millions of daily transactions. My work included deployments at major Indonesian financial institutions including Bank Rakyat Indonesia (BRI), where I saw firsthand the gap between academic security research and production constraints—budgets, latency requirements, and the reality that adversaries don't follow the threat models in papers. This experience drove me toward federated learning research, exploring how to build secure, collaborative ML systems that work within real-world constraints. I've published research in steganography (Springer LNNS vol. 285) and focus on practical defenses for federated learning environments.
-          </p>
-          <p class="text-text-muted leading-relaxed">
-            Now I focus on federated learning defense: building systems like SignGuard that combine ECDSA signatures with anomaly detection to achieve 94.5% attack detection rates. My work sits at the intersection of cryptographic verification and adversarial robustness—developing practical Byzantine-robust aggregation methods and anomaly detection techniques that scale to real-world deployments.
-          </p>
-          <div class="mt-6">
-            <a
-              href="/resume.pdf"
-              class="inline-flex items-center gap-2 text-accent hover:text-accent-light font-medium transition-colors duration-200"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-              </svg>
-              Download my full resume (PDF)
-            </a>
-          </div>
-        </section>
-
-        <!-- Skills Matrix -->
-        <section>
-          <SectionHeader
-            label="SKILLS"
-            title="Technical Expertise"
-            description="Technologies and tools I use to build secure, production-ready AI systems"
-          />
-
-          <div class="grid md:grid-cols-2 gap-6">
-            {Object.entries(skillsMatrix).map(([domain, skills]) => (
-              <div class="glass-card p-6">
-                <h3 class="font-display font-bold text-text-primary text-xl mb-4">
-                  {domain}
-                </h3>
-                <div class="flex flex-wrap gap-2">
-                  {skills.map((skill) => (
-                    <span class="badge-subtle">
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <!-- Professional Timeline -->
-        <section>
-          <SectionHeader
-            label="JOURNEY"
-            title="Professional Timeline"
-            description="My career path from industry to research"
-          />
-
-          <Timeline events={timelineEvents} />
-        </section>
-
-        <!-- Education -->
-        <section class="glass-card p-8">
-          <div class="flex items-start gap-6">
-            <div class="p-4 bg-accent/10 rounded-xl">
-              <svg class="w-8 h-8 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z" />
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
-              </svg>
-            </div>
-            <div class="flex-1">
-              <h3 class="font-display font-bold text-text-primary text-xl mb-2">
-                {education.education[0].degree}
-              </h3>
-              <p class="text-text-muted mb-4">{education.education[0].institution}</p>
-              <div class="grid md:grid-cols-3 gap-4 text-sm">
-                <div>
-                  <span class="text-text-subtle">Period</span>
-                  <p class="text-text-primary font-medium">
-                    {new Date(education.education[0].period.start).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}
-                    {' – '}
-                    {new Date(education.education[0].period.end).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}
-                  </p>
-                </div>
-                <div>
-                  <span class="text-text-subtle">GPA</span>
-                  <p class="text-text-primary font-medium">{education.education[0].gpa}</p>
-                </div>
-                <div>
-                  <span class="text-text-subtle">Location</span>
-                  <p class="text-text-primary font-medium">{profile.location.city}, {profile.location.country}</p>
-                </div>
-              </div>
-              <p class="text-text-subtle text-sm mt-3 italic">
-                * Completed while working full-time in industry
-              </p>
-            </div>
-          </div>
-        </section>
-
-        <!-- Beyond Work -->
-        <section class="glass-card p-8">
-          <h2 class="font-display font-bold text-text-primary text-2xl mb-4">
-            Beyond the Code
-          </h2>
-          <p class="text-text-muted leading-relaxed">
-            When I step away from the terminal, I'm usually building things in Roblox Studio or experimenting with game mechanics. There's something fascinating about creating interactive systems that thousands of people can explore and enjoy—it's the same drive that pulls me toward distributed systems, just in a more playful context. I also spend time producing electronic music, which scratches a different creative itch than programming. The connection between pattern-based music production and algorithmic thinking isn't lost on me, and I find that switching between these different modes keeps my perspective fresh.
-          </p>
-          <p class="text-text-muted leading-relaxed mt-4">
-            Lately I've been diving deeper into game development, learning how the same principles I apply to secure systems—state management, race conditions, trust boundaries—show up in multiplayer game architecture. It's a reminder that the best engineering insights often come from seemingly unrelated fields.
-          </p>
-        </section>
+<BaseLayout title="About">
+  <header class="opening">
+    <p class="eyebrow">{profile.title} · {profile.location}</p>
+    <h1>{profile.name}</h1>
+    <p class="link-row">
+      <a href={profile.resume}>Résumé</a>
+      <a href="/contact/">Contact</a>
+    </p>
+  </header>
+  <section class="entry">
+    <h2>How I work</h2>
+    <p>I start by asking the person who uses the system what decision they need to make. I trace an example through the software, compare options with the team and test the change. For a release, I document how to roll it back and show the users how to investigate the next issue.</p>
+  </section>
+  <h2 class="section-title">Experience</h2>
+  {experience.map(role => (
+    <section class="entry">
+      <p class="eyebrow">{role.dates}</p>
+      <div>
+        <h3>{role.title}</h3>
+        <p>{role.description}</p>
       </div>
+    </section>
+  ))}
+  <h2 class="section-title">Working with bank staff</h2>
+  <p><a href="/projects/missing-transactions/">Read the missing transactions investigation</a></p>
+  <section class="spread supporting" id="reporting">
+    <div>
+      <h3>How did the monthly report become easier to prepare?</h3>
+      <p>I wrote Python and SQL tools that combined daily extracts and application logs into Excel-ready files. I filtered out non-transaction records and added logging for failed runs. Other engineers used the scripts for their own reporting. Reviewing the figures was a separate step.</p>
     </div>
-  </div>
+    <CaseFigure figure={{ filename: 'reporting-workflow.svg', caption: 'Python prepares the files. Engineers review them separately.' }} eager />
+  </section>
+  <section class="spread supporting" id="monitoring">
+    <div>
+      <h3>How quickly could operators see an update?</h3>
+      <p>The bank’s operations team needed more frequent updates. I prepared feeds from application logs and SQL queries for the bank’s monitoring tools. The bank managed the infrastructure. A more frequent refresh tells us when staff can see an update. It says little about how quickly someone responds.</p>
+    </div>
+    <CaseFigure figure={{ filename: 'monitoring-refresh.svg', caption: 'Illustrative refresh intervals. Incident response is measured separately.' }} />
+  </section>
+  <section class="entry">
+    <h2>Education</h2>
+    <p>{degree.degree}, {degree.institution} · February 2021<br />{degree.location} · GPA {degree.gpa}</p>
+  </section>
+  <h2 class="section-title">Published work</h2>
+  <Publications />
+  <a href="/research/">More research</a>
 </BaseLayout>

@@ -1,0 +1,20 @@
+---
+import figures from '../../data/figures.json';
+interface Props {
+  figure: { filename: string; caption: string };
+  eager?: boolean;
+}
+const { figure, eager = false } = Astro.props;
+const key = figure.filename.replace(/\.svg$/, '');
+const meta = figures[key as keyof typeof figures];
+if (!meta) throw new Error(`Missing figure description for ${figure.filename}`);
+const src = '/images/cases/' + figure.filename;
+---
+<figure>
+  <img src={src} width={meta.width} height={meta.height} alt={meta.description}
+    loading={eager ? 'eager' : 'lazy'} />
+  <figcaption>
+    {figure.caption}
+    <a href={src} aria-label={'Enlarge figure — ' + meta.title}>Enlarge figure</a>
+  </figcaption>
+</figure>

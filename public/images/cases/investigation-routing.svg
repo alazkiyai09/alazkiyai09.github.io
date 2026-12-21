@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320" width="560" height="320" role="img" aria-labelledby="investigation-routing-title investigation-routing-desc">
+<title id="investigation-routing-title">When does a draft report get written?</title>
+<desc id="investigation-routing-desc">Source behavior in the Fraud Agent Monitor graph. After analysis, pattern detection and risk scoring, low risk ends the graph. Medium, high or critical risk routes to a draft report. Human review is a proposed operational step.</desc>
+<rect x="0" y="0" width="560" height="320" fill="#E6EEF2" stroke="none"/>
+<text x="24" y="37" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" fill="#1E2623">Investigation routing</text>
+<text x="530" y="37" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" fill="#495950">Code walkthrough</text>
+<text x="26" y="88" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" fill="#234F73">Analyze</text>
+<line x1="115" y1="82" x2="178" y2="82" stroke="#234F73" stroke-width="2"/>
+<line x1="171" y1="76" x2="178" y2="82" stroke="#234F73" stroke-width="2"/>
+<line x1="171" y1="88" x2="178" y2="82" stroke="#234F73" stroke-width="2"/>
+<text x="199" y="88" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" fill="#234F73">Find patterns</text>
+<line x1="345" y1="82" x2="400" y2="82" stroke="#234F73" stroke-width="2"/>
+<line x1="393" y1="76" x2="400" y2="82" stroke="#234F73" stroke-width="2"/>
+<line x1="393" y1="88" x2="400" y2="82" stroke="#234F73" stroke-width="2"/>
+<text x="421" y="88" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" fill="#234F73">Score risk</text>
+<line x1="472" y1="101" x2="472" y2="123" stroke="#234F73" stroke-width="1.5"/>
+<line x1="113" y1="123" x2="472" y2="123" stroke="#234F73" stroke-width="1.5"/>
+<line x1="113" y1="123" x2="113" y2="145" stroke="#234F73" stroke-width="1.5"/>
+<circle cx="113" cy="145" r="4" fill="#234F73" stroke="none" stroke-width="2"/>
+<line x1="396" y1="123" x2="396" y2="145" stroke="#234F73" stroke-width="1.5"/>
+<circle cx="396" cy="145" r="4" fill="#234F73" stroke="none" stroke-width="2"/>
+<text x="113" y="175" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" fill="#1E2623">Low</text>
+<text x="396" y="175" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" fill="#1E2623">Medium / High / Critical</text>
+<rect x="25" y="194" width="176" height="49" fill="#FFFFFF" stroke="none"/>
+<rect x="260" y="194" width="272" height="49" fill="#FFFFFF" stroke="none"/>
+<text x="113" y="225" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" fill="#234F73">End</text>
+<text x="396" y="225" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" fill="#176359">Draft report</text>
+<text x="25" y="291" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" fill="#495950">Proposed handoff</text>
+<text x="529" y="291" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" fill="#1E2623">Analyst checks the draft</text>
+</svg>

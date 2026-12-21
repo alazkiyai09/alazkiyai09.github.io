@@ -14,7 +14,7 @@ const flowStages: FlowStage[] = [
     id: 'transaction',
     label: 'Transaction Stream',
     description: 'Real-time transaction data ingestion',
-    details: ['Kafka message queue', '10M+ daily transactions', 'Multi-source aggregation', 'Schema validation'],
+    details: ['Kafka message queue', 'Multi-source aggregation', 'Schema validation'],
     type: 'data'
   },
   {
@@ -28,7 +28,7 @@ const flowStages: FlowStage[] = [
     id: 'features',
     label: 'Feature Engineering',
     description: 'Real-time feature extraction and transformation',
-    details: ['300+ engineered features', 'Temporal aggregations', 'Behavioral patterns', 'Cross-entity features'],
+    details: ['Temporal aggregations', 'Behavioral patterns', 'Cross-entity features'],
     type: 'process'
   },
   {
@@ -42,7 +42,7 @@ const flowStages: FlowStage[] = [
     id: 'scoring',
     label: 'Real-time Scoring API',
     description: 'Low-latency fraud scoring service',
-    details: ['<10ms latency', '99.9% SLA', 'Horizontal scaling', 'Load balancing'],
+    details: ['Horizontal scaling', 'Load balancing'],
     type: 'output'
   },
   {
@@ -62,10 +62,10 @@ const flowStages: FlowStage[] = [
 ];
 
 const models = [
-  { name: 'LSTM', description: 'Sequential pattern detection for transaction sequences', accuracy: '96.2%' },
-  { name: 'XGBoost', description: 'Gradient boosting for tabular feature classification', accuracy: '94.8%' },
-  { name: 'Isolation Forest', description: 'Unsupervised anomaly detection', accuracy: '89.3%' },
-  { name: 'Autoencoder', description: 'Reconstruction error-based anomaly scoring', accuracy: '91.7%' },
+  { name: 'LSTM', description: 'Sequential pattern detection for transaction sequences' },
+  { name: 'XGBoost', description: 'Gradient boosting for tabular feature classification' },
+  { name: 'Isolation Forest', description: 'Unsupervised anomaly detection' },
+  { name: 'Autoencoder', description: 'Reconstruction error-based anomaly scoring' },
 ];
 
 const FraudDetectionFlow: React.FC = () => {
@@ -84,8 +84,7 @@ const FraudDetectionFlow: React.FC = () => {
   return (
     <DiagramWrapper
       title="Fraud Detection Pipeline"
-      description="Production ML pipeline for real-time transaction fraud detection"
-      showKeyMetric={{ value: '99.9% SLA', label: '<10ms Scoring · 10M+ Daily Transactions' }}
+      description="Illustrative workflow for reviewing transaction scores"
     >
       {/* Main Flow */}
       <div className="flex flex-col xl:flex-row items-center justify-center gap-2 xl:gap-3 flex-wrap mb-6">
@@ -124,7 +123,6 @@ const FraudDetectionFlow: React.FC = () => {
                   <span className="text-sm font-medium text-text-primary">{model.name}</span>
                   <p className="text-xs text-text-muted">{model.description}</p>
                 </div>
-                <span className="text-sm font-bold text-purple-300">{model.accuracy}</span>
               </div>
             ))}
           </div>
@@ -151,7 +149,7 @@ const FraudDetectionFlow: React.FC = () => {
                 </svg>
               </div>
               <div>
-                <span className="text-sm font-medium text-text-primary">&lt;10ms Latency</span>
+                <span className="text-sm font-medium text-text-primary">Latency</span>
                 <p className="text-xs text-text-muted">P99 response time</p>
               </div>
             </div>
@@ -162,8 +160,8 @@ const FraudDetectionFlow: React.FC = () => {
                 </svg>
               </div>
               <div>
-                <span className="text-sm font-medium text-text-primary">99.9% SLA</span>
-                <p className="text-xs text-text-muted">Monthly uptime guarantee</p>
+                <span className="text-sm font-medium text-text-primary">Availability</span>
+                <p className="text-xs text-text-muted">Monitor service health</p>
               </div>
             </div>
           </div>

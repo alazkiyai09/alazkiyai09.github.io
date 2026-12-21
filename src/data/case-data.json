@@ -1,0 +1,92 @@
+{
+  "procureFlow": {
+    "evidence": "Simulated client engagement. All prices and timing assumptions are illustrative.",
+    "currency": "IDR",
+    "quotes": [
+      {
+        "supplier": "A",
+        "quoted": 12000000,
+        "additionalFreight": 900000,
+        "delivered": 12900000
+      },
+      {
+        "supplier": "B",
+        "quoted": 12400000,
+        "additionalFreight": 0,
+        "freightIncluded": true,
+        "delivered": 12400000
+      }
+    ],
+    "lowerCost": "B",
+    "difference": 500000,
+    "pilot": {
+      "manualMinutes": 20,
+      "assistedMinutes": 12,
+      "upkeepHoursPerMonth": 2,
+      "points": [
+        {
+          "pairsPerMonth": 0,
+          "netHours": -2
+        },
+        {
+          "pairsPerMonth": 15,
+          "netHours": 0
+        },
+        {
+          "pairsPerMonth": 60,
+          "netHours": 6
+        },
+        {
+          "pairsPerMonth": 120,
+          "netHours": 14
+        }
+      ]
+    }
+  },
+  "releaseGuard": {
+    "evidence": "Fictional API responses for an illustrative retail contract",
+    "state": "confirmed",
+    "baseline": {
+      "status": 200,
+      "deliveryDate": "2026-12-21"
+    },
+    "candidate": {
+      "status": 200,
+      "deliveryDate": null
+    },
+    "decision": "Hold pending review"
+  },
+  "fraudShield": {
+    "evidence": "Manual review of the public sample. Not model output.",
+    "source": "https://github.com/alazkiyai09/fraudshield-rag/blob/93bb4fac74291a33b13d80bb3d1365a7f3421a50/data/sample/sample_transactions.csv",
+    "outgoing": [
+      {
+        "id": "TX-1001",
+        "account": "AC-77821",
+        "to": "AC-99002",
+        "usd": 9500,
+        "timestamp": "2025-07-03T10:15:00Z",
+        "note": "Repeated transfers below manual review threshold"
+      },
+      {
+        "id": "TX-1002",
+        "account": "AC-77821",
+        "to": "AC-99003",
+        "usd": 9800,
+        "timestamp": "2025-07-03T10:42:00Z",
+        "note": "Three rapid outgoing wires within one hour"
+      }
+    ],
+    "spacingMinutes": 27,
+    "thirdTransfer": "unverified"
+  },
+  "bank": {
+    "evidence": "Real investigation with synthetic illustration. No actual IDs or counts.",
+    "inputs": [
+      "A-01",
+      "A-02",
+      "A-03"
+    ],
+    "output": "B-01"
+  }
+}

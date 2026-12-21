@@ -53,8 +53,6 @@
       ],
       "technologies": ["PyTorch", "TenSEAL", "Opacus", "Intel SGX", "FastAPI", "React"],
       "repository": "https://github.com/alazkiyai09/fedphish-platform",
-      "demo": "",
-      "demoNote": "Demo deployment in progress - see repository for setup instructions",
       "category": "portfolio"
     },
     {

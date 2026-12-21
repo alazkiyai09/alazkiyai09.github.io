@@ -1,83 +1,43 @@
 ---
 import BaseLayout from '../../components/layout/BaseLayout.astro';
-import { getCollection } from 'astro:content';
-import SectionHeader from '../../components/ui/SectionHeader.astro';
-import InteractiveFilter from '../../components/ui/InteractiveFilter.jsx';
-import publications from '../../data/publications.json';
-import activityLog from '../../data/activity-log.json';
-
-const allProjects = await getCollection('projects');
-const sortedProjects = allProjects.sort((a, b) => (a.data.title || '').localeCompare(b.data.title || ''));
-const featuredSlugs = [
-  'fraudshield-rag',
-  'medicaidguard-deploy',
-  'fraud-agent-monitor',
-  'fraud-llm-finetune',
-  'fraud-ai-portfolio'
-];
-const featuredProjects = sortedProjects.filter((project) =>
-  featuredSlugs.includes(project.slug)
-);
-const totalPortfolioLoc = activityLog.activities.reduce((sum, activity) => {
-  if (activity.type !== 'portfolio_complete') return sum;
-  return sum + Number(activity.metrics?.linesOfCode || 0);
-}, 0);
-const compactLoc = totalPortfolioLoc >= 1000 ? `${Math.round(totalPortfolioLoc / 1000)}K+` : String(totalPortfolioLoc);
-const publishedResearchCount = publications.publications.length;
-
-// Define filter categories with display labels
-const filterCategories = ['All', 'FL Security', 'Fraud Detection', 'Production AI', 'Cryptography', 'Finance', 'Healthcare'];
-
-// Map all projects into raw serializable data for React component
-const mappedProjects = sortedProjects.map(p => ({
-  slug: p.slug,
-  title: p.data.title,
-  summary: p.data.summary,
-  category: p.data.category,
-  status: p.data.status,
-  tags: p.data.tags || [],
-  technologies: p.data.technologies || [],
-  repository: p.data.repository,
-  demo: p.data.demo
-}));
-
-const title = 'Projects - Azka';
-const description = `${sortedProjects.length} projects spanning deployed fraud AI systems, security research, and production ML engineering.`;
+import CaseFigure from '../../components/cases/CaseFigure.astro';
+import { getWork } from '../../utils/content-utils';
+const { featured, supporting, archive } = await getWork();
+const categories = [...new Set(archive.map(entry => entry.data.category))].sort();
 ---
-
-<BaseLayout title={title} description={description}>
-  <div class="section-padding container-custom">
-    <!-- Section Header -->
-    <SectionHeader
-      label="Portfolio"
-      title="Research Projects"
-      description={`${sortedProjects.length} projects with an active fraud AI launch stack: 5 synced repos and 7 live Cloud Run services`}
-      centered={true}
-      level={1}
-      class="mb-12"
-    />
-
-    <!-- Stats -->
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto mb-16">
-      <div class="glass-card p-4 text-center">
-        <div class="text-stat text-accent">{sortedProjects.length}</div>
-        <div class="text-sm text-text-muted">Curated Projects</div>
+<BaseLayout title="Work" description="A bank investigation, simulated business decisions from independent projects, and educational work.">
+  <h1 class="page-title">Work</h1>
+  {featured.map(({ slug, data }) => (
+    <article class="story-row">
+      <p class="eyebrow">{data.evidenceBasis}</p>
+      <div>
+        <h2>{data.title}</h2>
+        <p>{data.kind === 'simulated' && <strong>{data.projectName} · </strong>}{data.homeTeaser}</p>
       </div>
-      <div class="glass-card p-4 text-center">
-        <div class="text-stat text-accent-light">{featuredProjects.length}</div>
-        <div class="text-sm text-text-muted">Featured</div>
+      <a href={'/projects/' + slug + '/'}>{data.linkLabel}</a>
+    </article>
+  ))}
+  <h2 class="section-title">Operations and research</h2>
+  {supporting.map(({ slug, data }) => (
+    <article class="spread supporting">
+      <div>
+        <p class="eyebrow">{data.projectName} · {data.evidenceBasis}</p>
+        <h3>{data.title}</h3>
+        <p>{data.summary}</p>
+        <a href={'/projects/' + slug + '/'}>{data.linkLabel}</a>
       </div>
-      <div class="glass-card p-4 text-center">
-        <div class="text-stat text-accent-pale">{compactLoc}</div>
-        <div class="text-sm text-text-muted">Lines of Code</div>
-      </div>
-      <div class="glass-card p-4 text-center">
-        <div class="text-stat text-accent">{publishedResearchCount}</div>
-        <div class="text-sm text-text-muted">Published Research</div>
-      </div>
-    </div>
-
-    <!-- Interactive Filter & Grid -->
-    <InteractiveFilter client:load categories={filterCategories} projects={mappedProjects} />
-  </div>
+      {data.figures && <CaseFigure figure={data.figures[0]} />}
+    </article>
+  ))}
+  <h2 class="section-title">Project archive</h2>
+  {categories.map(category => (
+    <section class="entry">
+      <h3>{category}</h3>
+      <ul>
+        {archive.filter(item => item.data.category === category).map(({ slug, data }) => (
+          <li><a href={'/projects/' + slug + '/'}>{data.title}</a> — {data.summary}</li>
+        ))}
+      </ul>
+    </section>
+  ))}
 </BaseLayout>

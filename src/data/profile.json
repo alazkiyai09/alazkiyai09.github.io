@@ -1,41 +1,13 @@
 {
   "name": "Ahmad Whafa Azka Al Azkiyai",
   "displayName": "Azka Al Azkiyai",
-  "title": "AI Security Researcher & Fraud Detection Specialist",
-  "tagline": "Federated Learning Security | Adversarial ML | Privacy-Preserving AI",
-  "location": {
-    "city": "Jakarta",
-    "region": "DKI Jakarta",
-    "country": "Indonesia",
-    "flag": "🇮🇩",
-    "timezone": "Asia/Jakarta",
-    "availableForRemote": true
-  },
-  "status": {
-    "current": "Open to Opportunities",
-    "openTo": ["AI Engineering roles", "Research collaborations", "Consulting opportunities", "Full-time positions"]
-  },
-  "bio": {
-    "short": "AI Security Researcher with 4+ years production experience in financial fraud detection. Building modular ecosystems across federated learning security, adversarial ML, and cryptographic verification.",
-    "long": "AI Security Researcher with over 4 years of experience in financial fraud detection. My work focuses on securing federated learning systems against adversarial attacks while preserving data privacy through cryptographic techniques, with modular ecosystem architecture for production AI systems. Published researcher in steganography (Springer LNNS vol 285)."
-  },
-  "contact": {
-    "email": "azka.alazkiyai@outlook.com",
-    "phone": "+62 813-6664-9092"
-  },
+  "title": "Solutions & Implementation Engineer",
+  "location": "Jakarta, Indonesia",
+  "intro": "I spent over three years working alongside a bank’s fraud team. I traced missing transactions, built Python and SQL reporting tools other engineers adopted, and trained staff to investigate incidents. Today I build AI-assisted workflows for purchasing and software testing.",
+  "contact": { "email": "azka.alazkiyai@outlook.com" },
   "social": {
     "github": "https://github.com/alazkiyai09",
     "linkedin": "https://www.linkedin.com/in/azka-alazkiyai/"
   },
-  "resume": "/resume.pdf",
-  "taglines": [
-    "Building trustworthy AI systems through adversarial robustness",
-    "4+ years detecting financial fraud, now securing federated learning",
-    "Privacy-preserving machine learning for the next generation of AI",
-    "From financial fraud to Byzantine attacks: securing AI at scale"
-  ],
-  "achievements": {
-    "totalPublications": 2,
-    "yearsExperience": 4
-  }
+  "resume": "/resume.pdf"
 }

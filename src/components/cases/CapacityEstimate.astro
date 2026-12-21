@@ -1,0 +1,27 @@
+---
+import { procureFlow } from '../../data/case-data.json';
+import CaseFigure from './CaseFigure.astro';
+import EvidenceTable from './EvidenceTable.astro';
+interface Props { figure: {filename: string; caption: string} }
+const { pilot } = procureFlow;
+---
+<section class="capacity">
+  <p class="eyebrow">ProcureFlow · Pilot proposal · Illustrative assumptions</p>
+  <h2>When would assisted review <em>be worth the effort?</em></h2>
+  <div class="spread">
+    <CaseFigure figure={Astro.props.figure} />
+    <div>
+      <h3>What the estimate assumes</h3>
+      <p>Suppose a pair takes 20 minutes manually or 12 minutes with assistance, including corrections. Allow two hours of upkeep each month.</p>
+      <p>At 60 pairs that leaves six hours of capacity. This estimate excludes setup, training, hosting and vendor fees. Financial return would require actual costs.</p>
+    </div>
+  </div>
+  <p>Monthly net hours = pairs × (20 − 12) / 60 − 2</p>
+  <EvidenceTable caption="Illustrative capacity after upkeep" headings={['Quote pairs per month', 'Net hours per month']}
+    rows={pilot.points.map(v => [String(v.pairsPerMonth) + ' pairs', String(v.netHours).replace('-', '−')])} />
+  <div class="prose">
+    <h3>What I’d measure</h3>
+    <p>I’d alternate which method runs first on the same mix of pairs. Record median minutes per pair, corrections and missed charges per 100 comparisons, and reasons for rejection.</p>
+    <p>The manager should expand only if total time improves after upkeep and mandatory charge omissions do not increase. For a critical omission, return to manual review and inspect the source clause.</p>
+  </div>
+</section>

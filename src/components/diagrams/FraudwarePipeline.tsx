@@ -79,7 +79,6 @@ const FraudwarePipeline: React.FC = () => {
     <DiagramWrapper
       title="Malware Analysis Pipeline"
       description="Static analysis pipeline for Windows PE file classification"
-      showKeyMetric={{ value: '95.7%', label: 'Accuracy · 50+ Malware Families' }}
     >
       {/* Pipeline Flow */}
       <div className="flex flex-col lg:flex-row items-center justify-center gap-2 lg:gap-3 flex-wrap">

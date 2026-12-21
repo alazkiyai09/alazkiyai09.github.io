@@ -1,0 +1,12 @@
+---
+import { procureFlow } from '../../data/case-data.json';
+import EvidenceTable from './EvidenceTable.astro';
+const price = (n: number) => 'Rp' + n.toLocaleString('en-US');
+const rows = procureFlow.quotes.map(q => [
+  'Supplier ' + q.supplier, price(q.quoted),
+  q.freightIncluded ? 'Included' : price(q.additionalFreight), price(q.delivered),
+]);
+---
+<EvidenceTable caption="Fictional quotations · IDR"
+  headings={['Supplier', 'Quoted amount', 'Freight', 'Delivered cost']} rows={rows} />
+<p class="finding">B costs {price(procureFlow.difference)} less.</p>

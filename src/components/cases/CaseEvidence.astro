@@ -1,0 +1,83 @@
+---
+import type { Project } from '../../utils/content-utils';
+import { releaseGuard, fraudShield } from '../../data/case-data.json';
+import QuoteComparison from './QuoteComparison.astro';
+import CaseFigure from './CaseFigure.astro';
+import EvidenceTable from './EvidenceTable.astro';
+
+interface Props { project: Project }
+const { slug, data } = Astro.props.project;
+const figures = data.figures ?? [];
+const { baseline, candidate, decision } = releaseGuard;
+const transfers = fraudShield.outgoing.map(tx =>
+  [tx.id, tx.timestamp.slice(11,16), tx.to, tx.usd.toLocaleString('en-US')]);
+---
+{slug === 'missing-transactions' && (
+  <ol class="steps">
+    <li>
+      <p class="eyebrow">01 / Input</p>
+      <h2>Start at the interface</h2>
+      <p>I compared what came through the banking interface with what SAS Fraud Management processed.</p>
+    </li>
+    <li>
+      <p class="eyebrow">02 / Processing</p>
+      <h2>Check the converter</h2>
+      <p>I used Postman and SAS testing tools to follow the records through the converter and into the rules engine.</p>
+    </li>
+    <li>
+      <p class="eyebrow">03 / Interpretation</p>
+      <h2>Explain the lower count</h2>
+      <p>The converter’s mapping combined several transactions into one record. That explained why a downstream count could be lower even when the transactions had arrived.</p>
+    </li>
+  </ol>
+)}
+{slug === 'procureflow' && (
+  <div class="quotes">
+    <div class="spread">
+      <div>
+        <p class="eyebrow">01 / Check the original terms</p>
+        <CaseFigure figure={figures[0]} eager />
+      </div>
+      <div>
+        <p class="eyebrow">02 / Compare on the same basis</p>
+        <CaseFigure figure={figures[1]} />
+      </div>
+    </div>
+    <QuoteComparison />
+  </div>
+)}
+{slug === 'releaseguard' && (
+  <section>
+    <div class="spread evidence-pair">
+      <CaseFigure figure={figures[0]} eager />
+      <div>
+        <h2>Decision for the release lead</h2>
+        <p>Hold the rollout. Both versions return HTTP 200, but the candidate returns <code>null</code> for the date on a confirmed order.</p>
+        <h2>Proposed test design</h2>
+        <p>Check the order state and the required field alongside the status code. A successful request can still leave dispatch unable to schedule pickup.</p>
+      </div>
+    </div>
+    <EvidenceTable caption="Example contract · confirmed order" headings={['Check', 'Baseline', 'Candidate']}
+      rows={[
+        ['HTTP status', String(baseline.status), String(candidate.status)],
+        ['deliveryDate', baseline.deliveryDate, String(candidate.deliveryDate)],
+        ['Decision', 'Continue', decision],
+      ]} />
+  </section>
+)}
+{slug === 'fraudshield-rag' && (
+  <section>
+    <div class="spread evidence-pair">
+      <CaseFigure figure={figures[0]} eager />
+      <div>
+        <p class="eyebrow">Note on TX-1002</p>
+        <blockquote>“{fraudShield.outgoing[1].note}”</blockquote>
+        <h2>My recommendation</h2>
+        <p>I can verify two rows, 27 minutes apart. I’d ask for the full export before reporting a third transfer.</p>
+      </div>
+    </div>
+    <EvidenceTable caption="Manual reading · outgoing transfers from AC-77821 on 3 July 2025"
+      headings={['Record', 'Time UTC', 'To', 'USD']} rows={transfers} />
+    <p><a href={fraudShield.source}>Read the sample CSV at the reviewed commit</a></p>
+  </section>
+)}

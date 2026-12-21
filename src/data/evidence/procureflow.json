@@ -1,0 +1,14 @@
+{
+  "project": "ProcureFlow",
+  "date": "2026-12-17",
+  "scope": "Local ERPNext sandbox in Docker, synthetic purchase. Redacted summary of the recorded recovery check and saved export database.",
+  "initialResponse": 500,
+  "matchingOrdersBeforeRecovery": 0,
+  "exportJobs": 1,
+  "workerAttempts": 2,
+  "finalStatus": "EXPORTED",
+  "draftCreatedEvents": 1,
+  "matchingDraftsAfterReplay": 1,
+  "submitted": false,
+  "limits": "The HTTP 500 cause is unknown. The separate restore and migration tests used a simulator."
+}

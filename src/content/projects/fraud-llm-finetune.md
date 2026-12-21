@@ -1,66 +1,20 @@
 ---
 title: "Fraud LLM Finetune"
+kind: "archive"
 status: "completed"
-category: "production-ai"
-tags:
-  - llm
-  - qlora
-  - fraud-detection
-  - transformers
-  - gradio
-summary: "QLoRA fine-tuning pipeline for 3-class fraud narrative classification with a live Cloud Run interactive demo."
-technologies:
-  - Python
-  - Transformers
-  - QLoRA
-  - Gradio
-  - FastAPI
-metrics:
-  cloudRunServices: 1
-  classes: 3
-  p0Checks: "6/6"
-  latestRevision: "00009"
-startDate: "2026-03-28"
-completedDate: "2026-04-05"
+category: "Investigation and review"
+tags: ["Investigation and review"]
+technologies: ["Python", "QLoRA", "Transformers"]
+summary: "Classify a short narrative and inspect what the assigned label leaves out."
 repository: "https://github.com/alazkiyai09/fraud-llm-finetune"
-demo: "https://fraud-llm-demo-5tphgb6fsa-as.a.run.app"
 ---
 
-## Overview
+## What would a reviewer need?
 
-Fraud LLM Finetune is an end-to-end narrative classification stack for fraud text analysis. It covers data preparation, QLoRA training, evaluation, adapter merge, and deployment to an interactive classifier UI.
+Consider a fictional report of an unusually large payment to a new recipient. The classification task assigns one of three labels — `LEGITIMATE`, `SUSPICIOUS` or `FRAUDULENT`. I’d ask what account history or authorization evidence would justify the label before using it for triage.
 
-Target classes:
+## Why an adapter?
 
-- `LEGITIMATE`
-- `SUSPICIOUS`
-- `FRAUDULENT`
+The pipeline prepares JSONL examples, trains a QLoRA adapter and supports evaluation and export. A small adapter lets an experiment vary the training examples while keeping the base model fixed. For a narrow set of phrases, a reviewer-maintained rule list could be a simpler baseline.
 
-## Live Deployment
-
-- UI: https://fraud-llm-demo-5tphgb6fsa-as.a.run.app
-- Latest ready revision: `fraud-llm-demo-00009-wsh`
-- Traffic split: 100% on latest revision
-
-This project currently exposes a public demo UI and does not publish a separate public API service endpoint.
-
-## Pipeline Scope
-
-- Dataset preparation and JSONL formatting
-- QLoRA training scripts (real and smoke configurations)
-- Evaluation output (accuracy/F1/latency)
-- Adapter merge/export flow
-- FastAPI + Gradio inference app packaging
-
-## Validation Snapshot
-
-Phase 3 automated checks passed `6/6` model behavior scenarios:
-
-- expected classification outcomes for seeded examples,
-- reasoning-rich responses,
-- custom input classification flow.
-
-## GitHub Status
-
-- Repository: [fraud-llm-finetune](https://github.com/alazkiyai09/fraud-llm-finetune)
-- Latest `main` commit verified on April 5, 2026: `9601c39`
+I’d inspect disagreements on held-out narratives before choosing either approach. This example has no measured classification result.

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320" width="560" height="320" role="img" aria-labelledby="batch-readiness-title batch-readiness-desc">
+<title id="batch-readiness-title">Can the batch start?</title>
+<desc id="batch-readiness-desc">Proposed operator decision for MedicaidGuard. Check model_loaded. If false, hold the batch. If true, verify the model version and test one sample first.</desc>
+<rect x="0" y="0" width="560" height="320" fill="#E3EEE8" stroke="none"/>
+<text x="26" y="40" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" fill="#1E2623">Before batch scoring</text>
+<text x="533" y="40" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" fill="#495950">Proposed check</text>
+<text x="25" y="151" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" fill="#1E2623">Model</text>
+<text x="25" y="179" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="21" fill="#1E2623">loaded?</text>
+<path d="M123 156 C191 156 153 102 231 102" fill="none" stroke="#AB391B" stroke-width="2.5"/>
+<text x="216" y="89" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" fill="#AB391B">No</text>
+<line x1="224" y1="96" x2="231" y2="102" stroke="#AB391B" stroke-width="2"/>
+<line x1="224" y1="108" x2="231" y2="102" stroke="#AB391B" stroke-width="2"/>
+<rect x="243" y="73" width="286" height="63" fill="#FFFFFF" stroke="none"/>
+<rect x="243" y="73" width="4" height="63" fill="#AB391B" stroke="none"/>
+<text x="256" y="99" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" fill="#AB391B">Hold the batch</text>
+<text x="256" y="122" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" fill="#1E2623">Inspect startup logs</text>
+<path d="M123 156 C191 156 153 220 231 220" fill="none" stroke="#176359" stroke-width="2.5"/>
+<text x="216" y="207" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="16" fill="#176359">Yes</text>
+<line x1="224" y1="214" x2="231" y2="220" stroke="#176359" stroke-width="2"/>
+<line x1="224" y1="226" x2="231" y2="220" stroke="#176359" stroke-width="2"/>
+<rect x="243" y="191" width="286" height="63" fill="#FFFFFF" stroke="none"/>
+<rect x="243" y="191" width="4" height="63" fill="#176359" stroke="none"/>
+<text x="256" y="217" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="20" fill="#176359">Check the version</text>
+<text x="256" y="240" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="16" fill="#1E2623">Then test one sample</text>
+<circle cx="123" cy="156" r="4" fill="#1E2623" stroke="none" stroke-width="2"/>
+<text x="25" y="296" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" fill="#495950">Check readiness before sending the full batch.</text>
+</svg>

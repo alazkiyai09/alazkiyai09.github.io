@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320" width="560" height="320" role="img" aria-labelledby="bank-mapping-title bank-mapping-desc">
+<title id="bank-mapping-title">Where the record count changes</title>
+<desc id="bank-mapping-desc">Synthetic example. Three input records merge into one after a mapping error. These counts illustrate a real diagnosis.</desc>
+<rect x="0" y="0" width="560" height="320" fill="#F0F0E7" stroke="none"/>
+<text x="27" y="38" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" fill="#495950">Bank interface</text>
+<text x="531" y="38" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="18" fill="#495950">After conversion</text>
+<rect x="28" y="66" width="135" height="43" fill="#FFFFFF" stroke="none"/>
+<rect x="28" y="66" width="4" height="43" fill="#176359" stroke="none"/>
+<text x="45" y="93" text-anchor="start" font-family="monospace" font-weight="400" font-size="18" fill="#1E2623">A-01</text>
+<line x1="108" y1="81" x2="142" y2="81" stroke="#C6CBC2" stroke-width="2"/>
+<line x1="108" y1="87" x2="130" y2="87" stroke="#C6CBC2" stroke-width="2"/>
+<line x1="108" y1="93" x2="137" y2="93" stroke="#C6CBC2" stroke-width="2"/>
+<path d="M163 87 C245 87 241 152 321 152" fill="none" stroke="#176359" stroke-width="2.6"/>
+<rect x="28" y="131" width="135" height="43" fill="#FFFFFF" stroke="none"/>
+<rect x="28" y="131" width="4" height="43" fill="#176359" stroke="none"/>
+<text x="45" y="158" text-anchor="start" font-family="monospace" font-weight="400" font-size="18" fill="#1E2623">A-02</text>
+<line x1="108" y1="146" x2="142" y2="146" stroke="#C6CBC2" stroke-width="2"/>
+<line x1="108" y1="152" x2="130" y2="152" stroke="#C6CBC2" stroke-width="2"/>
+<line x1="108" y1="158" x2="137" y2="158" stroke="#C6CBC2" stroke-width="2"/>
+<path d="M163 152 C245 152 241 152 321 152" fill="none" stroke="#176359" stroke-width="2.6"/>
+<rect x="28" y="196" width="135" height="43" fill="#FFFFFF" stroke="none"/>
+<rect x="28" y="196" width="4" height="43" fill="#176359" stroke="none"/>
+<text x="45" y="223" text-anchor="start" font-family="monospace" font-weight="400" font-size="18" fill="#1E2623">A-03</text>
+<line x1="108" y1="211" x2="142" y2="211" stroke="#C6CBC2" stroke-width="2"/>
+<line x1="108" y1="217" x2="130" y2="217" stroke="#C6CBC2" stroke-width="2"/>
+<line x1="108" y1="223" x2="137" y2="223" stroke="#C6CBC2" stroke-width="2"/>
+<path d="M163 217 C245 217 241 152 321 152" fill="none" stroke="#176359" stroke-width="2.6"/>
+<circle cx="321" cy="152" r="6" fill="#AB391B" stroke="none" stroke-width="2"/>
+<line x1="326" y1="152" x2="393" y2="152" stroke="#AB391B" stroke-width="2.5"/>
+<line x1="386" y1="146" x2="393" y2="152" stroke="#AB391B" stroke-width="2"/>
+<line x1="386" y1="158" x2="393" y2="152" stroke="#AB391B" stroke-width="2"/>
+<rect x="399" y="118" width="131" height="68" fill="#FFFFFF" stroke="none"/>
+<rect x="399" y="118" width="4" height="68" fill="#AB391B" stroke="none"/>
+<text x="419" y="158" text-anchor="start" font-family="monospace" font-weight="400" font-size="21" fill="#1E2623">B-01</text>
+<line x1="321" y1="169" x2="321" y2="224" stroke="#AB391B" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="321" y="246" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="17" fill="#AB391B">Mapping error</text>
+<line x1="26" y1="265" x2="534" y2="265" stroke="#C6CBC2" stroke-width="1"/>
+<text x="26" y="298" text-anchor="start" font-family="Arial, Helvetica, sans-serif" font-weight="400" font-size="17" fill="#495950">Illustration with synthetic records</text>
+</svg>
