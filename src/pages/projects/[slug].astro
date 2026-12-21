@@ -6,6 +6,7 @@ import CaseEvidence from '../../components/cases/CaseEvidence.astro';
 import CaseFigure from '../../components/cases/CaseFigure.astro';
 import CapacityEstimate from '../../components/cases/CapacityEstimate.astro';
 import PortfolioArchFlow from '../../components/diagrams/PortfolioArchFlow';
+import { projectImage } from '../../data/social';
 import { bankRole } from '../../data/itsec';
 
 export async function getStaticPaths() {
@@ -21,7 +22,7 @@ const label = data.kind === 'client' ? evidenceBasis :
   [projectName, evidenceBasis || 'Project archive'].filter(Boolean).join(' · ');
 const beside = figures && (data.kind === 'client' || !data.homeOrder);
 ---
-<BaseLayout title={title} description={label + '. ' + summary} article>
+<BaseLayout title={title} description={label + '. ' + summary} image={projectImage(slug)} article>
   <article>
     <header class="opening">
       <p class="eyebrow">{label}</p>
@@ -32,14 +33,16 @@ const beside = figures && (data.kind === 'client' || !data.homeOrder);
       <p class="standfirst">{summary}</p>
     </header>
     <CaseEvidence project={project} />
-    <Verification slug={slug} />
     {slug === 'portfolio-website' && <PortfolioArchFlow />}
     <div class:list={['case-body', { spread: beside }]}>
       <div class="prose"><Content /></div>
       {beside && figures && <CaseFigure figure={figures[0]} eager />}
     </div>
     {slug === 'procureflow' && figures && <CapacityEstimate figure={figures[2]} />}
+    <Verification slug={slug} />
     <p class="link-row more">
+      {slug === 'releaseguard' && <a href="/experience/#releases">How I tested releases at ITSEC Asia</a>}
+      {data.homeOrder && <a href="/contact/">Discuss a similar workflow</a>}
       {repository && <a href={repository}>View {projectName ?? title} on GitHub</a>}
       <a href="/projects/">All work</a>
     </p>

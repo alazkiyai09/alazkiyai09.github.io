@@ -11,16 +11,16 @@ evidenceBasis: "Client work · ITSEC Asia · 2021–2024"
 decisionOwner: "Bank fraud operations team"
 summary: "Some transactions appeared to be missing from a bank’s fraud monitoring system. I wanted to find the first point where the records stopped matching."
 homeOrder: 1
-homeTeaser: "I traced the discrepancy from the bank’s interface into SAS Fraud Management. A converter was combining separate transactions into one record."
+homeTeaser: "I traced the bank’s records into SAS Fraud Management. A converter had merged several transactions into one."
 linkLabel: "Read the investigation"
 figures:
   - filename: "bank-mapping.svg"
-    caption: "Illustration with synthetic records. The counts are examples."
+    caption: "A mapping change can reduce the downstream count. IDs are illustrative."
 ---
 
 ## How I’d explain it to an operator
 
-Start by comparing the records on either side of the converter. If several inputs share a single output, check the mapping before changing a fraud rule. In the illustration, A-01, A-02 and A-03 converge into B-01. The records are invented.
+Start by comparing the records on either side of the converter. If several inputs share a single output, check the mapping before changing a fraud rule. In the illustration, A-01, A-02 and A-03 converge into B-01.
 
 ## How I’d check a fix
 

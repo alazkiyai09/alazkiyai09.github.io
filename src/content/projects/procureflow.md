@@ -9,9 +9,10 @@ tags: ["quotations", "document review"]
 technologies: ["React", "TypeScript", "FastAPI", "PostgreSQL"]
 evidenceBasis: "Independent project · Simulated purchase · Fictional prices"
 decisionOwner: "Purchasing manager"
-summary: "A distributor has two quotes for the same order. A buyer sees a lower price from Supplier A and is ready to recommend it. I would ask one question before approving the purchase. Does that price get the goods to the warehouse?"
+summary: "Supplier A quotes Rp400,000 less for the same order. Only B includes delivery. Which offer should the buyer take to the purchasing manager?"
 homeOrder: 2
-homeTeaser: "Freight makes Supplier B Rp500,000 cheaper. See how I checked the quotes and tested a failed export in an ERPNext sandbox."
+shortLabel: "Simulated purchase"
+homeTeaser: "Freight makes Supplier B cheaper. In a separate ERPNext sandbox test, I retried a failed export and verified that only one draft order remained."
 linkLabel: "Compare the quotes"
 figures:
   - filename: "supplier-quotes.svg"
@@ -22,21 +23,17 @@ figures:
     caption: "Hypothetical monthly capacity after upkeep. Break-even is 15 pairs."
 ---
 
-## My recommendation
-
-I’d shortlist B if quantities, specifications, tax treatment, payment terms and delivery dates are equivalent. A starts Rp400,000 lower. Freight leaves B Rp500,000 lower on this fictional order.
-
 ## What I built
 
-I built a React and TypeScript workspace that puts extracted terms beside the source document. A second reviewer approves a specific revision. If the buyer changes the price, the old approval no longer covers the order.
+I built a React and TypeScript workspace where a buyer can check extracted terms against the original quote. A second reviewer approves a specific revision. If the buyer changes the price, the old approval covers only the original revision.
 
-FastAPI records the decision in PostgreSQL. A background worker exports a draft through the authenticated ERPNext API after the buyer confirms it. Keeping the job and its original reference lets a reviewer investigate an interrupted export before trying again.
+FastAPI records the decision in PostgreSQL. Once the buyer confirms, a worker sends a draft order to ERPNext. The export keeps its original reference so a reviewer can trace an interrupted request.
 
 ## What I’d pilot
 
-Today the simulated buyer copies totals into a spreadsheet. I’d try one product category with read-only access. Python extraction would suggest fields beside the original clauses. Explicit arithmetic would check the sums. A buyer would verify the revision and freight, correct fields and log why. **Missing freight stops ranking.** Ask the supplier before proceeding.
+I’d start with one product category. The buyer would check the suggested fields against both quotes and record any corrections. The manager would approve the comparison or return it for another look. The pilot would be read-only, with the existing spreadsheet and sign-off still governing orders.
 
-The manager would see both sources and approve or return the comparison. The spreadsheet and existing sign-off would still govern real orders. For low volume, a common template with a required freight column may be enough.
+For a team comparing only a few quotes, a required freight column in the spreadsheet might be enough.
 
 <details>
 <summary>Proposed acceptance checks</summary>

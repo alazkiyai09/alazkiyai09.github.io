@@ -11,12 +11,12 @@ const record = Object.hasOwn(records, slug) ? records[slug as keyof typeof recor
 const date = record && new Date(record.date).toLocaleDateString('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
 const [question, context] = review.prompt.split('\n\n');
 const { good, permission } = release;
-const count = (run: typeof good) => run.passed + ' of ' + run.required;
+const count = (run: typeof good) => run.passed + '/' + run.required;
 ---
 {record && (
   <section class="verification" id="verification" aria-labelledby="result-title">
     <p class="eyebrow">
-      {slug === 'fraudshield-rag' ? 'Independent AI answer review' : 'Local test · Synthetic data'}
+      {slug === 'fraudshield-rag' ? 'Supplied CSV rows' : 'Local test · Synthetic data'}
       {' · '}<time datetime={record.date}>{date}</time>
     </p>
     {slug === 'procureflow' && (
@@ -34,9 +34,9 @@ const count = (run: typeof good) => run.passed + ' of ' + run.required;
     )}
     {slug === 'releaseguard' && (
       <>
-        <h2 id="result-title">Could a buyer approve an order?</h2>
-        <p>A separate inventory API test checked two roles. The approver could approve a request. The buyer should receive HTTP 403. I deliberately removed that restriction in the test version.</p>
-        <p><strong>ReleaseGuard blocked the change.</strong> The baseline passed {count(good)} required checks. The changed version passed {count(permission)}. Both versions passed the health check.</p>
+        <h2 id="result-title">A separate local test of buyer permissions</h2>
+        <p>I tested an inventory API where only an approver can approve an order. A buyer should receive HTTP 403. I deliberately changed the API to let a buyer approve an order.</p>
+        <p><strong>ReleaseGuard blocked the change.</strong> The baseline passed {count(good)} required checks. The changed version passed {count(permission)}. Only the buyer restriction failed.</p>
         <details>
           <summary>Compare the two local runs</summary>
           <EvidenceTable caption="Required checks from the local JSON and JUnit reports"
@@ -48,14 +48,14 @@ const count = (run: typeof good) => run.passed + ' of ' + run.required;
               ['Exit code', String(good.exit_code), String(permission.exit_code)]
             ]} />
           <p>Both runs finished. Exit code 1 identified a failed requirement. An unavailable test worker would need a separate investigation. These results came from a local service and worker. The hosted workflow remains unverified.</p>
-          <p>A wider suite caught three deliberately introduced defects in permissions, price and currency. For the dispatch story above, I’d still need a confirmed order and its agreed API contract before claiming a test result.</p>
+          <p>The dispatch example remains a proposed test.</p>
         </details>
       </>
     )}
     {slug === 'fraudshield-rag' && (
       <>
-        <h2 id="result-title">Does the answer match the records?</h2>
-        <p>A CSV filter selected the two rows above by sending account and UTC date. OpenAI Codex received both rows outside FraudShield, in a conversation that already included this case.</p>
+        <h2 id="result-title">Independent answer review with Codex</h2>
+        <p><strong>Codex received both selected rows directly.</strong> A CSV filter selected the rows by sender and UTC date. The conversation already included this case. This review didn’t test FraudShield retrieval.</p>
         <p><strong>Question</strong><br />{question}</p>
         <blockquote>{review.answer}</blockquote>
         <p><strong>My assessment</strong> · The IDs match and the times are 27 minutes apart. I’d keep the qualification about the third wire. The note raises a question that only a more complete export can settle.</p>

@@ -12,7 +12,8 @@ evidenceBasis: "Independent project · Simulated analyst review · Public sample
 decisionOwner: "Investigating analyst"
 summary: "An analyst needs to decide how many transfers to include in a case summary. I’d qualify the count until the underlying rows support the note."
 homeOrder: 4
-homeTeaser: "Check a separate AI answer against two public records, 27 minutes apart."
+shortLabel: "Public sample"
+homeTeaser: "I checked the CSV by sending account and date. The two matching transfers are 27 minutes apart."
 linkLabel: "Review the answer"
 figures:
   - filename: "transfer-timeline.svg"
@@ -21,14 +22,15 @@ figures:
 
 ## What FraudShield retrieves
 
-I built a retrieval tool with LangChain and Qdrant to help analysts check answers against transaction reports, compliance documents and case files. For the comparison above, I read the CSV directly. The [Streamlit sample](https://github.com/alazkiyai09/fraudshield-rag/blob/main/demo/sample_data/sample_transactions.csv) uses different IDs. Neither sample can establish whether fraud occurred.
+I built FraudShield to help analysts search reports, case files and compliance documents using LangChain and Qdrant. For this example I read the CSV myself. A search could find the right note twice and still leave the third transfer unverified.
 
-The [FastAPI query route](https://github.com/alazkiyai09/fraudshield-rag/blob/main/app/routers/query.py) can return retrieved text alongside an answer. Qdrant finds similar passages. [Optional reranking](https://github.com/alazkiyai09/fraudshield-rag/blob/main/app/services/retriever.py) can change which passages appear first, and the [generation fallback](https://github.com/alazkiyai09/fraudshield-rag/blob/main/app/services/chain.py) can return excerpts.
+<details>
+<summary>How the search works</summary>
 
-A search for rapid transfers could surface exactly the right note and still leave the count unresolved. Quoting that note twice adds no transaction. I’d filter the source rows by sending account and UTC date, then compare distinct transaction IDs. For a small, clean CSV, that filter alone may be enough.
+The [FastAPI query route](https://github.com/alazkiyai09/fraudshield-rag/blob/main/app/routers/query.py) can return passages alongside an answer. Qdrant finds similar text, [reranking](https://github.com/alazkiyai09/fraudshield-rag/blob/main/app/services/retriever.py) can change the order and a [fallback](https://github.com/alazkiyai09/fraudshield-rag/blob/main/app/services/chain.py) can return excerpts. The [Streamlit sample](https://github.com/alazkiyai09/fraudshield-rag/blob/main/demo/sample_data/sample_transactions.csv) uses different IDs.
+
+</details>
 
 ## How I’d evaluate assisted lookup
 
-I’d give analysts synthetic questions with reviewed source IDs. I’d compare minutes to locate evidence and unsupported statements per 100 answers against manual lookup. Reviewers would flag contradictions, record the IDs they used and escalate missing records.
-
-I’d keep the original document workflow if analysts cannot reproduce an answer. Before adding a third transfer to this summary, which additional row can the reviewer point to?
+I’d compare manual lookup with FraudShield on questions with known source IDs. I’d track time to find each record and flag unsupported statements. For a small CSV, filtering by sender and UTC date and counting distinct IDs may be enough. These records alone can’t establish whether fraud occurred.

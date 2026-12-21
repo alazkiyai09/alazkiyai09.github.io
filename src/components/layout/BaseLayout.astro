@@ -2,14 +2,18 @@
 import Header from './Header.astro';
 import Footer from './Footer.astro';
 import profile from '../../data/profile.json';
+import { socialImages, type SocialImage } from '../../data/social';
 import '../../styles/global.css';
 
 interface Props {
   title?: string;
   description?: string;
   article?: boolean;
+  image?: SocialImage;
 }
-const { title, description = profile.intro, article = false } = Astro.props;
+const { title, description = profile.intro, article = false, image = 'home' } = Astro.props;
+const { path, alt } = socialImages[image];
+const imageURL = new URL(path, Astro.site);
 const pageTitle = [title, profile.displayName, profile.title].filter(Boolean).join(' — ');
 const canonical = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site);
 const person = {
@@ -33,7 +37,13 @@ const person = {
     <meta property="og:url" content={canonical} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={imageURL} />
+    <meta property="og:image:alt" content={alt} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={imageURL} />
+    <meta name="twitter:image:alt" content={alt} />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />

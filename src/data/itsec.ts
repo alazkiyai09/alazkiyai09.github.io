@@ -27,7 +27,7 @@ export const responsibilities: Responsibility[] = [
     id: 'reporting',
     title: 'Reporting automation',
     highlight: 'Other engineers adopted my Python and SQL tools for monthly reports and one-off requests.',
-    detail: 'I scheduled off-peak SQL extracts with Linux cron. My Python scripts combined previously extracted transactions and application logs, filtered out unrelated records and prepared Excel files. I added error handling and logs so teammates could investigate failed runs. Other engineers used the tools for monthly reporting and ad hoc requests.',
+    detail: 'Other engineers used my scripts for monthly reports and one-off requests. I scheduled off-peak SQL extracts with Linux cron. My Python scripts combined the extracted transactions with application logs, filtered out unrelated records and prepared Excel files. When a run failed, the logs showed my teammates where to start.',
     example: { href: '/about/#reporting', label: 'See how the report was prepared' },
   },
   {

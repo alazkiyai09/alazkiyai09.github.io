@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../../components/layout/BaseLayout.astro';
-import ITSECHighlights from '../../components/sections/ITSECHighlights.astro';
 import CaseFigure from '../../components/cases/CaseFigure.astro';
 import { getWork } from '../../utils/content-utils';
 const { featured, supporting, archive } = await getWork();
@@ -15,18 +14,20 @@ const categories = [...new Set(archive.map(entry => entry.data.category))].sort(
       <h2>{client.data.title}</h2>
       <p>{client.data.homeTeaser}</p>
     </div>
-    <a href={'/projects/' + client.slug + '/'}>{client.data.linkLabel}</a>
+    <div class="story-links" id="itsec-highlights">
+      <a href={'/projects/' + client.slug + '/'}>{client.data.linkLabel}</a>
+      <a href="/experience/">Full ITSEC Asia experience</a>
+    </div>
   </article>
-  <ITSECHighlights />
   <h2 class="section-title" id="independent">Independent projects</h2>
   {independent.map(({ slug, data }) => (
     <article class="story-row">
-      <p class="eyebrow">{data.evidenceBasis}</p>
+      <p class="eyebrow">{data.shortLabel}</p>
       <div>
         <h3>{data.title}</h3>
         <p><strong>{data.projectName} · </strong>{data.homeTeaser}</p>
       </div>
-      <a href={'/projects/' + slug + '/'}>{data.linkLabel}</a>
+      <a href={'/projects/' + slug + '/'} aria-label={data.linkLabel + ' — ' + data.projectName}>{data.linkLabel}</a>
     </article>
   ))}
   <article class="story-row">

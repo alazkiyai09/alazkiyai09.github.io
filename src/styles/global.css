@@ -94,7 +94,8 @@ footer { border-top: 1px solid var(--ink); margin-top: 4rem; padding: 2rem 0 3re
   gap: 2.25rem;
   padding: 2.65rem 0 3.6rem;
 }
-.intro .link-row { column-gap: 1.3rem; }
+.intro .link-row { column-gap: 1.15rem; }
+.intro .link-row span { display: flex; flex-wrap: wrap; gap: inherit; min-width: 0; }
 .intro h1 { font-size: clamp(2.6rem, 5.32vw, 4.25rem); line-height: 1.055; letter-spacing: -.055em; }
 .link-row { margin-top: 1.1rem; font-size: 1.05rem; }
 .more { margin-top: 2.25rem; }
@@ -123,6 +124,9 @@ figcaption a { display: inline-block; margin-left: .35rem; }
 .finding { color: var(--teal); margin-top: 1rem; font-size: 1.7rem; }
 .page-title { margin: 3.35rem 0 2.5rem; }
 .section-title { margin: 3.5rem 0 1.5rem; }
+.section-title#independent { margin-block: 2.35rem .25rem; }
+.section-title#independent:focus-visible { outline-offset: .35rem; }
+.story-row:has(+ .role-highlights) { border-bottom-color: var(--ink); }
 .opening { padding: 2.5rem 0 2.8rem; }
 .opening h1 { margin-top: 1.25rem; max-width: 26ch; }
 .opening h1 em { display: block; }
@@ -154,7 +158,7 @@ blockquote { font-size: 1.95rem; font-style: italic; margin: 1.2rem 0 2.35rem; }
 .verification blockquote { font-size: 1.5rem; line-height: 1.3; margin: 1.25rem 0; }
 .verification > a { font-size: .95rem; }
 .verification pre { font-size: .85rem; overflow-wrap: anywhere; }
-.case-body { margin-top: 2.5rem; }
+.quotes .recommendation, .case-body { margin-top: 2.5rem; }
 .case-body.spread { grid-template-columns: 1.1fr 1fr; }
 .prose { max-width: 68ch; line-height: 1.6; }
 .prose :is(h2,h3,h4) { color: var(--ink); }
@@ -251,7 +255,7 @@ thead th { border-top: 1px solid var(--ink); }
   .intro { gap: 1.8rem; padding: 1.8rem 0 2.15rem; }
   .intro h1 { font-size: clamp(2rem, 10.5vw, 2.58rem); line-height: 1.06; }
   .link-row { font-size: 1rem; gap: .85rem 2rem; }
-  .intro .link-row { column-gap: .95rem; }
+  .intro .link-row { gap: .7rem 1.2rem; }
   .lead { padding-block: 1.6rem; }
   .lead h2 { margin: .85rem 0; font-size: clamp(1.7rem, 8vw, 2rem); }
   .eyebrow, .byline, caption { font-size: .8rem; }
