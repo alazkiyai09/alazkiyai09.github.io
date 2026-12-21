@@ -17,6 +17,10 @@ figures:
     caption: "The code routes cases. Analyst approval is a proposed handoff."
 ---
 
+## What I built
+
+I connected four LangGraph agents through shared state. They analyze a transaction, look for patterns, score the risk and, when the risk warrants it, prepare a draft report.
+
 ## Follow the low-risk branch
 
 After analysis and pattern detection, the [routing function](https://github.com/alazkiyai09/fraud-agent-monitor/blob/main/app/agents/graph.py) sends medium, high and critical risk to report generation. A low-risk case ends before drafting. A missing risk assessment also falls through. An empty draft queue alone cannot establish that the team reviewed every risk.

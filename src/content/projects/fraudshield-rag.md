@@ -21,7 +21,7 @@ figures:
 
 ## What FraudShield retrieves
 
-I read the CSV directly. The [Streamlit sample](https://github.com/alazkiyai09/fraudshield-rag/blob/main/demo/sample_data/sample_transactions.csv) uses different IDs. Neither sample can establish whether fraud occurred.
+I built a retrieval tool with LangChain and Qdrant to help analysts check answers against transaction reports, compliance documents and case files. For the comparison above, I read the CSV directly. The [Streamlit sample](https://github.com/alazkiyai09/fraudshield-rag/blob/main/demo/sample_data/sample_transactions.csv) uses different IDs. Neither sample can establish whether fraud occurred.
 
 The [FastAPI query route](https://github.com/alazkiyai09/fraudshield-rag/blob/main/app/routers/query.py) can return retrieved text alongside an answer. Qdrant finds similar passages. [Optional reranking](https://github.com/alazkiyai09/fraudshield-rag/blob/main/app/services/retriever.py) can change which passages appear first, and the [generation fallback](https://github.com/alazkiyai09/fraudshield-rag/blob/main/app/services/chain.py) can return excerpts.
 

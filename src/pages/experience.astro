@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../components/layout/BaseLayout.astro';
+import profile from '../data/profile.json';
+import experience from '../data/experience.json';
+import { bankRole, responsibilities } from '../data/itsec';
+const independent = experience.find(role => role.id === 'independent')!;
+const internship = experience.find(role => role.id === 'aruna')!;
+---
+<BaseLayout title="Experience" description="My work at ITSEC Asia supporting a bank’s fraud platform, from release testing and incident response to Python and SQL reporting, monitoring and user training.">
+  <header class="opening career-opening">
+    <p class="eyebrow">Experience · Jakarta, Indonesia</p>
+    <h1>ITSEC Asia</h1>
+    <p class="role-title">{bankRole.title} <span>{bankRole.dates}</span></p>
+    <p class="standfirst">{bankRole.description}</p>
+    <p class="link-row">
+      <a href="#independent">Independent work</a>
+      <a href="#aruna">Internship</a>
+      <a href={profile.resume}>Résumé</a>
+    </p>
+  </header>
+  <div class="role-layout">
+    <aside>
+      <nav aria-label="ITSEC Asia responsibilities">
+        <p class="eyebrow">At ITSEC Asia</p>
+        {responsibilities.map(item => <a href={'#' + item.id}>{item.title}</a>)}
+      </nav>
+    </aside>
+    <div class="role-record">
+      {responsibilities.map(({ id, title, detail, example }) => (
+        <section id={id}>
+          <h2>{title}</h2>
+          <p>{detail}</p>
+          {example && <a href={example.href}>{example.label}</a>}
+        </section>
+      ))}
+    </div>
+  </div>
+  <section class="entry other-role" id="independent">
+    <div>
+      <p class="eyebrow">{independent.dates}</p>
+      <h2>{independent.title}</h2>
+    </div>
+    <div>
+      <p>I built <a href="/projects/procureflow/">ProcureFlow</a> to review supplier quotes, <a href="/projects/releaseguard/">ReleaseGuard</a> to check software changes and <a href="/projects/fraudshield-rag/">FraudShield</a> to help analysts trace answers back to their sources.</p>
+      <p>I also worked with a nontechnical partner to decide which document checks to automate for business bank account applications. We narrowed the scope together, and I used Codex to implement parts of the review workflow.</p>
+      <p><a href="/projects/#independent">Explore independent projects</a></p>
+    </div>
+  </section>
+  <section class="entry other-role" id="aruna">
+    <div>
+      <p class="eyebrow">{internship.dates}</p>
+      <h2>{internship.title}</h2>
+    </div>
+    <p>{internship.description}</p>
+  </section>
+  <p class="link-row more">
+    <a href="/about/">Education and training</a>
+    <a href="/contact/">Get in touch</a>
+  </p>
+</BaseLayout>

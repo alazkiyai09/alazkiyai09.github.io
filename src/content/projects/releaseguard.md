@@ -11,7 +11,7 @@ evidenceBasis: "Independent project · Simulated dispatch · Fictional API respo
 decisionOwner: "Release lead"
 summary: "A retailer schedules pickup from the delivery date in its order response. I’d hold this release. The request still succeeds, but the new response has no date for the dispatcher to use."
 homeOrder: 3
-homeTeaser: "A missing date would stop dispatch. See how a separate permissions test blocked a release locally."
+homeTeaser: "A missing date would stop dispatch. In a separate local test, I caught a permissions change that let buyers approve orders."
 linkLabel: "Review the change"
 figures:
   - filename: "release-contract.svg"

@@ -2,7 +2,7 @@
 import { fraudShield } from '../../data/case-data.json';
 import { getWork } from '../../utils/content-utils';
 import CaseFigure from '../cases/CaseFigure.astro';
-import QuoteComparison from '../cases/QuoteComparison.astro';
+import ITSECHighlights from './ITSECHighlights.astro';
 const { featured } = await getWork();
 const [lead, ...others] = featured;
 ---
@@ -16,11 +16,13 @@ const [lead, ...others] = featured;
     </div>
     {lead.data.figures && <CaseFigure figure={lead.data.figures[0]} eager />}
   </article>
+  <ITSECHighlights />
+  <h2 class="section-title" id="independent">Independent projects</h2>
   {others.map(({ slug, data }) => (
     <article class="story-row">
       <p class="eyebrow">{data.evidenceBasis}</p>
       <div>
-        <h2>{data.projectName}</h2>
+        <h3>{data.projectName}</h3>
         <p>{data.title}</p>
         <p class="muted">{data.homeTeaser}</p>
       </div>
@@ -28,7 +30,6 @@ const [lead, ...others] = featured;
         <a href={'/projects/' + slug + '/'}>{data.linkLabel}</a>
         {slug === 'fraudshield-rag' && <a href={fraudShield.source}>Inspect the source CSV</a>}
       </div>
-      {slug === 'procureflow' && <div class="compact"><QuoteComparison /></div>}
     </article>
   ))}
 </section>

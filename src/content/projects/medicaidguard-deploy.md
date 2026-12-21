@@ -17,6 +17,10 @@ figures:
     caption: "Proposed readiness check before sending the batch."
 ---
 
+## What I deployed
+
+I packaged the FastAPI service with Docker and deployed it to Google Cloud Run using GitHub Actions. I added single and batch scoring, model health, version information and inference metrics. The walkthrough below uses the source code and a hypothetical batch.
+
 ## Two paths through the code
 
 The [health route](https://github.com/alazkiyai09/medicaidguard-deploy/blob/main/app/routers/health.py) can report `status="degraded"` and `model_loaded=false`. The [predictor dependency](https://github.com/alazkiyai09/medicaidguard-deploy/blob/main/app/dependencies.py) raises HTTP 503 when there is no predictor. Hold the queue and inspect the configured artifact and startup logs.

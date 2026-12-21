@@ -3,54 +3,70 @@ import BaseLayout from '../components/layout/BaseLayout.astro';
 import CaseFigure from '../components/cases/CaseFigure.astro';
 import Publications from '../components/sections/Publications.astro';
 import profile from '../data/profile.json';
-import experience from '../data/experience.json';
 import { education } from '../data/education.json';
+import { certifications } from '../data/certifications.json';
 const degree = education[0];
 ---
-<BaseLayout title="About">
+<BaseLayout title="About" description="My background in systems integration and applied AI, with examples of reporting and monitoring work at ITSEC Asia, education, training and publications.">
   <header class="opening">
     <p class="eyebrow">{profile.title} · {profile.location}</p>
     <h1>{profile.name}</h1>
+    <p class="standfirst">I like working directly with the people who use a system. At ITSEC Asia that meant sitting down with bank staff to trace a missing transaction or work out what they needed in a report. Today I build tools for document review and software testing.</p>
     <p class="link-row">
+      <a href="/experience/">Full experience</a>
       <a href={profile.resume}>Résumé</a>
       <a href="/contact/">Contact</a>
     </p>
   </header>
   <section class="entry">
     <h2>How I work</h2>
-    <p>I start by asking the person who uses the system what decision they need to make. I trace an example through the software, compare options with the team and test the change. For a release, I document how to roll it back and show the users how to investigate the next issue.</p>
+    <p>I ask a user to walk me through one example. We trace where the result first diverges from what they expected, then agree on a change or a practical workaround. Before a release, I document how to roll it back and show users how to investigate the next issue.</p>
   </section>
-  <h2 class="section-title">Experience</h2>
-  {experience.map(role => (
-    <section class="entry">
-      <p class="eyebrow">{role.dates}</p>
-      <div>
-        <h3>{role.title}</h3>
-        <p>{role.description}</p>
-      </div>
-    </section>
-  ))}
+  <section class="entry">
+    <h2>Tools I use</h2>
+    <div>
+      <p><strong>Banking operations</strong> · I used Postman and SAS tools to investigate transactions, IBM Db2 for database work, and Python, SQL and Linux cron to prepare reports.</p>
+      <p><strong>Independent software</strong> · I build review interfaces in React and TypeScript, APIs with FastAPI and PostgreSQL, and retrieval workflows with LangChain and Qdrant. I use Docker and GitHub Actions to package and test changes.</p>
+      <p><a href="/projects/#independent">See the projects</a></p>
+    </div>
+  </section>
   <h2 class="section-title">Working with bank staff</h2>
-  <p><a href="/projects/missing-transactions/">Read the missing transactions investigation</a></p>
+  <p class="muted">Two examples from my time as a Fraud Management Consultant (Resident Engineer) at <a href="/experience/">ITSEC Asia</a>.</p>
   <section class="spread supporting" id="reporting">
     <div>
       <h3>How did the monthly report become easier to prepare?</h3>
-      <p>I wrote Python and SQL tools that combined daily extracts and application logs into Excel-ready files. I filtered out non-transaction records and added logging for failed runs. Other engineers used the scripts for their own reporting. Reviewing the figures was a separate step.</p>
+      <p>I scheduled SQL extracts outside peak hours and wrote Python scripts to combine the daily files with application logs. The scripts filtered out non-transaction records and logged failures so engineers could see which runs needed attention.</p>
+      <p><strong>Other engineers used the scripts for their own reports.</strong> The output was ready for Excel. Reviewing and interpreting the figures was a separate step.</p>
     </div>
     <CaseFigure figure={{ filename: 'reporting-workflow.svg', caption: 'Python prepares the files. Engineers review them separately.' }} eager />
   </section>
   <section class="spread supporting" id="monitoring">
     <div>
       <h3>How quickly could operators see an update?</h3>
-      <p>The bank’s operations team needed more frequent updates. I prepared feeds from application logs and SQL queries for the bank’s monitoring tools. The bank managed the infrastructure. A more frequent refresh tells us when staff can see an update. It says little about how quickly someone responds.</p>
+      <p>The operations team needed to see changes sooner. I prepared feeds from application logs and SQL queries for Kafka and Elasticsearch. The bank managed both systems.</p>
+      <p><strong>Operators could see updates more frequently.</strong> To assess incident response, I’d separately check when someone acknowledged the issue.</p>
     </div>
     <CaseFigure figure={{ filename: 'monitoring-refresh.svg', caption: 'Illustrative refresh intervals. Incident response is measured separately.' }} />
   </section>
+  <p class="link-row">
+    <a href="/projects/missing-transactions/">Read the transaction investigation</a>
+    <a href="/experience/#releases">How I supported releases</a>
+  </p>
   <section class="entry">
-    <h2>Education</h2>
-    <p>{degree.degree}, {degree.institution} · February 2021<br />{degree.location} · GPA {degree.gpa}</p>
+    <h2>Education and teaching</h2>
+    <div>
+      <p><strong>{degree.degree}, {degree.institution}</strong><br />{degree.location} · 2016–2021 · GPA {degree.gpa}</p>
+      <p>I assisted with teaching intelligent systems and automata theory, and supported computing labs in algorithms, databases, networks and operating systems.</p>
+      <p>My <a href="/projects/paperstego-research/">thesis research on image quality</a> led to a co-authored proceedings chapter.</p>
+    </div>
+  </section>
+  <section class="entry">
+    <h2>Training and languages</h2>
+    <div>
+      {certifications.map(item => <p><strong>{item.name}</strong>{item.score && ' · ' + item.score} · {item.date}</p>)}
+    </div>
   </section>
   <h2 class="section-title">Published work</h2>
   <Publications />
-  <a href="/research/">More research</a>
+  <a href="/research/">Research and proposals</a>
 </BaseLayout>

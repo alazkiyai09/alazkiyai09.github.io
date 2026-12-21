@@ -11,7 +11,7 @@ evidenceBasis: "Independent project · Simulated purchase · Fictional prices"
 decisionOwner: "Purchasing manager"
 summary: "A distributor has two quotes for the same order. A buyer sees a lower price from Supplier A and is ready to recommend it. I would ask one question before approving the purchase. Does that price get the goods to the warehouse?"
 homeOrder: 2
-homeTeaser: "Freight changes the shortlist. A separate ERPNext test shows what happened when I retried a failed order."
+homeTeaser: "Freight makes Supplier B Rp500,000 cheaper. See how I checked the quotes and tested a failed export in an ERPNext sandbox."
 linkLabel: "Compare the quotes"
 figures:
   - filename: "supplier-quotes.svg"

@@ -6,7 +6,7 @@ import CaseEvidence from '../../components/cases/CaseEvidence.astro';
 import CaseFigure from '../../components/cases/CaseFigure.astro';
 import CapacityEstimate from '../../components/cases/CapacityEstimate.astro';
 import PortfolioArchFlow from '../../components/diagrams/PortfolioArchFlow';
-import experience from '../../data/experience.json';
+import { bankRole } from '../../data/itsec';
 
 export async function getStaticPaths() {
   const { projects } = await getWork();
@@ -19,7 +19,6 @@ const { Content } = await project.render();
 const { title, accent, figures, projectName, evidenceBasis, summary, repository } = data;
 const label = data.kind === 'client' ? evidenceBasis :
   [projectName, evidenceBasis || 'Project archive'].filter(Boolean).join(' · ');
-const bankRole = experience.find(role => role.id === 'itsec');
 const beside = figures && (data.kind === 'client' || !data.homeOrder);
 ---
 <BaseLayout title={title} description={label + '. ' + summary} article>
@@ -28,7 +27,7 @@ const beside = figures && (data.kind === 'client' || !data.homeOrder);
       <p class="eyebrow">{label}</p>
       <h1>{accent ? title.slice(0, -accent.length) : title}{accent && <em>{accent}</em>}</h1>
       {slug === 'missing-transactions' && bankRole && (
-        <p class="byline">{bankRole.title} · {bankRole.dates.replace(' – ', ' to ')}.</p>
+        <p class="byline">{bankRole.title}, <a href="/experience/">ITSEC Asia</a> · {bankRole.dates.replace(' – ', ' to ')}.</p>
       )}
       <p class="standfirst">{summary}</p>
     </header>

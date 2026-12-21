@@ -1,0 +1,17 @@
+---
+import { highlights } from '../../data/itsec';
+---
+<section class="role-highlights" aria-labelledby="itsec-highlights">
+  <div class="section-heading">
+    <h2 id="itsec-highlights">More of my work at ITSEC Asia</h2>
+    <a href="/experience/">View full experience</a>
+  </div>
+  <div class="highlight-grid">
+    {highlights.map(item => (
+      <article>
+        <h3><a href={'/experience/#' + item.id}>{item.title}</a></h3>
+        <p>{item.highlight}</p>
+      </article>
+    ))}
+  </div>
+</section>

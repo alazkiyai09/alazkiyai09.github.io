@@ -4,8 +4,8 @@
       "id": "act-2026-03-27-001",
       "date": "2026-03-27T08:00:00Z",
       "type": "milestone_reached",
-      "title": "Major Repository Reorganization",
-      "description": "Restructured three monolithic repos into focused, modular ecosystems: enterprise-ai-systems → 3 repos (agents, infra, RAG), fl-security-research → 3 repos (core, adversarial, privacy), privacy-preserving-phishing-detection → 2 repos (fedphish-platform, phishing-detection-engine). Also consolidated 4 finance repos into idx-trading-system.",
+      "title": "Reorganizing the project repositories",
+      "description": "I split the AI, federated learning and phishing research collections into smaller repositories so readers could follow individual components. I also brought four market research projects together in the IDX repository.",
       "tags": [
         "architecture",
         "reorganization",
@@ -198,8 +198,8 @@
       "id": "act-2026-01-22-001",
       "date": "2026-01-22T10:00:00Z",
       "type": "blog_post",
-      "title": "Published: Understanding Byzantine Attacks in FL",
-      "description": "Wrote comprehensive blog post explaining different types of Byzantine attacks in federated learning and defense strategies.",
+      "title": "Notes on Byzantine behavior in federated learning",
+      "description": "I wrote a short example of how conflicting model updates can be hidden by an average.",
       "tags": [
         "blog",
         "federated-learning",

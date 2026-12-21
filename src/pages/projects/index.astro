@@ -1,22 +1,42 @@
 ---
 import BaseLayout from '../../components/layout/BaseLayout.astro';
+import ITSECHighlights from '../../components/sections/ITSECHighlights.astro';
 import CaseFigure from '../../components/cases/CaseFigure.astro';
 import { getWork } from '../../utils/content-utils';
 const { featured, supporting, archive } = await getWork();
+const [client, ...independent] = featured;
 const categories = [...new Set(archive.map(entry => entry.data.category))].sort();
 ---
-<BaseLayout title="Work" description="A bank investigation, simulated business decisions from independent projects, and educational work.">
+<BaseLayout title="Work" description="Explore my engineering work at ITSEC Asia, independent software projects, code walkthroughs and research.">
   <h1 class="page-title">Work</h1>
-  {featured.map(({ slug, data }) => (
+  <article class="story-row">
+    <p class="eyebrow">{client.data.evidenceBasis}</p>
+    <div>
+      <h2>{client.data.title}</h2>
+      <p>{client.data.homeTeaser}</p>
+    </div>
+    <a href={'/projects/' + client.slug + '/'}>{client.data.linkLabel}</a>
+  </article>
+  <ITSECHighlights />
+  <h2 class="section-title" id="independent">Independent projects</h2>
+  {independent.map(({ slug, data }) => (
     <article class="story-row">
       <p class="eyebrow">{data.evidenceBasis}</p>
       <div>
-        <h2>{data.title}</h2>
-        <p>{data.kind === 'simulated' && <strong>{data.projectName} · </strong>}{data.homeTeaser}</p>
+        <h3>{data.title}</h3>
+        <p><strong>{data.projectName} · </strong>{data.homeTeaser}</p>
       </div>
       <a href={'/projects/' + slug + '/'}>{data.linkLabel}</a>
     </article>
   ))}
+  <article class="story-row">
+    <p class="eyebrow">Independent collaboration · Prototype</p>
+    <div>
+      <h3>Business bank account applications</h3>
+      <p>I worked with a nontechnical partner to identify document checks we could automate and implemented part of the review workflow.</p>
+    </div>
+    <a href="/experience/#independent">My contribution</a>
+  </article>
   <h2 class="section-title">Operations and research</h2>
   {supporting.map(({ slug, data }) => (
     <article class="spread supporting">

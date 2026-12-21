@@ -3,13 +3,13 @@
     "id": "independent",
     "title": "Independent engineering",
     "dates": "Jan 2025 – Present",
-    "description": "I build tools that help buyers check supplier quotes, engineers test releases and analysts trace an answer back to the source."
+    "description": "I build tools that help buyers check supplier quotes, engineers test releases and analysts trace an answer back to its source."
   },
   {
     "id": "itsec",
-    "title": "Fraud Management Consultant (Resident Engineer), ITSEC Asia",
+    "title": "Fraud Management Consultant (Resident Engineer)",
     "dates": "Sep 2021 – Dec 2024",
-    "description": "I investigated incidents with bank staff, tested integrations and supported releases. I prepared rollout and rollback procedures and trained users to investigate incidents independently. The bank owned its APIs, monitoring infrastructure and fraud-rule decisions."
+    "description": "I worked on a rotating team supporting a bank’s SAS Fraud Management platform. Bank staff brought us problems they saw in production. I traced the causes, tested changes with users and trained them to investigate the next incident."
   },
   {
     "id": "aruna",

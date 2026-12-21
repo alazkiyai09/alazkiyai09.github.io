@@ -8,7 +8,7 @@ assert(['127.0.0.1', 'localhost', '[::1]'].includes(base.hostname), 'Use a local
 const destination = process.argv[3] || '.astro/screenshots';
 const paths = (await readdir('dist', { recursive: true }))
   .filter(file => file.endsWith('index.html')).map(file => '/' + file.slice(0, -10));
-const pages = ['/', ...['missing-transactions', 'procureflow', 'releaseguard', 'fraudshield-rag']
+const pages = ['/', '/experience/', '/about/', '/projects/', ...['missing-transactions', 'procureflow', 'releaseguard', 'fraudshield-rag']
   .map(slug => '/projects/' + slug + '/')];
 const blocked = new Set();
 const failures = new Set();
@@ -95,10 +95,11 @@ try {
         if (width === 1280 || width === 390) {
           assert(await tab.$eval(selector, el => el.getBoundingClientRect().bottom <= innerHeight));
         }
-      } else if (!path.includes('missing-transactions')) {
+      } else if (path === '/experience/') {
+        assert.equal(await tab.$$eval('.role-record section', rows => rows.length), 9);
+        assert.match(await tab.$eval('main', el => el.innerText), /ITSEC Asia/);
+      } else if (path.startsWith('/projects/') && path !== '/projects/' && !path.includes('missing-transactions')) {
         assert.match(await tab.$eval('.opening .eyebrow', el => el.innerText), /Simulated/);
-      }
-      if (path !== '/' && !path.includes('missing-transactions')) {
         assert.equal(await tab.$$eval('#verification h2', nodes => nodes.length), 1);
         const record = await tab.$eval('#verification a', link => link.pathname);
         assert.equal(record, '/evidence/' + path.split('/')[2] + '.json');
@@ -106,7 +107,7 @@ try {
           JSON.parse(await readFile(join('src/data', record), 'utf8')));
       }
       if (width !== 320) {
-        const name = path.split('/')[2] || 'home';
+        const name = path.split('/')[2] || path.split('/')[1] || 'home';
         await tab.screenshot({ path: join(destination, name + '-' + width + '.png'), fullPage: true });
       }
       await tab.$$eval('main details', elements => elements.forEach(el => { el.open = true; }));

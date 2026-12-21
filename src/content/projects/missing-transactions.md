@@ -11,7 +11,7 @@ evidenceBasis: "Client work · ITSEC Asia · 2021–2024"
 decisionOwner: "Bank fraud operations team"
 summary: "Some transactions appeared to be missing from a bank’s fraud monitoring system. I wanted to find the first point where the records stopped matching."
 homeOrder: 1
-homeTeaser: "I followed the records from the bank’s interface into SAS Fraud Management. A converter was combining several transactions into one record."
+homeTeaser: "I traced the discrepancy from the bank’s interface into SAS Fraud Management. A converter was combining separate transactions into one record."
 linkLabel: "Read the investigation"
 figures:
   - filename: "bank-mapping.svg"
@@ -39,7 +39,11 @@ This is a proposed test with invented records. [See the SQL check and expected r
 
 </details>
 
-## Other work with bank staff
+## More from my time at ITSEC Asia
 
-- [How did the monthly report become easier to prepare?](/about/#reporting)
-- [How quickly could operators see an update?](/about/#monitoring)
+- [How I tested releases and planned rollbacks](/experience/#releases)
+- [How the team prepared monthly reports](/about/#reporting)
+- [How operators saw updates sooner](/about/#monitoring)
+- [How I trained users to investigate incidents](/experience/#training)
+
+[See all my responsibilities at ITSEC Asia](/experience/)
