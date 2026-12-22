@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../components/layout/BaseLayout.astro';
 import { getWork, type Project } from '../../utils/content-utils';
+import ApplicationChecks from '../../components/cases/ApplicationChecks.astro';
 import Verification from '../../components/cases/Verification.astro';
 import CaseEvidence from '../../components/cases/CaseEvidence.astro';
 import CaseFigure from '../../components/cases/CaseFigure.astro';
@@ -38,6 +39,7 @@ const beside = figures && (data.kind === 'client' || !data.homeOrder);
       <div class="prose"><Content /></div>
       {beside && figures && <CaseFigure figure={figures[0]} eager />}
     </div>
+    <ApplicationChecks slug={slug} />
     {slug === 'procureflow' && figures && <CapacityEstimate figure={figures[2]} />}
     <Verification slug={slug} />
     <p class="link-row more">

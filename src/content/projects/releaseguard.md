@@ -16,7 +16,7 @@ homeTeaser: "I built a tool that runs approved API tests. In a separate local te
 linkLabel: "Review the change"
 figures:
   - filename: "release-contract.svg"
-    caption: "Fictional responses for a confirmed order. No test run is shown."
+    caption: "Illustration of two possible responses for a confirmed order."
 ---
 
 ## Which orders need a date?
@@ -26,6 +26,8 @@ I’d ask dispatch and the API owner which order states require a date. A pendin
 ## What I built
 
 In ReleaseGuard, a reviewer approves a specific version of a draft API test before a worker can run it. The worker saves JSON and JUnit reports so a failed requirement can stop a build. An optional model can suggest tests, and reviewers can compare saved model answers.
+
+[See the six local date checks](#application-checks)
 
 ## When to make the check mandatory
 

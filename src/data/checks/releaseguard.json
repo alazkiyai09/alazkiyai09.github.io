@@ -1,0 +1,77 @@
+{
+  "date": "2026-12-22",
+  "scope": "Six fixed synthetic responses on a local WSGI fixture. Approved test version, SQLite queue and isolated process worker. No hosted CI or live dispatch service.",
+  "rule": "Require HTTP 200 and a deliveryDate string in every response.",
+  "contract": "Confirmed orders need a valid calendar date. Pending orders may have a null date.",
+  "baseline": "R1",
+  "cases": 6,
+  "matched": 4,
+  "rows": [
+    {
+      "id": "R1",
+      "state": "confirmed",
+      "http": 200,
+      "date": "2026-12-21",
+      "expected": "allow",
+      "actual": "allow",
+      "comparison": "BASELINE",
+      "schema": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "R2",
+      "state": "confirmed",
+      "http": 200,
+      "date": null,
+      "expected": "hold",
+      "actual": "hold",
+      "comparison": "REGRESSION",
+      "schema": "SCHEMA_MISMATCH",
+      "exitCode": 1
+    },
+    {
+      "id": "R3",
+      "state": "confirmed",
+      "http": 200,
+      "date": "absent",
+      "expected": "hold",
+      "actual": "hold",
+      "comparison": "REGRESSION",
+      "schema": "SCHEMA_MISMATCH",
+      "exitCode": 1
+    },
+    {
+      "id": "R4",
+      "state": "pending",
+      "http": 200,
+      "date": null,
+      "expected": "allow",
+      "actual": "hold",
+      "comparison": "REGRESSION",
+      "schema": "SCHEMA_MISMATCH",
+      "exitCode": 1
+    },
+    {
+      "id": "R5",
+      "state": "confirmed",
+      "http": 200,
+      "date": "2026-02-30",
+      "expected": "hold",
+      "actual": "allow",
+      "comparison": "UNCHANGED",
+      "schema": "PASS",
+      "exitCode": 0
+    },
+    {
+      "id": "R6",
+      "state": "confirmed",
+      "http": 200,
+      "date": "2028-02-29",
+      "expected": "allow",
+      "actual": "allow",
+      "comparison": "UNCHANGED",
+      "schema": "PASS",
+      "exitCode": 0
+    }
+  ]
+}

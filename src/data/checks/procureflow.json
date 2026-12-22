@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-22",
+  "scope": "Synthetic quotes in a local SQLite demo. No ERP writes. Initial submissions refer to the original offers.",
+  "currency": "IDR",
+  "requestedUnits": 100,
+  "subtotalA": 12000000,
+  "extraction": {
+    "case": "P1",
+    "source": "Quote!B6",
+    "freight": 900000,
+    "statedTotal": 12900000
+  },
+  "cases": 5,
+  "excludedOffers": 2,
+  "rows": [
+    {
+      "id": "P1",
+      "unitsA": 100,
+      "freightA": 900000,
+      "deliveredA": 12900000,
+      "deliveredB": 12400000,
+      "eligibleA": true,
+      "submitted": "B",
+      "selfApprovalHttp": 403,
+      "reviewerDecision": "APPROVED"
+    },
+    {
+      "id": "P2",
+      "unitsA": 100,
+      "freightA": null,
+      "deliveredA": null,
+      "deliveredB": 12400000,
+      "eligibleA": false,
+      "submitted": "B",
+      "selfApprovalHttp": 403,
+      "reviewerDecision": "APPROVED",
+      "reason": "Unknown shipping",
+      "submitAHttp": 422
+    },
+    {
+      "id": "P3",
+      "unitsA": 100,
+      "freightA": 0,
+      "deliveredA": 12000000,
+      "deliveredB": 12400000,
+      "eligibleA": true,
+      "submitted": "A",
+      "selfApprovalHttp": 403,
+      "reviewerDecision": "APPROVED"
+    },
+    {
+      "id": "P4",
+      "unitsA": 50,
+      "freightA": 900000,
+      "deliveredA": 12900000,
+      "deliveredB": 12400000,
+      "eligibleA": false,
+      "submitted": "B",
+      "selfApprovalHttp": 403,
+      "reviewerDecision": "APPROVED",
+      "reason": "Item, quantity or unit mismatch",
+      "submitAHttp": 422
+    },
+    {
+      "id": "P5",
+      "unitsA": 100,
+      "freightA": 900000,
+      "deliveredA": 12900000,
+      "deliveredB": 12400000,
+      "eligibleA": true,
+      "submitted": "B",
+      "selfApprovalHttp": 403,
+      "reviewerDecision": "APPROVED",
+      "revisedB": 12500000,
+      "stateAfterEdit": "REVIEW",
+      "oldApprovalHttp": 409,
+      "exportJobCreated": false
+    }
+  ]
+}

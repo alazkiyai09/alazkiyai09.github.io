@@ -103,8 +103,29 @@ try {
       const label = await tab.$eval('a[href="/projects/fraudshield-rag/"]', el => el.textContent.trim());
       assert.equal(label, 'Check the records');
     }
+    const hasChecks = ['/projects/procureflow/', '/projects/releaseguard/'].includes(path);
+    assert.equal(await tab.$$eval('#application-checks', els => els.length), Number(hasChecks), path);
+    if (hasChecks) {
+      assert(await tab.$('.case-body ~ #application-checks ~ #verification'));
+      for (const suffix of ['', '-retest']) {
+        const record = '/checks/' + path.split('/')[2] + suffix + '.json';
+        assert(await tab.$('#application-checks a[href="' + record + '"]'));
+        assert.deepEqual(JSON.parse(await readFile('dist' + record)), JSON.parse(await readFile('src/data' + record)));
+      }
+    }
+    const captures = await tab.$$eval('.product-capture img', els => els.map(img => ({
+      correctSize: img.naturalWidth === Number(img.getAttribute('width')) && img.naturalHeight === Number(img.getAttribute('height')),
+      linked: img.closest('figure').querySelector('a')?.href === img.src,
+      alt: img.alt.length > 30,
+    })));
+    assert.deepEqual(captures, path === '/projects/procureflow/' ? [{ correctSize: true, linked: true, alt: true }] : [], path);
     if (path === '/projects/procureflow/') {
+      assert(await tab.$('#application-checks ~ .capacity'));
+      assert(await tab.$('#application-checks a[href="/images/products/procureflow-freight.webp"]'));
       assert(await tab.$('.case-body #what-i-built ~ p a[href="#verification"]'));
+    }
+    if (path === '/projects/releaseguard/') {
+      assert(await tab.$('#application-checks a[href="/images/products/releaseguard-date.webp"]'));
     }
     ids.set(path, new Set(result.ids));
     for (const href of result.links) links.push([path, new URL(href)]);
@@ -119,11 +140,21 @@ try {
     }
   }
   assert.equal(figures.size, 11);
+  assert.deepEqual([...productImages], ['/images/products/procureflow-hold.webp']);
+  for (const name of ['comparison', 'freight', 'totals', 'hold', 'hold-mobile']) {
+    assert((await stat('dist/images/products/procureflow-' + name + '.webp')).size < 300000);
+  }
   assert.deepEqual(await readFile('dist/resume.pdf'), await readFile('public/resume.pdf'));
   for (const path of paths) {
     for (const [width, height] of [[320, 800], [390, 844], [768, 1024], [1280, 900]]) {
       await tab.setViewport({ width, height });
       await openPage(path);
+      if (path === '/projects/procureflow/') {
+        const [source, pixels] = await tab.$eval('.product-capture img', img => [new URL(img.currentSrc).pathname, img.naturalWidth]);
+        const compact = width <= 700;
+        assert.equal(source, '/images/products/procureflow-' + (compact ? 'hold-mobile' : 'hold') + '.webp');
+        assert.equal(pixels, compact ? 375 : 1204);
+      }
       const fits = () => tab.evaluate(() => document.documentElement.scrollWidth <= innerWidth);
       assert(await fits(), path + width);
       if (path === '/') {
@@ -214,6 +245,8 @@ try {
     await tab.keyboard.press('Enter');
     assert(await tab.$('main details[open]'), path);
   }
+  await openPage('/projects/procureflow/');
+  await tabTo('.product-capture a');
   await openPage('/projects/procureflow/');
   await tabTo('.case-body a[href="#verification"]');
   await Promise.all([tab.waitForNavigation(), tab.keyboard.press('Enter')]);

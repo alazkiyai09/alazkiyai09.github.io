@@ -1,0 +1,61 @@
+---
+import ProductCapture from './ProductCapture.astro';
+import EvidenceTable from './EvidenceTable.astro';
+import quotes from '../../data/checks/procureflow-retest.json';
+import dates from '../../data/checks/releaseguard.json';
+import rerun from '../../data/checks/releaseguard-retest.json';
+
+interface Props { slug: string }
+const { slug } = Astro.props;
+const record = slug === 'procureflow' ? quotes : slug === 'releaseguard' ? rerun : undefined;
+const date = record && new Date(record.date).toLocaleDateString('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
+
+---
+{record && (
+  <section id="application-checks" aria-labelledby="checks-title">
+    <p class="eyebrow">Local application checks · Synthetic data · <time datetime={record.date}>{date}</time></p>
+    {slug === 'procureflow' ? (
+      <>
+        <h2 id="checks-title">When should the buyer stop?</h2>
+        <div class="prose">
+          <p><strong>ProcureFlow passed {quotes.afterMatched} of {quotes.cases} checks, up from {quotes.beforeMatched}.</strong> The app counted suppliers even when their quotes couldn’t be compared. A buyer could send B for approval while A’s freight was unknown or A offered only half the quantity.</p>
+          <p>ProcureFlow now requires comparable offers from two different suppliers. In both cases it paused ranking, asked for clarification and rejected either selection before creating an approval request.</p>
+        </div>
+        <ProductCapture slug={slug} />
+        <div class="prose">
+          <details>
+            <summary>What if the supplier confirms freight or changes the price?</summary>
+            <p>The app read Rp900,000 in freight from <a href="/images/products/procureflow-freight.webp">cell B6 of A’s spreadsheet</a>. The <a href="/images/products/procureflow-comparison.webp">buyer’s comparison</a> showed B at Rp12,400,000, saving Rp500,000 delivered. When A included freight, A was cheaper by Rp400,000.</p>
+            <p>The buyer couldn’t approve their own selection. After a separate reviewer approved B, a price change to Rp12,500,000 invalidated that approval. The export request returned HTTP 409 and created no job. These local checks made no ERP writes.</p>
+          </details>
+        </div>
+      </>
+    ) : (
+      <div class="prose">
+        <h2 id="checks-title">Can dispatch rely on the date?</h2>
+        <p><strong>ReleaseGuard made {rerun.afterMatched} of {rerun.cases} correct decisions, up from {rerun.beforeMatched}.</strong> The first check required text on every order. It held a pending order without a date and accepted 30 February.</p>
+        <p>I changed the check to read the order status and validate the calendar date. A pending order can wait for a date. A confirmed order needs a valid one.</p>
+        <EvidenceTable caption="Isolated worker · Same six responses, all HTTP 200"
+          headings={['Order', 'Delivery date', 'Before', 'After']}
+          rows={dates.rows.map((row, index) => [
+            row.state === 'pending' ? 'Pending' : 'Confirmed',
+            row.date === null ? 'null' : row.date === 'absent' ? 'Missing field' : row.date,
+            row.actual, rerun.rows[index].after,
+          ])} />
+        <details>
+          <summary>How I checked the release decisions</summary>
+          <p>I used separate demo accounts to submit and approve the revised test. The local worker completed all six runs. The <a href="/images/products/releaseguard-date.webp">result for 30 February</a> shows HTTP 200 and a failed date check. I compared the JSON and JUnit reports with the original expectations. The three holds were failed requirements. No worker failed and no live dispatch service was involved.</p>
+        </details>
+      </div>
+    )}
+    <p class="link-row">
+      <a href={'/checks/' + slug + '-retest.json'}>Before and after (JSON)</a>
+      <a href={'/checks/' + slug + '.json'}>Original checks (JSON)</a>
+    </p>
+  </section>
+)}
+<style>
+  section { border-top: 1px solid var(--ink); margin-top: 3rem; padding-top: 2rem; }
+  h2 { margin-block: .85rem 1rem; font-size: clamp(1.65rem, 2.75vw, 2.2rem); }
+  section :global(.product-capture) { margin-block: 1.5rem; }
+</style>

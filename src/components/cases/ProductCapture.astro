@@ -1,0 +1,24 @@
+---
+interface Props { slug: string }
+type Image = { src: string; width: number; height: number };
+type Capture = Image & { compact: Image; alt: string; caption: string };
+const captures: Partial<Record<string, Capture>> = {
+  procureflow: {
+    src: '/images/products/procureflow-hold.webp',
+    width: 1204, height: 640,
+    compact: { src: '/images/products/procureflow-hold-mobile.webp', width: 375, height: 222 },
+    alt: 'ProcureFlow pauses ranking and asks the buyer to confirm freight. Two suppliers must have comparable offers before submission.',
+    caption: 'ProcureFlow buyer screen · Unknown freight',
+  },
+};
+const capture = captures[Astro.props.slug];
+---
+{capture && (
+  <figure class="product-capture">
+    <picture>
+      <source media="(max-width: 700px)" srcset={capture.compact.src} width={capture.compact.width} height={capture.compact.height} />
+      <img src={capture.src} alt={capture.alt} width={capture.width} height={capture.height} loading="lazy" />
+    </picture>
+    <figcaption>{capture.caption} <a href={capture.src}>Open full-size comparison</a></figcaption>
+  </figure>
+)}

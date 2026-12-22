@@ -31,7 +31,7 @@ I built a React and TypeScript workspace that keeps each quote beside the terms 
 2. **A second reviewer** approves a specific revision. FastAPI records the decision in PostgreSQL. If the buyer changes the price, the approval still applies only to the earlier revision.
 3. **The export worker** sends a draft order to ERPNext once the buyer confirms. The original reference lets the team trace an interrupted export.
 
-[Check the ERPNext retry result](#verification)
+[See the buyer screen](#application-checks) · [Check the ERPNext retry result](#verification)
 
 ## What I’d pilot
 

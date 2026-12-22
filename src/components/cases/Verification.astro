@@ -48,7 +48,6 @@ const count = (run: typeof good) => run.passed + '/' + run.required;
               ['Exit code', String(good.exit_code), String(permission.exit_code)]
             ]} />
           <p>Both runs finished. Exit code 1 identified a failed requirement. An unavailable test worker would need a separate investigation. These results came from a local service and worker. The hosted workflow remains unverified.</p>
-          <p>The dispatch example remains a proposed test.</p>
         </details>
       </>
     )}

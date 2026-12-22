@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-22",
+  "scope": "Same six synthetic responses, separately approved tests in an offline process worker. Checked completed jobs and JSON against JUnit. No deployment.",
+  "rule": "HTTP 200. Confirmed requires a valid YYYY-MM-DD deliveryDate. Pending may omit the field or supply null. Other states fail.",
+  "cases": 6,
+  "beforeMatched": 4,
+  "afterMatched": 6,
+  "rows": [
+    {
+      "id": "R1",
+      "before": "allow",
+      "expected": "allow",
+      "after": "allow",
+      "reason": null,
+      "http": 200
+    },
+    {
+      "id": "R2",
+      "before": "hold",
+      "expected": "hold",
+      "after": "hold",
+      "reason": "DELIVERY_DATE_REQUIRED",
+      "http": 200
+    },
+    {
+      "id": "R3",
+      "before": "hold",
+      "expected": "hold",
+      "after": "hold",
+      "reason": "DELIVERY_DATE_REQUIRED",
+      "http": 200
+    },
+    {
+      "id": "R4",
+      "before": "hold",
+      "expected": "allow",
+      "after": "allow",
+      "reason": null,
+      "http": 200
+    },
+    {
+      "id": "R5",
+      "before": "allow",
+      "expected": "hold",
+      "after": "hold",
+      "reason": "INVALID_DELIVERY_DATE",
+      "http": 200
+    },
+    {
+      "id": "R6",
+      "before": "allow",
+      "expected": "allow",
+      "after": "allow",
+      "reason": null,
+      "http": 200
+    }
+  ]
+}

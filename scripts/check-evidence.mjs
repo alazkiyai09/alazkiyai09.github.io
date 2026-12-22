@@ -92,3 +92,97 @@ for (const run of [good, permission]) {
 assert.equal(good.passed, 3);
 assert.deepEqual(permission.checks, { ...good.checks, buyerReview: 'FAILED' });
 console.log('Verified the sample CSV selection, Codex context and consistency of two saved local test summaries.');
+
+// These are separate observations from the historical ERP and permissions runs.
+const purchasing = JSON.parse(read('src/data/checks/procureflow.json'));
+const { rows: offers, extraction } = purchasing;
+assert.deepEqual(offers.map(row => row.id), ['P1', 'P2', 'P3', 'P4', 'P5']);
+assert.equal(purchasing.cases, offers.length);
+assert.equal(purchasing.excludedOffers, offers.filter(row => !row.eligibleA).length);
+assert.deepEqual(offers.filter(row => !row.eligibleA).map(row => row.id), ['P2', 'P4']);
+assert.deepEqual(extraction, { case: 'P1', source: 'Quote!B6', freight: 900000, statedTotal: 12900000 });
+assert.equal(extraction.freight, offers[0].freightA);
+assert.equal(extraction.statedTotal, offers[0].deliveredA);
+for (const row of offers) {
+  const unknown = row.freightA === null;
+  assert.equal(row.eligibleA, !unknown && row.unitsA === purchasing.requestedUnits);
+  assert.equal(row.deliveredA, unknown ? null : purchasing.subtotalA + row.freightA);
+  assert.equal(row.deliveredB, 12400000);
+  assert.equal(row.submitted, row.eligibleA && row.deliveredA < row.deliveredB ? 'A' : 'B');
+  if (!row.eligibleA) assert.equal(row.submitAHttp, 422);
+  assert.equal(row.selfApprovalHttp, 403);
+  assert.equal(row.reviewerDecision, 'APPROVED');
+}
+assert.equal(offers[0].deliveredA - offers[0].deliveredB, 500000);
+assert.equal(offers[1].freightA, null);
+assert.equal(offers[2].freightA, 0);
+assert.equal(offers[2].deliveredB - offers[2].deliveredA, 400000);
+assert.equal(offers[3].unitsA, 50);
+assert.equal(offers[4].revisedB, 12500000);
+assert.equal(offers[4].stateAfterEdit, 'REVIEW');
+assert.equal(offers[4].oldApprovalHttp, 409);
+assert.equal(offers[4].exportJobCreated, false);
+
+const dispatch = JSON.parse(read('src/data/checks/releaseguard.json'));
+assert.deepEqual(dispatch.rows.map(row => row.id), ['R1', 'R2', 'R3', 'R4', 'R5', 'R6']);
+assert.equal(dispatch.cases, dispatch.rows.length);
+assert.deepEqual(dispatch.rows.map(row => row.date), ['2026-12-21', null, 'absent', null, '2026-02-30', '2028-02-29']);
+assert.equal(dispatch.baseline, dispatch.rows[0].id);
+for (const row of dispatch.rows) {
+  assert.equal(row.http, 200);
+  assert.equal(row.state, row.id === 'R4' ? 'pending' : 'confirmed');
+  const present = row.date !== null && row.date !== 'absent';
+  const valid = present && new Date(row.date).toISOString().slice(0, 10) === row.date;
+  assert.equal(row.expected, valid || row.state === 'pending' ? 'allow' : 'hold');
+  assert.equal(row.schema, present ? 'PASS' : 'SCHEMA_MISMATCH');
+  assert.equal(row.actual, row.schema === 'PASS' ? 'allow' : 'hold');
+  assert.equal(row.exitCode, row.actual === 'allow' ? 0 : 1);
+  assert.equal(row.comparison, row.id === dispatch.baseline ? 'BASELINE' : row.actual === 'hold' ? 'REGRESSION' : 'UNCHANGED');
+}
+const misses = dispatch.rows.filter(row => row.actual !== row.expected);
+assert.deepEqual(misses.map(row => row.id), ['R4', 'R5']);
+assert.equal(dispatch.matched, dispatch.rows.length - misses.length);
+console.log('Verified five quote cases and six date decisions, including both mismatches.');
+
+// Replay the original acceptance criteria without treating an expected hold as a worker failure.
+const quoteReplay = JSON.parse(read('src/data/checks/procureflow-retest.json'));
+const dateReplay = JSON.parse(read('src/data/checks/releaseguard-retest.json'));
+for (const [replay, original] of [[quoteReplay, purchasing], [dateReplay, dispatch]]) {
+  assert.deepEqual(replay.rows.map(row => row.id), original.rows.map(row => row.id));
+  assert.equal(replay.cases, replay.rows.length);
+}
+for (const phase of ['before', 'after']) {
+  const matched = quoteReplay.rows.filter(({ id, [phase]: result }, index) => {
+    const offer = offers[index];
+    if (!offer.eligibleA) {
+      assert.equal(result.submitA, offer.submitAHttp);
+      assert.equal(result.submitB, phase === 'before' ? 200 : 422);
+      assert.equal(result.decisions, phase === 'before' ? 1 : 0);
+      assert.equal(result.state, phase === 'before' ? 'SUBMITTED' : 'REVIEW');
+      return result.submitB === 422 && result.decisions === 0;
+    }
+    assert.equal(result.selected, offer.submitted);
+    assert.equal(result.buyerSelfApproval, 403);
+    assert.equal(result.reviewer, 'APPROVED');
+    if (id === 'P5') {
+      assert.equal(result.revisedB, offer.revisedB);
+      assert.equal(result.staleApproval, 409);
+      assert.equal(result.exportJob, false);
+    }
+    return true;
+  });
+  assert.equal(quoteReplay[phase + 'Matched'], matched.length);
+}
+for (const [i, row] of dateReplay.rows.entries()) {
+  const initial = dispatch.rows[i];
+  assert.equal(row.http, initial.http);
+  assert.equal(row.before, initial.actual);
+  assert.equal(row.expected, initial.expected);
+  assert.equal(row.after, initial.expected);
+  const missing = initial.date === null || initial.date === 'absent';
+  assert.equal(row.reason, row.after === 'allow' ? null : missing ? 'DELIVERY_DATE_REQUIRED' : 'INVALID_DELIVERY_DATE');
+}
+for (const phase of ['before', 'after']) {
+  assert.equal(dateReplay[phase + 'Matched'], dateReplay.rows.filter(row => row[phase] === row.expected).length);
+}
+console.log('Verified quote and date reruns against both original records.');

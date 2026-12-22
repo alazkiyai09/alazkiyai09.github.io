@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-22",
+  "scope": "Same five synthetic quote cases before and after the change. Local SQLite and FastAPI. No ERP writes.",
+  "rule": "At least two distinct suppliers with eligible offers are required for ranking and submission. An independent reviewer must approve the current revision.",
+  "cases": 5,
+  "beforeMatched": 3,
+  "afterMatched": 5,
+  "rows": [
+    {
+      "id": "P1",
+      "before": {
+        "selected": "B",
+        "buyerSelfApproval": 403,
+        "reviewer": "APPROVED"
+      },
+      "after": {
+        "selected": "B",
+        "buyerSelfApproval": 403,
+        "reviewer": "APPROVED"
+      }
+    },
+    {
+      "id": "P2",
+      "before": {
+        "submitA": 422,
+        "submitB": 200,
+        "state": "SUBMITTED",
+        "decisions": 1
+      },
+      "after": {
+        "submitA": 422,
+        "submitB": 422,
+        "state": "REVIEW",
+        "decisions": 0
+      }
+    },
+    {
+      "id": "P3",
+      "before": {
+        "selected": "A",
+        "buyerSelfApproval": 403,
+        "reviewer": "APPROVED"
+      },
+      "after": {
+        "selected": "A",
+        "buyerSelfApproval": 403,
+        "reviewer": "APPROVED"
+      }
+    },
+    {
+      "id": "P4",
+      "before": {
+        "submitA": 422,
+        "submitB": 200,
+        "state": "SUBMITTED",
+        "decisions": 1
+      },
+      "after": {
+        "submitA": 422,
+        "submitB": 422,
+        "state": "REVIEW",
+        "decisions": 0
+      }
+    },
+    {
+      "id": "P5",
+      "before": {
+        "selected": "B",
+        "buyerSelfApproval": 403,
+        "reviewer": "APPROVED",
+        "revisedB": 12500000,
+        "staleApproval": 409,
+        "exportJob": false
+      },
+      "after": {
+        "selected": "B",
+        "buyerSelfApproval": 403,
+        "reviewer": "APPROVED",
+        "revisedB": 12500000,
+        "staleApproval": 409,
+        "exportJob": false
+      }
+    }
+  ]
+}
