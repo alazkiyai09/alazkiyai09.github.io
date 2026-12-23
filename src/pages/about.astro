@@ -2,32 +2,41 @@
 import BaseLayout from '../components/layout/BaseLayout.astro';
 import CaseFigure from '../components/cases/CaseFigure.astro';
 import Publications from '../components/sections/Publications.astro';
-import { bankRole } from '../data/itsec';
+import experience from '../data/experience.json';
+import { bankRole, reporting, processingTime, refreshInterval, monitoring, incidentResponse } from '../data/itsec';
 import profile from '../data/profile.json';
 import { education } from '../data/education.json';
 import { certifications } from '../data/certifications.json';
+const independent = experience.find(role => role.id === 'independent')!;
 const degree = education[0];
+const graduation = new Date(degree.period.end + '-01T00:00:00Z').toLocaleDateString('en', {
+  month: 'long', year: 'numeric', timeZone: 'UTC',
+});
 ---
 <BaseLayout title="About" description="My background in systems integration and applied AI, with examples of reporting and monitoring work at ITSEC Asia, education, training and publications.">
   <header class="opening">
     <p class="eyebrow">{profile.title} · {profile.location}</p>
     <h1>{profile.name}</h1>
-    <p class="standfirst">At ITSEC Asia, I helped a bank’s fraud team investigate missing transactions and built reporting tools other engineers adopted. Today I build integrations and test how software handles exceptions, from a missing freight charge in <a href="/projects/procureflow/">ProcureFlow</a> to an impossible delivery date in <a href="/projects/releaseguard/">ReleaseGuard</a>.</p>
+    <p class="standfirst">I start with a record a user can point to. At ITSEC Asia, that meant tracing missing transactions with bank staff. In my independent projects, it means helping buyers verify a freight charge or an analyst check the source of an answer.</p>
     <p class="link-row">
       <a href="/experience/">Full experience</a>
       <a href={profile.resume}>Résumé</a>
       <a href="/contact/">Contact</a>
     </p>
   </header>
-  <section class="entry">
-    <h2>How I work</h2>
-    <p>I start with a record a user can point to. At the bank, I worked with staff to reproduce issues, tested changes with them and documented how to roll back a release. In <a href="/projects/fraudshield-rag/">FraudShield</a>, I applied the same approach to AI-assisted search. Analysts can check an answer against the source passages.</p>
+  <section class="entry" id="focus" tabindex="-1">
+    <h2>Work by engineering focus</h2>
+    <div>
+      <p><strong>Implementation</strong> · How I <a href="/experience/#releases">tested releases</a> with bank users, <a href="/experience/#training">trained staff</a> and built a <a href="/projects/procureflow/">quotation review workflow</a> in an independent project.</p>
+      <p><strong>Forward-deployed engineering</strong> · How I <a href="/projects/missing-transactions/">traced a mapping error</a>, <a href="#reporting">automated reporting</a> and <a href="/projects/procureflow/#verification">tested recovery after a failed export</a>.</p>
+      <p><strong>AI solutions</strong> · How I built <a href="/projects/fraudshield-rag/">search with source excerpts</a>, added <a href="/projects/releaseguard/#what-i-built">test generation with reviewer approval</a> and <a href="/projects/medicaidguard-deploy/">deployed a scoring API</a>.</p>
+    </div>
   </section>
   <section class="entry">
     <h2>Tools I use</h2>
     <div>
       <p>I used Postman, SAS Fraud Management and IBM Db2 in banking. Today I build review interfaces with React and TypeScript, APIs with FastAPI and PostgreSQL, and search tools with LangChain and Qdrant. I use Docker and GitHub Actions to package and test changes.</p>
-      <p><a href="/projects/#independent">See the projects</a></p>
+      <p><a href="/projects/#independent">{independent.title}</a> · {independent.dates}</p>
     </div>
   </section>
   <h2 class="section-title">Working with bank staff</h2>
@@ -35,18 +44,22 @@ const degree = education[0];
   <section class="spread supporting" id="reporting">
     <div>
       <h3>How did the monthly report become easier to prepare?</h3>
-      <p><strong>Other engineers used my scripts to prepare Excel files for monthly reporting and one-off requests.</strong> I scheduled off-peak SQL extracts and wrote Python scripts that combined transaction data with application logs.</p>
-      <p>The scripts filtered out unrelated records and logged failures so engineers could identify runs that needed attention. The team reviewed and interpreted the figures separately.</p>
+      <p>{reporting} I scheduled off-peak SQL extracts with Linux cron. Python scripts filtered unrelated records and logged failures.</p>
+      <p><strong>{processingTime}</strong></p>
     </div>
-    <CaseFigure figure={{ filename: 'reporting-workflow.svg', caption: 'Python prepares the files. Engineers review them separately.' }} eager />
+    <CaseFigure figure={{ filename: 'reporting-workflow.svg', caption: 'Illustrative workflow. The timing covers consolidation only.' }} eager />
   </section>
   <section class="spread supporting" id="monitoring">
     <div>
-      <h3>How quickly could operators see an update?</h3>
-      <p>The operations team needed to see changes sooner. I prepared feeds from application logs and SQL queries for Kafka and Elasticsearch. The bank managed both systems.</p>
-      <p><strong>Operators could see updates more frequently.</strong> To assess incident response, I’d separately check when someone acknowledged the issue.</p>
+      <h3>How often did monitoring refresh?</h3>
+      <p>{monitoring}</p>
+      <p><strong>{refreshInterval}</strong></p>
     </div>
-    <CaseFigure figure={{ filename: 'monitoring-refresh.svg', caption: 'Illustrative refresh intervals. Incident response is measured separately.' }} />
+    <CaseFigure figure={{ filename: 'monitoring-refresh.svg', caption: 'The shaded range shows the revised time between updates.' }} />
+  </section>
+  <section class="entry" id="incidents">
+    <h3>Incident response</h3>
+    <p>{incidentResponse} Our <a href="/experience/#incidents">four-engineer rotation</a> provided 24/7 coverage.</p>
   </section>
   <p class="link-row">
     <a href="/projects/missing-transactions/">Read the transaction investigation</a>
@@ -55,7 +68,7 @@ const degree = education[0];
   <section class="entry">
     <h2>Education and teaching</h2>
     <div>
-      <p><strong>{degree.degree}, {degree.institution}</strong><br />{degree.location} · 2016–2021 · GPA {degree.gpa}</p>
+      <p><strong>{degree.degree}, {degree.institution}</strong><br />{degree.location} · {graduation} · GPA {degree.gpa}</p>
       <p>I assisted with teaching intelligent systems and automata theory, and supported computing labs in algorithms, databases, networks and operating systems.</p>
       <p>My <a href="/projects/paperstego-research/">thesis research on image quality</a> led to a co-authored proceedings chapter.</p>
     </div>

@@ -55,13 +55,13 @@
   },
   "reporting-workflow": {
     "title": "From daily extracts to a monthly workbook",
-    "description": "The bank work involved scheduled SQL extracts and application logs. Python filters and combines the data into Excel-ready files for other engineers. Review and analysis follow separately.",
+    "description": "Illustrative workflow. Python consolidated one month of previously extracted transactions and logs for Excel in about 30 minutes, excluding analysis.",
     "width": 560,
     "height": 320
   },
   "monitoring-refresh": {
-    "title": "What a faster refresh changes",
-    "description": "A conceptual timeline shows the same observation window with fewer and more frequent refreshes. It does not represent actual counts or elapsed times. Incident response is a separate measure.",
+    "title": "Time between monitoring updates",
+    "description": "Illustration of the bank’s monitoring refresh interval. It fell from 30 minutes to a range of 1–5 minutes. Incident response time is measured separately.",
     "width": 560,
     "height": 320
   }

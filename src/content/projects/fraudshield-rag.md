@@ -11,7 +11,7 @@ technologies: ["FastAPI", "LangChain", "Qdrant"]
 repository: "https://github.com/alazkiyai09/fraudshield-rag"
 evidenceBasis: "Independent project · Simulated analyst review · Public sample"
 decisionOwner: "Investigating analyst"
-summary: "I built a FastAPI search tool that returns source excerpts so analysts can check answers against reports and case files. In a separate manual review of the public CSV, I verified two transfers 27 minutes apart. Retrieval accuracy remains unmeasured."
+summary: "I built a search tool that returns source excerpts for analysts to check. I verified two matching transfers 27 minutes apart by reading the public sample CSV manually. That review didn’t test retrieval."
 homeOrder: 4
 proposalLabel: "Proposed retrieval evaluation"
 shortLabel: "Built · Manual CSV review"

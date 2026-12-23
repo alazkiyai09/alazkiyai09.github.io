@@ -2,6 +2,13 @@ import experience from './experience.json';
 
 export const bankRole = experience.find(role => role.id === 'itsec')!;
 
+export const releaseCount = '15+ production releases';
+export const reporting = 'Teammates adopted my Python and SQL tools for monthly reports and one-off requests.';
+export const processingTime = 'Consolidating one month of previously extracted transactions and logs for Excel took about 30 minutes, excluding analysis.';
+export const monitoring = 'I prepared SQL and log feeds for Kafka and Elasticsearch, both managed by the bank.';
+export const refreshInterval = 'I helped shorten the monitoring refresh interval from 30 minutes to 1–5 minutes.';
+export const incidentResponse = 'I helped the team reduce incident response time from 20 minutes to under 5 minutes.';
+
 type Responsibility = {
   id: string;
   title: string;
@@ -17,19 +24,19 @@ export const responsibilityGroups: { title: string; items: Responsibility[] }[] 
       {
         id: 'investigation',
         title: 'Transaction reconciliation',
-        detail: 'I traced missing transactions to a converter that merged separate records. I used Postman and SAS testing tools to compare what arrived at the bank’s interface with what the fraud rules engine received.',
+        detail: 'I traced missing transactions to a converter mapping defect that merged distinct transactions. I used Postman and SAS testing tools to compare what arrived at the bank’s interface with what the fraud rules engine received.',
         example: { href: '/projects/missing-transactions/', label: 'Follow the transaction investigation' },
       },
       {
         id: 'training',
         title: 'User training',
         highlight: 'I trained staff to monitor SAS Fraud Management and investigate incidents independently.',
-        detail: 'I trained bank staff to monitor the platform and investigate incidents on their own. We reproduced problems together and used their feedback to decide when to change the application or agree on a workaround.',
+        detail: 'I trained bank staff to monitor SAS Fraud Management and investigate incidents on their own. We reproduced problems together and used their feedback to decide when a workaround would suffice and when to change the application.',
       },
       {
         id: 'incidents',
         title: 'Incident response and documentation',
-        detail: 'On a rotating support team, I investigated production incidents and documented root causes, preventive actions and support procedures. I reported daily activity and monthly findings to the bank and ITSEC Asia.',
+        detail: `${incidentResponse} I documented root causes and preventive actions. In total, I wrote 40+ reports, procedures and technical documents.`,
       },
     ],
   },
@@ -39,14 +46,14 @@ export const responsibilityGroups: { title: string; items: Responsibility[] }[] 
       {
         id: 'reporting',
         title: 'Reporting automation',
-        highlight: 'Other engineers adopted my Python and SQL tools for monthly reports and one-off requests.',
-        detail: 'Other engineers used my scripts to prepare Excel files for monthly reports and one-off requests. I scheduled off-peak SQL extracts with Linux cron and wrote Python scripts to combine transaction data with application logs.',
+        highlight: reporting,
+        detail: `${reporting} ${processingTime}`,
         example: { href: '/about/#reporting', label: 'See how the team prepared reports' },
       },
       {
         id: 'monitoring',
         title: 'Monitoring feeds',
-        detail: 'Operators saw updates more frequently after I prepared feeds from application logs and SQL queries for Kafka and Elasticsearch. The bank managed both systems.',
+        detail: `${monitoring} ${refreshInterval}`,
         example: { href: '/about/#monitoring', label: 'See how monitoring updates changed' },
       },
       {
@@ -63,7 +70,7 @@ export const responsibilityGroups: { title: string; items: Responsibility[] }[] 
         id: 'releases',
         title: 'Production releases',
         highlight: 'I tested changes with bank users, wrote rollout and rollback procedures, and helped apply hotfixes.',
-        detail: 'I helped bank users test changes before release. I checked APIs with Postman, ran system integration and stress tests, and supported user acceptance testing. I wrote rollout and rollback procedures and helped the team apply hotfixes.',
+        detail: `I supported ${releaseCount} through API checks with Postman, integration testing, user acceptance testing and stress testing. I wrote rollout and rollback procedures and helped apply hotfixes.`,
       },
       {
         id: 'database',
@@ -73,7 +80,7 @@ export const responsibilityGroups: { title: string; items: Responsibility[] }[] 
       {
         id: 'security',
         title: 'Platform security',
-        detail: 'I assessed SAS Fraud Management and SAS Viya and helped the team resolve security findings on both platforms.',
+        detail: 'I helped resolve 25+ security findings across SAS Fraud Management and SAS Viya.',
       },
     ],
   },

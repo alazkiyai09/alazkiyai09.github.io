@@ -1,24 +1,23 @@
 ---
 import ProductCapture from './ProductCapture.astro';
 import EvidenceTable from './EvidenceTable.astro';
-import quotes from '../../data/checks/procureflow-retest.json';
+import { applicationChecks } from '../../utils/content-utils';
 import dates from '../../data/checks/releaseguard.json';
-import rerun from '../../data/checks/releaseguard-retest.json';
 
 interface Props { slug: string }
 const { slug } = Astro.props;
-const record = slug === 'procureflow' ? quotes : slug === 'releaseguard' ? rerun : undefined;
+const record = applicationChecks(slug);
 const date = record && new Date(record.date).toLocaleDateString('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
 
 ---
 {record && (
   <section id="application-checks" aria-labelledby="checks-title">
     <p class="eyebrow">Local application checks · Synthetic data · <time datetime={record.date}>{date}</time></p>
-    {slug === 'procureflow' ? (
+    {record.kind === 'quote' ? (
       <>
         <h2 id="checks-title">When should the buyer stop?</h2>
         <div class="prose">
-          <p><strong>Correct decisions rose from {quotes.beforeMatched}/{quotes.cases} to {quotes.afterMatched}/{quotes.cases} in five local FastAPI and SQLite checks.</strong> The original version let a buyer submit B when A’s freight was unknown or A quoted half the quantity. I changed the rule to require comparable offers from two different suppliers.</p>
+          <p><strong>Correct decisions rose from {record.beforeMatched}/{record.cases} to {record.afterMatched}/{record.cases} on the same five local FastAPI and SQLite checks.</strong> The original version let a buyer submit B when A’s freight was unknown or A quoted half the quantity. I changed the rule to require comparable offers from two different suppliers.</p>
           <p>In both retests, ProcureFlow paused ranking, asked for clarification and blocked submission. These tests made no ERP writes.</p>
           <p>A buyer couldn’t approve their own selection. After a second reviewer approved B, changing the price to Rp12,500,000 invalidated approval. The export request returned HTTP 409 and created no job.</p>
         </div>
@@ -33,14 +32,14 @@ const date = record && new Date(record.date).toLocaleDateString('en-GB', { dateS
     ) : (
       <div class="prose">
         <h2 id="checks-title">Can dispatch rely on the date?</h2>
-        <p><strong>The local worker matched {rerun.afterMatched}/{rerun.cases} expected decisions, up from {rerun.beforeMatched}/{rerun.cases}.</strong> The first test required a string on every order. It held a pending order without a date and accepted 30 February.</p>
+        <p><strong>The local worker matched {record.afterMatched}/{record.cases} expected decisions, up from {record.beforeMatched}/{record.cases}.</strong> The first test required a string on every order. It held a pending order without a date and accepted 30 February.</p>
         <p>The revised test allows a missing or null date on pending orders. It checks every supplied date against the calendar, so 29 February 2028 passes and 30 February 2026 fails.</p>
         <EvidenceTable caption="Isolated worker · Same six responses, all HTTP 200"
           headings={['Order', 'Delivery date', 'Before', 'After']}
           rows={dates.rows.map((row, index) => [
             row.state === 'pending' ? 'Pending' : 'Confirmed',
             row.date === null ? 'null' : row.date === 'absent' ? 'Missing field' : row.date,
-            row.actual, rerun.rows[index].after,
+            row.actual, record.rows[index].after,
           ])} />
         <details>
           <summary>How I checked the release decisions</summary>

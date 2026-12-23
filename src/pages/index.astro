@@ -2,8 +2,10 @@
 import BaseLayout from '../components/layout/BaseLayout.astro';
 import HeroSection from '../components/sections/HeroSection.astro';
 import FeaturedWorkSection from '../components/sections/FeaturedWorkSection.astro';
+import profile from '../data/profile.json';
+import { releaseCount } from '../data/itsec';
 ---
-<BaseLayout>
+<BaseLayout description={`${profile.intro} At ITSEC Asia, I supported ${releaseCount} for a bank’s fraud team.`}>
   <HeroSection />
   <FeaturedWorkSection />
   <p class="link-row more">

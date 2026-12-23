@@ -20,7 +20,7 @@ In another terminal run the browser checks with the local URL printed by Astro. 
 node scripts/check-site.mjs http://127.0.0.1:4321/
 ```
 
-The build runs the evidence check first. To run it on its own, use `node scripts/check-evidence.mjs` with Node only. The site check uses Puppeteer, a local Chromium installation and the built pages in `dist/`. It blocks external requests, checks links and accessibility basics and captures desktop, tablet and mobile screenshots under `.astro/screenshots/`. These checks run independently of deployment.
+The build runs the evidence check first. To run it on its own, use `node scripts/check-evidence.mjs` with Node only. The site check uses Puppeteer, a local Chromium installation and the built pages in `dist/`. It blocks external requests, checks links and accessibility basics and captures desktop, tablet and mobile screenshots under `.astro/screenshots/`. These checks run independently of deployment. Run `node scripts/check-site.mjs --static-only` after a build to check sharing metadata, the banking time measurements and dated comparison results without starting a browser.
 
 For development use `npm run dev`. The activity tools remain available through `npm run update-activity` and `npm run generate-stats`.
 

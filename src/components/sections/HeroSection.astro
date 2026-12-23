@@ -1,5 +1,6 @@
 ---
 import profile from '../../data/profile.json';
+import { releaseCount } from '../../data/itsec';
 const [first, second, last] = profile.title.split(/ (?=Implementation|Engineer)/);
 ---
 <section class="intro">
@@ -12,7 +13,7 @@ const [first, second, last] = profile.title.split(/ (?=Implementation|Engineer)/
   </div>
   <div>
     <p>{profile.intro}</p>
-    <p>At ITSEC Asia, I spent over three years supporting a bank’s fraud team. I traced <a href="/projects/missing-transactions/">missing transactions</a>, built Python and SQL tools other engineers adopted and trained bank staff to investigate incidents.</p>
+    <p>At ITSEC Asia, I supported <strong>{releaseCount}</strong> for a bank’s fraud team. I traced <a href="/projects/missing-transactions/">missing transactions</a> to a mapping error and trained staff to investigate incidents.</p>
     <p>{profile.currentWork}</p>
     <p class="link-row">
       <a href="/experience/">View experience</a>

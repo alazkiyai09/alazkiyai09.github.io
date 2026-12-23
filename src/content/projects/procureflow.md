@@ -10,11 +10,11 @@ tags: ["quotations", "document review"]
 technologies: ["React", "FastAPI", "ERPNext"]
 evidenceBasis: "Independent project · Simulated purchase · Fictional prices"
 decisionOwner: "Purchasing manager"
-summary: "I built a React and FastAPI workflow for reviewing quotes and exporting approved purchases to ERPNext. After an export failed in a local ERPNext sandbox, I retried it. Two attempts produced one export job and one unsubmitted draft order."
+summary: "I built a workflow for checking supplier quotes and exporting approved purchases to ERPNext. After I tightened validation, correct decisions rose from 3/5 to 5/5 on the same five local quote comparisons."
 homeOrder: 2
 proposalLabel: "Proposed pilot"
 shortLabel: "Tested in a sandbox"
-homeTeaser: "I built a workflow for reviewing quotes and approving orders. After retrying a failed export, I verified that only one draft order remained in the ERPNext sandbox."
+homeTeaser: "I built a quote review workflow and tested recovery after a failed export. In a local ERPNext sandbox, two attempts produced one export job and one unsubmitted draft order."
 linkLabel: "Follow the export retry"
 figures:
   - filename: "supplier-quotes.svg"

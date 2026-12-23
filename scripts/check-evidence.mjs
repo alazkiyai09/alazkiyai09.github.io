@@ -14,6 +14,9 @@ for (const [key, meta] of Object.entries(figures)) {
   assert(file.includes('<title ') && file.includes('<desc ') && meta.description.length > 30, key);
   assert.doesNotMatch(file, /<script|<foreignObject|href=|onload=|onclick=/i);
 }
+for (const key of ['monitoring-refresh', 'reporting-workflow']) {
+  assert(svg(key).includes('>' + figures[key].description + '</desc>'), key);
+}
 for (const id of [...data.bank.inputs, data.bank.output]) assert(svg('bank-mapping').includes(id));
 
 const { quotes, lowerCost, difference, pilot } = data.procureFlow;

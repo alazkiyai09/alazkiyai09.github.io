@@ -1,4 +1,11 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
+import quotes from '../data/checks/procureflow-retest.json';
+import dates from '../data/checks/releaseguard-retest.json';
+
+export function applicationChecks(slug: string) {
+  if (slug === 'procureflow') return { kind: 'quote' as const, ...quotes };
+  if (slug === 'releaseguard') return { kind: 'date' as const, ...dates };
+}
 
 export type Project = CollectionEntry<'projects'>;
 

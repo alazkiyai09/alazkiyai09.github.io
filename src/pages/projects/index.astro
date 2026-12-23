@@ -2,9 +2,11 @@
 import BaseLayout from '../../components/layout/BaseLayout.astro';
 import ProjectPreview from '../../components/sections/ProjectPreview.astro';
 import profile from '../../data/profile.json';
+import experience from '../../data/experience.json';
 import { getWork } from '../../utils/content-utils';
 const { featured, supporting, archive } = await getWork();
 const [client, ...independent] = featured;
+const independentWork = experience.find(role => role.id === 'independent')!;
 const groups = [
   { title: 'Code walkthroughs and research', entries: supporting },
   ...[...new Set(archive.map(entry => entry.data.category))].sort().map(title => ({
@@ -12,26 +14,28 @@ const groups = [
   })),
 ];
 ---
-<BaseLayout title="Work" description="Explore my engineering work at ITSEC Asia, independent software projects, code walkthroughs and research.">
+<BaseLayout title="Work" description="How I diagnosed missing bank transactions at ITSEC Asia and tested ProcureFlow, ReleaseGuard and FraudShield in independent projects.">
   <header class="opening work-opening">
     <h1>Work</h1>
-    <p class="standfirst">I’m a {profile.title} with over three years of experience supporting a bank’s fraud team. Here’s how I investigated a production issue and how I test the integrations I build today.</p>
+    <p class="standfirst">I’m a {profile.title} with over three years of experience supporting a bank’s fraud team. {independentWork.description}</p>
     <p class="link-row">
       <a href={profile.resume}>Résumé</a>
       <a href="#independent">Independent work</a>
       <a href="#archive">Archive</a>
+      <a href="/about/#focus">Work by engineering focus</a>
     </p>
   </header>
   <ProjectPreview project={client} />
   <h2 class="section-title" id="independent" tabindex="-1">Independent projects</h2>
-  {independent.map(project => <ProjectPreview project={project} />)}
+  <p class="eyebrow">{independentWork.dates}</p>
+  {independent.map(project => <ProjectPreview project={project} showChecks />)}
   <article class="story-row">
     <p class="eyebrow">Collaboration · Prototype</p>
     <div>
       <h3>Business bank account applications</h3>
-      <p>I worked with a nontechnical partner to identify document checks we could automate.</p>
+      <p>{independentWork.collaboration}</p>
     </div>
-    <a href="/experience/#independent">My role in the prototype</a>
+    <a href="/experience/#independent">My independent work</a>
   </article>
   <h2 class="section-title" id="archive" tabindex="-1">Project archive</h2>
   {groups.map(({ title, entries }) => (

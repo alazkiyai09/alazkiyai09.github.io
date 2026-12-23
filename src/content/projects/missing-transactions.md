@@ -10,11 +10,11 @@ tags: ["integration", "banking"]
 technologies: ["Postman", "SAS Fraud Management"]
 evidenceBasis: "Client work · ITSEC Asia · 2021–2024"
 decisionOwner: "Bank fraud operations team"
-summary: "I traced the bank’s missing transactions to a converter that merged distinct records. Using Postman and SAS testing tools, I followed the transactions from the bank’s interface into SAS Fraud Management."
+summary: "I traced the bank’s missing transactions to a converter mapping defect that merged distinct transactions. I used Postman and SAS testing tools to follow the records from the bank’s interface into SAS Fraud Management."
 homeOrder: 1
 proposalLabel: "Proposed retest · Synthetic records"
 shortLabel: "Client work · 2021–2024"
-homeTeaser: "I traced the lower transaction count to a converter that merged distinct records before they reached the fraud rules engine."
+homeTeaser: "I found a mapping error in the converter. It merged distinct transactions before they reached the fraud rules engine."
 linkLabel: "Read the bank investigation"
 figures:
   - filename: "bank-mapping.svg"

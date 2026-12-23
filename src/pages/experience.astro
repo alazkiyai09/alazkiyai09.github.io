@@ -2,11 +2,11 @@
 import BaseLayout from '../components/layout/BaseLayout.astro';
 import profile from '../data/profile.json';
 import experience from '../data/experience.json';
-import { bankRole, responsibilityGroups } from '../data/itsec';
+import { bankRole, releaseCount, responsibilityGroups } from '../data/itsec';
 const independent = experience.find(role => role.id === 'independent')!;
 const internship = experience.find(role => role.id === 'aruna')!;
 ---
-<BaseLayout title="Experience" description="My work at ITSEC Asia supporting a bank’s fraud platform, from release testing and incident response to Python and SQL reporting, monitoring and user training.">
+<BaseLayout title="Experience" description={`At ITSEC Asia, I supported ${releaseCount} for a bank’s SAS Fraud Management platform, trained users and automated reporting.`}>
   <header class="opening career-opening">
     <p class="eyebrow">Experience · Jakarta, Indonesia</p>
     <h1>ITSEC Asia</h1>
@@ -44,14 +44,14 @@ const internship = experience.find(role => role.id === 'aruna')!;
       ))}
     </div>
   </div>
-  <section class="entry other-role" id="independent">
+  <section class="entry other-role" id="independent" tabindex="-1">
     <div>
       <p class="eyebrow">{independent.dates}</p>
       <h2>{independent.title}</h2>
     </div>
     <div>
       <p>My independent projects cover purchase approvals and ERP integration in <a href="/projects/procureflow/">ProcureFlow</a>, API regression testing in <a href="/projects/releaseguard/">ReleaseGuard</a> and document search for fraud investigations in <a href="/projects/fraudshield-rag/">FraudShield</a>.</p>
-      <p>For a business bank account application prototype, a nontechnical partner and I identified document checks we could automate. We defined the scope together. I used Codex to implement parts of the review workflow.</p>
+      <p>{independent.collaboration}</p>
       <p><a href="/projects/#independent">Explore independent projects</a></p>
     </div>
   </section>

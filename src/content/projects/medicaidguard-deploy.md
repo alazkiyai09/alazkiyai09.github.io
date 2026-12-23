@@ -1,16 +1,16 @@
 ---
 title: "The API responds. Can it score a request?"
 accent: "Can it score a request?"
-projectName: "MedicaidGuard Deploy"
+projectName: "MedicaidGuard"
 kind: "simulated"
 status: "completed"
 category: "Claims operations"
 tags: ["readiness"]
-technologies: ["FastAPI"]
+technologies: ["FastAPI", "Docker", "Google Cloud Run", "GitHub Actions"]
 repository: "https://github.com/alazkiyai09/medicaidguard-deploy"
-evidenceBasis: "Simulated claims operations · Code walkthrough"
+evidenceBasis: "Independent deployment · Hypothetical claims workflow"
 decisionOwner: "Operations lead"
-summary: "I’d hold a batch until the expected model is loaded and one approved synthetic request succeeds. A running web process alone tells the operator too little."
+summary: "I deployed a Dockerized FastAPI service to Google Cloud Run using GitHub Actions. It supports single and batch scoring and exposes model status, version and inference metrics."
 linkLabel: "Check batch readiness"
 figures:
   - filename: "batch-readiness.svg"
@@ -19,7 +19,7 @@ figures:
 
 ## What I deployed
 
-I packaged the FastAPI service with Docker and deployed it to Google Cloud Run using GitHub Actions. I added single and batch scoring, model health, version information and inference metrics. The walkthrough below uses the source code and a hypothetical batch.
+The service reports whether a model loaded at startup. In this hypothetical claims workflow, I’d hold the batch until the expected model is loaded and one approved synthetic request succeeds. The walkthrough follows the code and makes no assumption about current uptime.
 
 ## Two paths through the code
 

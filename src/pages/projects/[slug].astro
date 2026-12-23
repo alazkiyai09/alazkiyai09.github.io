@@ -47,7 +47,7 @@ const beside = figures && !data.homeOrder;
       )}
       {slug === 'fraudshield-rag' && (
         <div class="prose retrieval" id="what-fraudshield-retrieves">
-          <p>The <a href={repository + '/blob/main/app/routers/query.py'}>FastAPI query route</a> takes an analyst’s question. Qdrant finds relevant passages and an <a href={repository + '/blob/main/app/services/retriever.py'}>optional reranker</a> orders the results. The <a href={repository + '/blob/main/app/services/chain.py'}>answer service</a> uses LangChain to send those passages to a configured model. If the model is unavailable, it returns excerpts.</p>
+          <p>The <a href={repository + '/blob/main/app/routers/query.py'}>FastAPI query route</a> takes an analyst’s question. Qdrant finds relevant passages and an <a href={repository + '/blob/main/app/services/retriever.py'}>optional cross-encoder reranker</a> orders the results. The <a href={repository + '/blob/main/app/services/chain.py'}>answer service</a> uses LangChain to send those passages to a configured model. If the model is unavailable, it returns excerpts.</p>
         </div>
       )}
     </header>

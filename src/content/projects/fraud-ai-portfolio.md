@@ -11,9 +11,9 @@ repository: "https://github.com/alazkiyai09/fraud-ai-portfolio"
 
 ## Which input do you have?
 
-- **A transaction note.** [FraudShield](/projects/fraudshield-rag/) compares a note with the rows an analyst can actually verify. Retrieved text can repeat an unsupported count.
-- **A batch of synthetic claims.** [MedicaidGuard Deploy](/projects/medicaidguard-deploy/) separates a responding process from a loaded predictor. Readiness says little about model quality.
-- **A risk assessment.** [Fraud Agent Monitor](/projects/fraud-agent-monitor/) routes some cases to a draft. An analyst still needs to check the source.
+- **A transaction note.** [FraudShield](/projects/fraudshield-rag/) returns source excerpts. My manual CSV review found two matching transfers 27 minutes apart.
+- **A batch of synthetic claims.** [MedicaidGuard](/projects/medicaidguard-deploy/) separates a responding process from a loaded predictor. Readiness says little about model quality.
+- **A risk assessment.** [Fraud Agent Monitor](/projects/fraud-agent-monitor/) routes medium, high and critical cases to a draft. I’d ask an analyst to check it before filing.
 - **A short narrative.** [Fraud LLM Finetune](/projects/fraud-llm-finetune/) maps text to a label. A label alone is insufficient to establish fraud.
 
 ## Why separate projects?

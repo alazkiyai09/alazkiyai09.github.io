@@ -9,6 +9,30 @@ const paths = (await readdir('dist', { recursive: true }))
 await checkSharing(paths);
 if (process.argv[2] === '--sharing-only') process.exit(0);
 
+// Inspect the rendered claims even when a browser or preview server is unavailable.
+const builtPage = path => readFile(join('dist', path, 'index.html'), 'utf8');
+const experience = await builtPage('experience');
+for (const html of [experience, await builtPage('about')]) {
+  const section = id => html.split('id="' + id + '"')[1]?.split('</section>')[0] ?? '';
+  assert.match(section('monitoring'), /helped shorten the monitoring refresh interval from 30 minutes to 1–5 minutes/);
+  assert.match(section('incidents'), /helped the team reduce incident response time from 20 minutes to under 5 minutes/);
+  assert.match(section('reporting'), /one month of previously extracted transactions and logs for Excel took about 30 minutes, excluding analysis/);
+}
+assert.match(experience, /supported 15\+ production releases/);
+const work = await builtPage('projects');
+for (const slug of ['procureflow', 'releaseguard']) {
+  const run = JSON.parse(await readFile('src/data/checks/' + slug + '-retest.json', 'utf8'));
+  const html = await builtPage('projects/' + slug);
+  const score = n => n + '/' + run.cases;
+  const change = 'from ' + score(run.beforeMatched) + ' to ' + score(run.afterMatched) + ' on the same';
+  const summary = html.match(/<p class="standfirst">([^<]+)<\/p>/)?.[1];
+  assert(summary?.includes(change), slug);
+  assert(work.includes(change), 'Work preview for ' + slug);
+  assert(html.includes('datetime="' + run.date + '"'), slug);
+}
+console.log('Checked release support, three separate time measurements and both dated local comparisons.');
+if (process.argv[2] === '--static-only') process.exit(0);
+
 const base = new URL(process.argv[2] || 'http://127.0.0.1:4321/');
 assert(['127.0.0.1', 'localhost', '[::1]'].includes(base.hostname), 'Use a local preview');
 const destination = process.argv[3] || '.astro/screenshots';

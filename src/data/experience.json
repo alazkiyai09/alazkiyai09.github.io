@@ -3,18 +3,19 @@
     "id": "independent",
     "title": "Independent engineering",
     "dates": "January 2025 – Present",
-    "description": "I build tools that help buyers check supplier quotes, engineers test releases and analysts trace an answer back to its source."
+    "description": "I build tools for reviewing supplier quotes, testing APIs and checking answers against source documents.",
+    "collaboration": "A nontechnical partner and I defined the scope of document review for a business bank account application prototype. I used Codex to implement parts of the review workflow."
   },
   {
     "id": "itsec",
     "title": "Fraud Management Consultant (Resident Engineer)",
     "dates": "September 2021 – December 2024",
-    "description": "I traced a production discrepancy to a transaction converter, automated report preparation for other engineers and trained bank staff to investigate incidents in SAS Fraud Management."
+    "description": "I supported a bank’s SAS Fraud Management platform in a four-engineer rotation. Our team provided 24/7 coverage. I worked directly with bank staff to reproduce issues and agree on workarounds or changes."
   },
   {
     "id": "aruna",
     "title": "Engineer Intern, Aruna Indonesia",
-    "dates": "Jun–Aug 2019",
-    "description": "I developed a manual testing framework for an internal chat application so the team could repeat the same checks and compare results."
+    "dates": "June – August 2019",
+    "description": "I developed a manual testing framework for an internal chat application."
   }
 ]

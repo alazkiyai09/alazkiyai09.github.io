@@ -17,12 +17,12 @@ const transfers = fraudShield.outgoing.map(tx =>
     <li>
       <p class="eyebrow">01 / Buyer</p>
       <h2>Check each quote</h2>
-      <p>Buyers check extracted prices and freight against the original quote in a React and TypeScript workspace.</p>
+      <p>Buyers check extracted terms, including prices and freight, against each source quotation in a React and TypeScript workspace.</p>
     </li>
     <li>
       <p class="eyebrow">02 / Reviewer</p>
       <h2>Approve one revision</h2>
-      <p>A second person approves the buyer’s selection. A price change invalidates that approval and sends the revision back for review.</p>
+      <p>A second reviewer approves that revision. A price change invalidates that approval and sends the revision back for review.</p>
     </li>
     <li>
       <p class="eyebrow">03 / ERPNext</p>
@@ -76,7 +76,7 @@ const transfers = fraudShield.outgoing.map(tx =>
         <h3 id="which-orders-need-a-date">Which orders need a date?</h3>
         <p>Hold this release. The new response gives dispatch a <code>null</code> date for a confirmed order, so the team can’t schedule pickup. A pending order can wait for a date.</p>
         <h3 id="what-i-built">How ReleaseGuard checks the change</h3>
-        <p>A reviewer approves a specific test version before a worker runs it and saves JSON and JUnit reports. An optional language model can suggest tests for review.</p>
+        <p>An optional language model can propose API tests. A reviewer approves a specific version before the worker runs it and saves JSON and JUnit reports. The local checks below measure software behavior. A separate evaluation uses deterministic examples to test scoring.</p>
       </div>
     </div>
     <EvidenceTable caption="Example contract · confirmed order" headings={['Check', 'Baseline', 'Candidate']}

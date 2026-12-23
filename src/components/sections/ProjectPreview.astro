@@ -1,9 +1,10 @@
 ---
-import type { Project } from '../../utils/content-utils';
+import { applicationChecks, type Project } from '../../utils/content-utils';
 import { fraudShield } from '../../data/case-data.json';
 
-interface Props { project: Project }
+interface Props { project: Project; showChecks?: boolean }
 const { slug, data } = Astro.props.project;
+const run = Astro.props.showChecks && applicationChecks(slug);
 const client = data.kind === 'client';
 const Heading = client ? 'h2' : 'h3';
 ---
@@ -15,6 +16,13 @@ const Heading = client ? 'h2' : 'h3';
   <div>
     <Heading>{data.projectName} <em>{data.title}</em></Heading>
     <p>{data.homeTeaser}</p>
+    {run && (
+      <p class="tools">
+        <a href={'/projects/' + slug + '/#application-checks'}>Local {run.kind} checks</a>
+        {' · '}<time datetime={run.date}>{new Date(run.date).toLocaleDateString('en-GB', { dateStyle: 'medium', timeZone: 'UTC' })}</time><br />
+        Correct decisions rose from {run.beforeMatched}/{run.cases} to {run.afterMatched}/{run.cases} on the same examples.
+      </p>
+    )}
   </div>
   <div class="story-links">
     <a href={'/projects/' + slug + '/'}>{data.linkLabel}</a>

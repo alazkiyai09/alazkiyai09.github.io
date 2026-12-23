@@ -2,6 +2,7 @@
 import Header from './Header.astro';
 import Footer from './Footer.astro';
 import profile from '../../data/profile.json';
+import { education } from '../../data/education.json';
 import { socialImages, type SocialImage } from '../../data/social';
 import '../../styles/global.css';
 
@@ -20,6 +21,8 @@ const person = {
   '@context': 'https://schema.org', '@type': 'Person',
   name: profile.name, alternateName: profile.displayName,
   jobTitle: profile.title, url: Astro.site, email: profile.contact.email,
+  description: profile.intro, knowsAbout: profile.skills,
+  alumniOf: { '@type': 'CollegeOrUniversity', name: education[0].institution },
   sameAs: Object.values(profile.social),
 };
 ---
