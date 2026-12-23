@@ -21,8 +21,8 @@ export async function getWork() {
     }
     if (!data.projectName || !data.evidenceBasis || !data.decisionOwner ||
         !data.figures?.length || !data.linkLabel ||
-        (data.homeOrder && !data.homeTeaser) ||
-        (data.homeOrder && data.homeOrder > 1 && !data.shortLabel) ||
+        (data.homeOrder && (!data.homeTeaser || !data.shortLabel || !data.question ||
+          !data.proposalLabel || !data.technologies.length)) ||
         (data.accent && !data.title.endsWith(data.accent))) {
       throw new Error(`Incomplete case brief: ${slug}`);
     }

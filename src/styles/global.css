@@ -89,14 +89,17 @@ footer { border-top: 1px solid var(--ink); margin-top: 4rem; padding: 2rem 0 3re
 .eyebrow { color: var(--link); }
 .intro {
   display: grid;
-  grid-template-columns: 1fr min(40%, 400px);
+  grid-template-columns: 1fr 46%;
   align-items: center;
   gap: 2.25rem;
-  padding: 2.65rem 0 3.6rem;
+  padding: 2.5rem 0 2.75rem;
 }
 .intro .link-row { column-gap: 1.15rem; }
-.intro .link-row span { display: flex; flex-wrap: wrap; gap: inherit; min-width: 0; }
-.intro h1 { font-size: clamp(2.6rem, 5.32vw, 4.25rem); line-height: 1.055; letter-spacing: -.055em; }
+.tools { text-wrap: balance; color: var(--teal); font-size: .97rem; }
+.intro .tools { margin-top: 1.2rem; }
+.intro .social-links { margin-top: .75rem; font-size: .98rem; }
+.social-links a { color: var(--muted); font-weight: 400; }
+.intro h1 { margin-top: 1rem; font-size: clamp(2.6rem, 5.25vw, 4.15rem); line-height: 1.055; letter-spacing: -.055em; }
 .link-row { margin-top: 1.1rem; font-size: 1.05rem; }
 .more { margin-top: 2.25rem; }
 .spread { display: grid; grid-template-columns: 1fr 1fr; align-items: start; gap: clamp(2rem, 4vw, 3.5rem); }
@@ -117,8 +120,17 @@ figcaption a { display: inline-block; margin-left: .35rem; }
   align-items: baseline;
 }
 .story-row :is(h2, h3) { font-size: 2rem; }
+.story-row em { display: block; color: var(--teal); font-size: .8em; margin-top: .2rem; }
+.story-row p { text-wrap: pretty; }
+.work-opening { border-bottom: 1.5px solid var(--ink); }
+.opening.work-opening h1 { margin-top: 0; }
+.work-opening .standfirst { max-width: 68ch; }
+.archive-group { border-top: 1px solid var(--line); }
+.archive-group summary { padding-block: 1rem; }
+.archive-group ul { padding-bottom: 1.4rem; font-size: 1.05rem; }
+.archive-group li:target a { color: var(--teal); }
 .story-row p + p { margin-top: .35rem; }
-.story-row > a, .story-links { justify-self: end; }
+.story-row > a, .story-links { justify-self: start; }
 .story-links { display: grid; gap: .65rem; }
 .story-links a + a { font-size: .95rem; font-weight: 400; }
 .finding { color: var(--teal); margin-top: 1rem; font-size: 1.7rem; }
@@ -132,16 +144,22 @@ figcaption a { display: inline-block; margin-left: .35rem; }
 .opening h1 em { display: block; }
 .byline { margin-top: 1.1rem; }
 .standfirst { margin-top: 1.45rem; font-size: 1.28rem; line-height: 1.48; color: var(--muted); max-width: 80ch; }
-.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.3rem; list-style: none; padding: 2.25rem 0; border-block: 1px solid var(--ink); }
+.retrieval { margin-top: 1.15rem; }
+.scenario { border-top: 1px solid var(--ink); padding-top: 2rem; margin-bottom: 1.65rem; }
+.scenario h2 { max-width: 33ch; }
+.scenario p { max-width: 64ch; }
+.case-body.proposal { border-top: 1px solid var(--line); padding-top: 1.6rem; }
+.proposal .eyebrow { color: var(--teal); margin-bottom: .8rem; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.3rem; list-style: none; padding: 2.25rem 0; border-top: 1px solid var(--ink); }
 .steps li { margin: 0; }
 .steps .eyebrow, .quotes .eyebrow { color: var(--teal); margin-bottom: 1.1rem; }
-.steps h2, .evidence-pair h2, .capacity h3, .entry h3 {
+.steps h2, .evidence-pair h3, .capacity h3, .entry h3 {
   font: 700 1.23rem/1.35 'IBM Plex Sans', system-ui, sans-serif;
   letter-spacing: -.018em;
 }
 .steps p:not(.eyebrow), .evidence-pair p:not(.eyebrow) { color: var(--muted); margin-top: .5rem; }
 .evidence-pair { gap: 6%; grid-template-columns: 51% 1fr; }
-.evidence-pair p + h2 { margin-top: 2.35rem; }
+.evidence-pair p + h3 { margin-top: 2.35rem; }
 blockquote { font-size: 1.95rem; font-style: italic; margin: 1.2rem 0 2.35rem; }
 .verification {
   margin-block: 2.5rem;
@@ -207,23 +225,30 @@ thead th { border-top: 1px solid var(--ink); }
 .role-title span { font-weight: 400; color: var(--muted); }
 .career-opening .standfirst { max-width: 72ch; }
 .role-layout { display: grid; grid-template-columns: 30% 1fr; gap: 2rem; border-top: 1.5px solid var(--ink); }
-.role-layout nav { display: grid; gap: .72rem; padding-block: 2rem; font-size: 1rem; }
+.role-layout nav { display: grid; gap: 1.25rem; padding-block: 2rem; font-size: 1rem; }
+.role-layout nav div { display: grid; gap: .45rem; }
 .role-layout nav a { color: var(--teal); }
-.role-record section { padding-block: 1.85rem; }
-.role-record section + section { border-top: 1px solid var(--line); }
-.role-record p { color: var(--muted); max-width: 68ch; }
+.role-group { padding-block: 1.8rem; }
+.role-group + .role-group { border-top: 1px solid var(--line); }
+.role-record section { margin-top: 1.5rem; }
+.role-record h3 { font: bold 1.2rem/1.35 'IBM Plex Sans', system-ui, sans-serif; letter-spacing: -.015em; }
+.role-record p { margin-top: .45rem; color: var(--muted); max-width: 68ch; }
 .role-record a { display: inline-block; margin-top: 1rem; }
-.role-record section:target h2, .other-role:target h2 { color: var(--teal); }
+.role-record section:target h3, .other-role:target h2 { color: var(--teal); }
 .other-role h2 { margin-top: .6rem; }
 @media (min-width: 61rem) and (min-height: 38rem) {
   .role-layout nav { position: sticky; top: 0; }
 }
 @media (max-width: 60rem) {
   .sheet { width: 90%; }
-  .intro { grid-template-columns: 1.2fr 1fr; gap: 1.5rem; }
+  .intro { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
   .intro h1 { font-size: clamp(2.35rem, 5.25vw, 3.2rem); }
-  .story-row { grid-template-columns: 1fr auto; }
-  .story-row > .eyebrow { grid-column: 1 / -1; }
+  .intro .link-row { column-gap: .85rem; font-size: 1rem; }
+  .bank-evidence figure { grid-row: 1; }
+  .story-row > .eyebrow, .story-meta { grid-column: 1 / -1; }
+  .story-meta { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; align-items: baseline; }
+  .story-row .story-meta p { margin: 0; }
+  .story-row { row-gap: .8rem; grid-template-columns: 1fr minmax(9rem, 24%); }
   .spread, .case-body.spread { grid-template-columns: 1fr; gap: 1.65rem; }
   figure { max-width: 35rem; }
   .lead, .supporting { grid-template-columns: 1fr 1fr; }
@@ -246,26 +271,32 @@ thead th { border-top: 1px solid var(--ink); }
   .highlight-grid { margin-top: 1.25rem; gap: 1rem; }
   .highlight-grid article { padding-top: .85rem; border-width: 1px; }
   .highlight-grid p { margin-top: .4rem; }
-  .role-layout nav { display: flex; gap: .7rem 1rem; border-bottom: 1px solid var(--line); padding-block: 1.35rem; }
+  .role-layout nav { gap: 1rem; border-bottom: 1px solid var(--line); padding-block: 1.35rem; }
+  .role-layout nav div { display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
   .role-layout nav p { width: 100%; }
-  .role-record section { padding-block: 1.4rem; }
+  .role-group { padding-block: 1.4rem; }
   .role-title span::before { content: none; }
   .role-title span { display: block; margin-top: .4rem; font-size: 1.05rem; }
   .intro, .lead, .steps, .story-row, .entry, .supporting { grid-template-columns: 1fr; }
-  .intro { gap: 1.8rem; padding: 1.8rem 0 2.15rem; }
-  .intro h1 { font-size: clamp(2rem, 10.5vw, 2.58rem); line-height: 1.06; }
+  .intro { gap: 1.2rem; padding: 1.4rem 0 1.6rem; }
+  .intro .tools { margin-top: .8rem; }
+  .intro p + p { margin-top: .65rem; }
+  .intro h1 { margin-top: .65rem; font-size: clamp(2rem, 10.5vw, 2.58rem); line-height: 1.06; }
   .link-row { font-size: 1rem; gap: .85rem 2rem; }
-  .intro .link-row { gap: .7rem 1.2rem; }
+  .intro .link-row, .work-opening .link-row, article .opening .link-row { gap: .6rem 1rem; }
   .lead { padding-block: 1.6rem; }
   .lead h2 { margin: .85rem 0; font-size: clamp(1.7rem, 8vw, 2rem); }
   .eyebrow, .byline, caption { font-size: .8rem; }
   .story-row, .entry { gap: .9rem; }
-  .story-row > a, .story-links { justify-self: start; }
+  .story-meta { display: block; }
+  .story-row { padding-block: 1.3rem; }
+  .story-row h3 + p, .story-row h2 + p { margin-top: .6rem; }
   .story-row :is(h2, h3) { font-size: 1.65rem; }
   .opening { padding: 1.6rem 0 1.35rem; }
   .opening h1 { font-size: clamp(1.9rem, 8.9vw, 2.45rem); }
   .standfirst { font-size: 1.0625rem; margin-top: 1rem; }
   .page-title { margin: 2rem 0; }
+  .scenario { padding-top: 1.5rem; margin-bottom: 1.2rem; }
   .steps { padding: 1.5rem 0; }
   .steps .eyebrow { margin-bottom: .45rem; }
   .quotes { display: flex; flex-direction: column; }

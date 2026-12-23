@@ -23,12 +23,12 @@ const count = (run: typeof good) => run.passed + '/' + run.required;
       <>
         <h2 id="result-title">Did a retry create a second order?</h2>
         <p>In a separate test, an authenticated request to create a purchase order in a local ERPNext sandbox returned HTTP {procurement.initialResponse}. A failed response alone couldn’t tell the buyer whether the order existed.</p>
-        <p><strong>One draft remained after recovery and replay.</strong> Both confirmations pointed to the same export job. The order stayed unsubmitted.</p>
+        <p><strong>After {procurement.workerAttempts} attempts, I verified {procurement.exportJobs} export job and {procurement.matchingDraftsAfterReplay} draft order.</strong> Both confirmations pointed to the same job. The order stayed unsubmitted.</p>
         <details>
           <summary>How the recovery worked</summary>
           <p>ProcureFlow paused the export. A lookup by the original reference found no order in the API or database. After correcting the payload, I retried with the same reference and checked the approved amounts. The original server exception remains unknown.</p>
-          <p>The saved database recorded {procurement.workerAttempts} worker attempts, {procurement.exportJobs} export job and {procurement.draftCreatedEvents} draft creation event. For a timeout where a matching draft already exists, the worker should reuse that draft. I tested that branch separately with a simulated response.</p>
-          <p>In a separate drill with a simulated ERP, I restored PostgreSQL, rolled the schema back one version and upgraded it again. The approval, source file and single draft survived the round trip.</p>
+          <p>The saved database recorded a single draft creation event. For a timeout where a matching draft already exists, the worker should reuse that draft. I tested that branch separately with a simulated response.</p>
+          <p>A separate local PostgreSQL restore and migration drill used a simulated ERP. The approval, source file and one simulated draft survived the round trip. The later SQLite quote checks did not repeat that drill.</p>
         </details>
       </>
     )}
@@ -36,7 +36,7 @@ const count = (run: typeof good) => run.passed + '/' + run.required;
       <>
         <h2 id="result-title">A separate local test of buyer permissions</h2>
         <p>I tested an inventory API where only an approver can approve an order. A buyer should receive HTTP 403. I deliberately changed the API to let a buyer approve an order.</p>
-        <p><strong>ReleaseGuard blocked the change.</strong> The baseline passed {count(good)} required checks. The changed version passed {count(permission)}. Only the buyer restriction failed.</p>
+        <p><strong>ReleaseGuard blocked the change.</strong> The baseline passed {count(good)} required checks. The changed version passed {count(permission)}. Only the buyer restriction failed. I ran both versions locally. The hosted workflow remains unverified.</p>
         <details>
           <summary>Compare the two local runs</summary>
           <EvidenceTable caption="Required checks from the local JSON and JUnit reports"
@@ -47,14 +47,14 @@ const count = (run: typeof good) => run.passed + '/' + run.required;
               ['Approver allowed', good.checks.approveReview, permission.checks.approveReview],
               ['Exit code', String(good.exit_code), String(permission.exit_code)]
             ]} />
-          <p>Both runs finished. Exit code 1 identified a failed requirement. An unavailable test worker would need a separate investigation. These results came from a local service and worker. The hosted workflow remains unverified.</p>
+          <p>Both runs finished. Exit code 1 identified a failed requirement. An unavailable test worker would need a separate investigation.</p>
         </details>
       </>
     )}
     {slug === 'fraudshield-rag' && (
       <>
         <h2 id="result-title">Independent answer review with Codex</h2>
-        <p><strong>Codex received both selected rows directly.</strong> A CSV filter selected the rows by sender and UTC date. The conversation already included this case. This review didn’t test FraudShield retrieval.</p>
+        <p><strong>Codex received both selected rows directly.</strong> The conversation already included this case. FraudShield did not retrieve the rows for this answer.</p>
         <p><strong>Question</strong><br />{question}</p>
         <blockquote>{review.answer}</blockquote>
         <p><strong>My assessment</strong> · The IDs match and the times are 27 minutes apart. I’d keep the qualification about the third wire. The note raises a question that only a more complete export can settle.</p>

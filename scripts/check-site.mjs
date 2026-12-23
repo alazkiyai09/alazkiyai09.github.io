@@ -14,6 +14,8 @@ assert(['127.0.0.1', 'localhost', '[::1]'].includes(base.hostname), 'Use a local
 const destination = process.argv[3] || '.astro/screenshots';
 const lead = '/projects/missing-transactions/';
 const independent = ['/projects/procureflow/', '/projects/releaseguard/', '/projects/fraudshield-rag/'];
+const archived = paths.filter(path => path.startsWith('/projects/') &&
+  !['/projects/', lead, ...independent].includes(path)).sort();
 const pages = ['/', '/experience/', '/about/', '/projects/', '/contact/', lead, ...independent];
 const blocked = new Set();
 const failures = new Set();
@@ -65,6 +67,7 @@ try {
       const meta = name => document.querySelector('meta[property="' + name + '"],meta[name="' + name + '"]')?.content;
       return {
         headings: all('h1').length,
+        levels: all('main :is(h1,h2,h3,h4,h5,h6)').map(h => Number(h.tagName[1])),
         ids: all('[id]').map(el => el.id),
         links: all('a').map(el => el.href),
         unnamed: all('a, summary').filter(el => !(el.getAttribute('aria-label') || el.textContent.trim())).length,
@@ -77,6 +80,10 @@ try {
       };
     });
     assert.equal(result.headings, 1, path);
+    if (pages.includes(path)) {
+      assert.equal(result.levels[0], 1, path);
+      assert(result.levels.every((level, i, levels) => !i || level <= levels[i - 1] + 1), path);
+    }
     assert.equal(new Set(result.ids).size, result.ids.length, path);
     assert.equal(result.canonical, origin + path);
     assert.equal(result.url, result.canonical);
@@ -100,13 +107,25 @@ try {
       assert((await tab.$eval(availability, el => el.textContent)).includes(profile.availability), path);
     }
     if (path === '/' || path === '/projects/') {
+      for (const href of [profile.resume, lead]) {
+        assert(await tab.$('main a[href="' + href + '"]'), path + ' → ' + href);
+      }
+      for (const href of [...Object.values(profile.social), 'mailto:' + profile.contact.email]) {
+        assert(result.links.includes(href), path + ' → ' + href);
+      }
+      const previews = await tab.$$eval('.lead, .story-row:has(.story-meta)', rows =>
+        rows.map(row => row.querySelector('a').pathname));
+      assert.deepEqual(previews, [lead, ...independent], path);
       const label = await tab.$eval('a[href="/projects/fraudshield-rag/"]', el => el.textContent.trim());
-      assert.equal(label, 'Check the records');
+      assert.equal(label, 'Check the transfer records');
+      if (path === '/projects/') {
+        assert.deepEqual(await tab.$$eval('.archive-group a', links => links.map(a => a.pathname).sort()), archived);
+      }
     }
     const hasChecks = ['/projects/procureflow/', '/projects/releaseguard/'].includes(path);
     assert.equal(await tab.$$eval('#application-checks', els => els.length), Number(hasChecks), path);
     if (hasChecks) {
-      assert(await tab.$('.case-body ~ #application-checks ~ #verification'));
+      assert(await tab.$('.scenario ~ #application-checks ~ #verification ~ .case-body.proposal'));
       for (const suffix of ['', '-retest']) {
         const record = '/checks/' + path.split('/')[2] + suffix + '.json';
         assert(await tab.$('#application-checks a[href="' + record + '"]'));
@@ -122,7 +141,10 @@ try {
     if (path === '/projects/procureflow/') {
       assert(await tab.$('#application-checks ~ .capacity'));
       assert(await tab.$('#application-checks a[href="/images/products/procureflow-freight.webp"]'));
-      assert(await tab.$('.case-body #what-i-built ~ p a[href="#verification"]'));
+      assert(await tab.$('.opening a[href="#verification"]'));
+      assert(await tab.$('.opening a[href="/images/products/procureflow-hold.webp"]'));
+      assert(await tab.$('#what-i-built ~ .scenario ~ .quotes'));
+      assert(await tab.$('#application-checks a[href="/images/products/procureflow-totals.webp"]'));
     }
     if (path === '/projects/releaseguard/') {
       assert(await tab.$('#application-checks a[href="/images/products/releaseguard-date.webp"]'));
@@ -172,13 +194,16 @@ try {
         }
       } else if (path === '/experience/') {
         assert.deepEqual(await tab.$$eval('.role-record section', rows => rows.map(el => el.id)),
-          ['investigation', 'releases', 'reporting', 'training', 'monitoring', 'incidents', 'database', 'security', 'risk']);
-        assert.match(await tab.$eval('main', el => el.innerText), /ITSEC Asia/);
+          ['investigation', 'training', 'incidents', 'reporting', 'monitoring', 'risk', 'releases', 'database', 'security']);
+        const career = await tab.$eval('main', el => el.textContent);
+        assert.match(career, /ITSEC Asia/);
+        assert(career.includes('Fraud Management Consultant (Resident Engineer)'));
+        assert(career.includes('September 2021 – December 2024') && career.includes('January 2025 – Present'));
       } else if (independent.includes(path)) {
         assert.match(await tab.$eval('.opening .eyebrow', el => el.innerText), /Simulated/);
         assert.equal(await tab.$$eval('#verification h2', nodes => nodes.length), 1);
         assert.equal(await tab.$$eval('#verification a', nodes => nodes.length), 1);
-        assert(await tab.$('.case-body ~ #verification'), path);
+        assert(await tab.$('.scenario ~ #verification ~ .case-body.proposal'), path);
         const record = await tab.$eval('#verification a', link => link.pathname);
         assert.equal(record, '/evidence/' + path.split('/')[2] + '.json');
         assert.deepEqual(JSON.parse(await readFile(join('dist', record), 'utf8')),
@@ -198,7 +223,7 @@ try {
           const heading = document.querySelector('#independent');
           const first = document.querySelector('.story-row h3');
           return document.activeElement === heading && heading.getBoundingClientRect().top >= 0 &&
-            first.textContent === 'ProcureFlow' && first.getBoundingClientRect().bottom <= innerHeight;
+            first.textContent.startsWith('ProcureFlow') && first.getBoundingClientRect().bottom <= innerHeight;
         }), 'Project jump at ' + width);
       }
       await tab.$$eval('main details', elements => elements.forEach(el => { el.open = true; }));
@@ -239,6 +264,22 @@ try {
   await Promise.all([tab.waitForNavigation(), tab.keyboard.press('Enter')]);
   await tabTo('main a[href^="mailto:"]');
   await tabTo('main a[href="/resume.pdf"]');
+  await openPage('/projects/');
+  await tabTo('.opening a[href="/resume.pdf"]');
+  await tabTo('.story-links a[href="/projects/missing-transactions/"]');
+  const groups = await tab.$$eval('.archive-group', els => els.length);
+  for (let index = 1; index <= groups; index++) {
+    const group = '.archive-group:nth-of-type(' + index + ')';
+    await tabTo(group + ' summary');
+    await tab.keyboard.press('Enter');
+    assert(await tab.$eval(group, el => el.open));
+    const entries = await tab.$$eval(group + ' li', rows => rows.map(row => row.id));
+    for (const slug of entries) await tabTo('#' + slug + ' a');
+  }
+  const archiveTarget = archived[0].split('/')[2];
+  await openPage('/projects/');
+  await tab.evaluate(slug => { location.hash = slug; }, archiveTarget);
+  await tab.waitForSelector('#' + archiveTarget + ' a', { visible: true });
   for (const path of [lead, ...independent]) {
     await openPage(path);
     await tabTo('main summary');
@@ -248,7 +289,7 @@ try {
   await openPage('/projects/procureflow/');
   await tabTo('.product-capture a');
   await openPage('/projects/procureflow/');
-  await tabTo('.case-body a[href="#verification"]');
+  await tabTo('.opening a[href="#verification"]');
   await Promise.all([tab.waitForNavigation(), tab.keyboard.press('Enter')]);
   assert(await tab.$eval('#verification h2', el => {
     const { top, bottom } = el.getBoundingClientRect();

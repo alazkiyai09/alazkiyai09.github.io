@@ -2,7 +2,7 @@
 import BaseLayout from '../components/layout/BaseLayout.astro';
 import profile from '../data/profile.json';
 import experience from '../data/experience.json';
-import { bankRole, responsibilities } from '../data/itsec';
+import { bankRole, responsibilityGroups } from '../data/itsec';
 const independent = experience.find(role => role.id === 'independent')!;
 const internship = experience.find(role => role.id === 'aruna')!;
 ---
@@ -13,7 +13,7 @@ const internship = experience.find(role => role.id === 'aruna')!;
     <p class="role-title">{bankRole.title} <span>{bankRole.dates}</span></p>
     <p class="standfirst">{bankRole.description}</p>
     <p class="link-row">
-      <a href="#independent">Independent work</a>
+      <a href="#independent">{independent.title} · <span class="inline-block">{independent.dates}</span></a>
       <a href="#aruna">Internship</a>
       <a href={profile.resume}>Résumé</a>
     </p>
@@ -21,17 +21,26 @@ const internship = experience.find(role => role.id === 'aruna')!;
   <div class="role-layout">
     <aside>
       <nav aria-label="ITSEC Asia responsibilities">
-        <p class="eyebrow">At ITSEC Asia</p>
-        {responsibilities.map(item => <a href={'#' + item.id}>{item.title}</a>)}
+        {responsibilityGroups.map(group => (
+          <div>
+            <p class="eyebrow">{group.title}</p>
+            {group.items.map(item => <a href={'#' + item.id}>{item.title}</a>)}
+          </div>
+        ))}
       </nav>
     </aside>
     <div class="role-record">
-      {responsibilities.map(({ id, title, detail, example }) => (
-        <section id={id}>
-          <h2>{title}</h2>
-          <p>{detail}</p>
-          {example && <a href={example.href}>{example.label}</a>}
-        </section>
+      {responsibilityGroups.map(group => (
+        <div class="role-group">
+          <h2>{group.title}</h2>
+          {group.items.map(({ id, title, detail, example }) => (
+            <section id={id}>
+              <h3>{title}</h3>
+              <p>{detail}</p>
+              {example && <a href={example.href}>{example.label}</a>}
+            </section>
+          ))}
+        </div>
       ))}
     </div>
   </div>
@@ -41,8 +50,8 @@ const internship = experience.find(role => role.id === 'aruna')!;
       <h2>{independent.title}</h2>
     </div>
     <div>
-      <p>I built <a href="/projects/procureflow/">ProcureFlow</a> to review supplier quotes, <a href="/projects/releaseguard/">ReleaseGuard</a> to check software changes and <a href="/projects/fraudshield-rag/">FraudShield</a> to help analysts trace answers back to their sources.</p>
-      <p>I also worked with a nontechnical partner to decide which document checks to automate for business bank account applications. We narrowed the scope together, and I used Codex to implement parts of the review workflow.</p>
+      <p>My independent projects cover purchase approvals and ERP integration in <a href="/projects/procureflow/">ProcureFlow</a>, API regression testing in <a href="/projects/releaseguard/">ReleaseGuard</a> and document search for fraud investigations in <a href="/projects/fraudshield-rag/">FraudShield</a>.</p>
+      <p>For a business bank account application prototype, a nontechnical partner and I identified document checks we could automate. We defined the scope together. I used Codex to implement parts of the review workflow.</p>
       <p><a href="/projects/#independent">Explore independent projects</a></p>
     </div>
   </section>

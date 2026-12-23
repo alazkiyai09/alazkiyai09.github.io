@@ -1,0 +1,24 @@
+---
+import type { Project } from '../../utils/content-utils';
+import { fraudShield } from '../../data/case-data.json';
+
+interface Props { project: Project }
+const { slug, data } = Astro.props.project;
+const client = data.kind === 'client';
+const Heading = client ? 'h2' : 'h3';
+---
+<article class="story-row" id={client ? 'itsec-highlights' : undefined}>
+  <div class="story-meta">
+    <p class="eyebrow">{data.shortLabel}</p>
+    <p class="tools">{data.technologies.join(' · ')}</p>
+  </div>
+  <div>
+    <Heading>{data.projectName} <em>{data.title}</em></Heading>
+    <p>{data.homeTeaser}</p>
+  </div>
+  <div class="story-links">
+    <a href={'/projects/' + slug + '/'}>{data.linkLabel}</a>
+    {client && <a href="/experience/">Full ITSEC Asia experience</a>}
+    {slug === 'fraudshield-rag' && <a href={fraudShield.source}>Inspect the source CSV</a>}
+  </div>
+</article>

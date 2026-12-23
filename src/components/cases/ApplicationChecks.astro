@@ -18,23 +18,23 @@ const date = record && new Date(record.date).toLocaleDateString('en-GB', { dateS
       <>
         <h2 id="checks-title">When should the buyer stop?</h2>
         <div class="prose">
-          <p><strong>ProcureFlow passed {quotes.afterMatched} of {quotes.cases} checks, up from {quotes.beforeMatched}.</strong> The app counted suppliers even when their quotes couldn’t be compared. A buyer could send B for approval while A’s freight was unknown or A offered only half the quantity.</p>
-          <p>ProcureFlow now requires comparable offers from two different suppliers. In both cases it paused ranking, asked for clarification and rejected either selection before creating an approval request.</p>
+          <p><strong>Correct decisions rose from {quotes.beforeMatched}/{quotes.cases} to {quotes.afterMatched}/{quotes.cases} in five local FastAPI and SQLite checks.</strong> The original version let a buyer submit B when A’s freight was unknown or A quoted half the quantity. I changed the rule to require comparable offers from two different suppliers.</p>
+          <p>In both retests, ProcureFlow paused ranking, asked for clarification and blocked submission. These tests made no ERP writes.</p>
+          <p>A buyer couldn’t approve their own selection. After a second reviewer approved B, changing the price to Rp12,500,000 invalidated approval. The export request returned HTTP 409 and created no job.</p>
         </div>
         <ProductCapture slug={slug} />
         <div class="prose">
           <details>
-            <summary>What if the supplier confirms freight or changes the price?</summary>
-            <p>The app read Rp900,000 in freight from <a href="/images/products/procureflow-freight.webp">cell B6 of A’s spreadsheet</a>. The <a href="/images/products/procureflow-comparison.webp">buyer’s comparison</a> showed B at Rp12,400,000, saving Rp500,000 delivered. When A included freight, A was cheaper by Rp400,000.</p>
-            <p>The buyer couldn’t approve their own selection. After a separate reviewer approved B, a price change to Rp12,500,000 invalidated that approval. The export request returned HTTP 409 and created no job. These local checks made no ERP writes.</p>
+            <summary>How did the buyer verify the freight charge?</summary>
+            <p>The app read Rp900,000 in freight from <a href="/images/products/procureflow-freight.webp">cell B6 of A’s spreadsheet</a>. The <a href="/images/products/procureflow-comparison.webp">buyer’s comparison</a> and <a href="/images/products/procureflow-totals.webp">delivered totals</a> showed B at Rp12,400,000, Rp500,000 less than A in this example. When A included freight, A was cheaper by Rp400,000.</p>
           </details>
         </div>
       </>
     ) : (
       <div class="prose">
         <h2 id="checks-title">Can dispatch rely on the date?</h2>
-        <p><strong>ReleaseGuard made {rerun.afterMatched} of {rerun.cases} correct decisions, up from {rerun.beforeMatched}.</strong> The first check required text on every order. It held a pending order without a date and accepted 30 February.</p>
-        <p>I changed the check to read the order status and validate the calendar date. A pending order can wait for a date. A confirmed order needs a valid one.</p>
+        <p><strong>The local worker matched {rerun.afterMatched}/{rerun.cases} expected decisions, up from {rerun.beforeMatched}/{rerun.cases}.</strong> The first test required a string on every order. It held a pending order without a date and accepted 30 February.</p>
+        <p>The revised test allows a missing or null date on pending orders. It checks every supplied date against the calendar, so 29 February 2028 passes and 30 February 2026 fails.</p>
         <EvidenceTable caption="Isolated worker · Same six responses, all HTTP 200"
           headings={['Order', 'Delivery date', 'Before', 'After']}
           rows={dates.rows.map((row, index) => [
@@ -44,7 +44,7 @@ const date = record && new Date(record.date).toLocaleDateString('en-GB', { dateS
           ])} />
         <details>
           <summary>How I checked the release decisions</summary>
-          <p>I used separate demo accounts to submit and approve the revised test. The local worker completed all six runs. The <a href="/images/products/releaseguard-date.webp">result for 30 February</a> shows HTTP 200 and a failed date check. I compared the JSON and JUnit reports with the original expectations. The three holds were failed requirements. No worker failed and no live dispatch service was involved.</p>
+          <p>I used separate demo accounts to submit and approve the revised test. The local worker completed all six runs. The <a href="/images/products/releaseguard-date.webp">failed calendar check</a> shows HTTP 200 and a failed date check. I compared the JSON and JUnit reports with the original expectations. The three holds were failed requirements. No worker failed and no live dispatch service was involved.</p>
         </details>
       </div>
     )}

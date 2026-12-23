@@ -12,24 +12,42 @@ const { baseline, candidate, decision } = releaseGuard;
 const transfers = fraudShield.outgoing.map(tx =>
   [tx.id, tx.timestamp.slice(11,16), tx.to, tx.usd.toLocaleString('en-US')]);
 ---
-{slug === 'missing-transactions' && (
-  <ol class="steps">
+{slug === 'procureflow' && (
+  <ol class="steps" id="what-i-built" aria-label="Purchase approval workflow">
     <li>
-      <p class="eyebrow">01 / Input</p>
-      <h2>Start at the interface</h2>
-      <p>I compared what came through the banking interface with what SAS Fraud Management processed.</p>
+      <p class="eyebrow">01 / Buyer</p>
+      <h2>Check each quote</h2>
+      <p>Buyers check extracted prices and freight against the original quote in a React and TypeScript workspace.</p>
     </li>
     <li>
-      <p class="eyebrow">02 / Processing</p>
-      <h2>Check the converter</h2>
-      <p>I used Postman and SAS testing tools to follow the records through the converter and into the rules engine.</p>
+      <p class="eyebrow">02 / Reviewer</p>
+      <h2>Approve one revision</h2>
+      <p>A second person approves the buyer’s selection. A price change invalidates that approval and sends the revision back for review.</p>
     </li>
     <li>
-      <p class="eyebrow">03 / Interpretation</p>
-      <h2>Explain the lower count</h2>
-      <p>The converter’s mapping combined several transactions into one record. That explained why a downstream count could be lower even when the transactions had arrived.</p>
+      <p class="eyebrow">03 / ERPNext</p>
+      <h2>Export a draft</h2>
+      <p>After the buyer confirms, a worker sends the approved revision to ERPNext. It keeps the same reference across retries.</p>
     </li>
   </ol>
+)}
+{data.question && (
+  <div class="scenario">
+    <h2>{data.question}</h2>
+    {slug === 'procureflow' && <p>Supplier A quotes Rp400,000 less for the same order. Only B includes delivery. Here’s how I’d check these fictional offers before asking for approval.</p>}
+  </div>
+)}
+{slug === 'missing-transactions' && (
+  <div class="spread evidence-pair bank-evidence">
+    <div>
+      <p>The bank’s interface received the transactions separately. The count fell during conversion, before the rules engine evaluated them.</p>
+      <h3 id="how-id-explain-it-to-an-operator">How I’d explain it to an operator</h3>
+      <p>Compare the records on either side of the converter. In this illustration, A-01, A-02 and A-03 all became B-01. Check the mapping first, before changing a fraud rule.</p>
+      <p><strong>Example customer update</strong></p>
+      <p>“I found where the count changed. The converter combined separate transactions into one record. I’d like to replay a small sample with your team and review any mismatches together.”</p>
+    </div>
+    <CaseFigure figure={figures[0]} eager />
+  </div>
 )}
 {slug === 'procureflow' && (
   <div class="quotes">
@@ -46,8 +64,7 @@ const transfers = fraudShield.outgoing.map(tx =>
     <QuoteComparison />
     <div class="prose recommendation">
       <h2 id="my-recommendation">My recommendation</h2>
-      <p>I’d shortlist B only if quantities, specifications, tax treatment, payment terms and delivery dates match. The buyer should verify those terms before asking the manager to approve.</p>
-      <p><strong>If freight is missing, pause the ranking.</strong> Ask the supplier to confirm the charge before comparing totals.</p>
+      <p>I’d shortlist B if quantities, specifications, taxes, payment terms and delivery dates match. If freight is missing, I’d pause the ranking and ask the supplier to confirm the charge.</p>
     </div>
   </div>
 )}
@@ -56,10 +73,10 @@ const transfers = fraudShield.outgoing.map(tx =>
     <div class="spread evidence-pair">
       <CaseFigure figure={figures[0]} eager />
       <div>
-        <h2>Decision for the release lead</h2>
-        <p>Hold the rollout. Both versions return HTTP 200, but the candidate returns <code>null</code> for the date on a confirmed order.</p>
-        <h2>Proposed test design</h2>
-        <p>Check the order state and the required field alongside the status code. A successful request can still leave dispatch unable to schedule pickup.</p>
+        <h3 id="which-orders-need-a-date">Which orders need a date?</h3>
+        <p>Hold this release. The new response gives dispatch a <code>null</code> date for a confirmed order, so the team can’t schedule pickup. A pending order can wait for a date.</p>
+        <h3 id="what-i-built">How ReleaseGuard checks the change</h3>
+        <p>A reviewer approves a specific test version before a worker runs it and saves JSON and JUnit reports. An optional language model can suggest tests for review.</p>
       </div>
     </div>
     <EvidenceTable caption="Example contract · confirmed order" headings={['Check', 'Baseline', 'Candidate']}
@@ -77,12 +94,12 @@ const transfers = fraudShield.outgoing.map(tx =>
       <div>
         <p class="eyebrow">Note on TX-1002</p>
         <blockquote>“{fraudShield.outgoing[1].note}”</blockquote>
-        <h2>My recommendation</h2>
-        <p>I can verify two rows, 27 minutes apart. I’d ask for the full export before reporting a third transfer.</p>
+        <h3>What the records support</h3>
+        <p>I filtered the sample by sender and UTC date and counted distinct transaction IDs. I’d ask for the full export before reporting a third transfer. These records alone can’t establish fraud.</p>
       </div>
     </div>
-    <EvidenceTable caption="Manual reading · outgoing transfers from AC-77821 on 3 July 2025"
+    <EvidenceTable caption="Manual CSV review · outgoing transfers from AC-77821 on 3 July 2025"
       headings={['Record', 'Time UTC', 'To', 'USD']} rows={transfers} />
-    <p><a href={fraudShield.source}>Read the sample CSV at the reviewed commit</a></p>
+    <p><a href={fraudShield.source}>Read the sample CSV at the reviewed commit</a>. The <a href={data.repository + '/blob/main/demo/sample_data/sample_transactions.csv'}>Streamlit sample</a> uses different IDs.</p>
   </section>
 )}

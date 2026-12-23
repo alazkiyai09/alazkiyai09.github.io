@@ -21,7 +21,7 @@ const { Content } = await project.render();
 const { title, accent, figures, projectName, evidenceBasis, summary, repository } = data;
 const label = data.kind === 'client' ? evidenceBasis :
   [projectName, evidenceBasis || 'Project archive'].filter(Boolean).join(' · ');
-const beside = figures && (data.kind === 'client' || !data.homeOrder);
+const beside = figures && !data.homeOrder;
 ---
 <BaseLayout title={title} description={label + '. ' + summary} image={projectImage(slug)} article>
   <article>
@@ -29,19 +29,38 @@ const beside = figures && (data.kind === 'client' || !data.homeOrder);
       <p class="eyebrow">{label}</p>
       <h1>{accent ? title.slice(0, -accent.length) : title}{accent && <em>{accent}</em>}</h1>
       {slug === 'missing-transactions' && bankRole && (
-        <p class="byline">{bankRole.title}, <a href="/experience/">ITSEC Asia</a> · {bankRole.dates.replace(' – ', ' to ')}.</p>
+        <p class="byline">{bankRole.title}, <a href="/experience/">ITSEC Asia</a> · <span class="inline-block">{bankRole.dates}</span></p>
       )}
       <p class="standfirst">{summary}</p>
+      {slug === 'procureflow' && (
+        <p class="link-row">
+          <a href="/images/products/procureflow-hold.webp">View the buyer screen</a>
+          <a href="#application-checks">Local quote checks</a>
+          <a href="#verification">ERPNext retry result</a>
+        </p>
+      )}
+      {slug === 'releaseguard' && (
+        <p class="link-row">
+          <a href="#application-checks">Six local date checks</a>
+          <a href="#verification">Buyer permission test</a>
+        </p>
+      )}
+      {slug === 'fraudshield-rag' && (
+        <div class="prose retrieval" id="what-fraudshield-retrieves">
+          <p>The <a href={repository + '/blob/main/app/routers/query.py'}>FastAPI query route</a> takes an analyst’s question. Qdrant finds relevant passages and an <a href={repository + '/blob/main/app/services/retriever.py'}>optional reranker</a> orders the results. The <a href={repository + '/blob/main/app/services/chain.py'}>answer service</a> uses LangChain to send those passages to a configured model. If the model is unavailable, it returns excerpts.</p>
+        </div>
+      )}
     </header>
     <CaseEvidence project={project} />
     {slug === 'portfolio-website' && <PortfolioArchFlow />}
-    <div class:list={['case-body', { spread: beside }]}>
+    <ApplicationChecks slug={slug} />
+    <Verification slug={slug} />
+    <div class:list={['case-body', { spread: beside, proposal: data.proposalLabel }]}>
+      {data.proposalLabel && <p class="eyebrow">{data.proposalLabel}</p>}
       <div class="prose"><Content /></div>
       {beside && figures && <CaseFigure figure={figures[0]} eager />}
     </div>
-    <ApplicationChecks slug={slug} />
     {slug === 'procureflow' && figures && <CapacityEstimate figure={figures[2]} />}
-    <Verification slug={slug} />
     <p class="link-row more">
       {slug === 'releaseguard' && <a href="/experience/#releases">How I tested releases at ITSEC Asia</a>}
       {data.homeOrder && <a href="/contact/">Discuss a similar workflow</a>}

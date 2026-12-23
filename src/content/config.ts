@@ -16,6 +16,8 @@ const projects = defineCollection({
     evidenceBasis: z.string().min(1).optional(),
     decisionOwner: z.string().min(1).optional(),
     homeOrder: z.number().int().min(1).max(4).optional(),
+    question: z.string().min(1).optional(),
+    proposalLabel: z.string().min(1).optional(),
     shortLabel: z.string().min(1).optional(),
     homeTeaser: z.string().min(1).optional(),
     linkLabel: z.string().min(1).optional(),

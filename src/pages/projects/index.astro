@@ -1,64 +1,50 @@
 ---
 import BaseLayout from '../../components/layout/BaseLayout.astro';
-import CaseFigure from '../../components/cases/CaseFigure.astro';
+import ProjectPreview from '../../components/sections/ProjectPreview.astro';
+import profile from '../../data/profile.json';
 import { getWork } from '../../utils/content-utils';
 const { featured, supporting, archive } = await getWork();
 const [client, ...independent] = featured;
-const categories = [...new Set(archive.map(entry => entry.data.category))].sort();
+const groups = [
+  { title: 'Code walkthroughs and research', entries: supporting },
+  ...[...new Set(archive.map(entry => entry.data.category))].sort().map(title => ({
+    title, entries: archive.filter(entry => entry.data.category === title),
+  })),
+];
 ---
 <BaseLayout title="Work" description="Explore my engineering work at ITSEC Asia, independent software projects, code walkthroughs and research.">
-  <h1 class="page-title">Work</h1>
+  <header class="opening work-opening">
+    <h1>Work</h1>
+    <p class="standfirst">I’m a {profile.title} with over three years of experience supporting a bank’s fraud team. Here’s how I investigated a production issue and how I test the integrations I build today.</p>
+    <p class="link-row">
+      <a href={profile.resume}>Résumé</a>
+      <a href="#independent">Independent work</a>
+      <a href="#archive">Archive</a>
+    </p>
+  </header>
+  <ProjectPreview project={client} />
+  <h2 class="section-title" id="independent" tabindex="-1">Independent projects</h2>
+  {independent.map(project => <ProjectPreview project={project} />)}
   <article class="story-row">
-    <p class="eyebrow">{client.data.evidenceBasis}</p>
-    <div>
-      <h2>{client.data.title}</h2>
-      <p>{client.data.homeTeaser}</p>
-    </div>
-    <div class="story-links" id="itsec-highlights">
-      <a href={'/projects/' + client.slug + '/'}>{client.data.linkLabel}</a>
-      <a href="/experience/">Full ITSEC Asia experience</a>
-    </div>
-  </article>
-  <h2 class="section-title" id="independent">Independent projects</h2>
-  {independent.map(({ slug, data }) => (
-    <article class="story-row">
-      <p class="eyebrow">{data.shortLabel}</p>
-      <div>
-        <h3>{data.title}</h3>
-        <p><strong>{data.projectName} · </strong>{data.homeTeaser}</p>
-      </div>
-      <a href={'/projects/' + slug + '/'} aria-label={data.linkLabel + ' — ' + data.projectName}>{data.linkLabel}</a>
-    </article>
-  ))}
-  <article class="story-row">
-    <p class="eyebrow">Independent collaboration · Prototype</p>
+    <p class="eyebrow">Collaboration · Prototype</p>
     <div>
       <h3>Business bank account applications</h3>
-      <p>I worked with a nontechnical partner to identify document checks we could automate and implemented part of the review workflow.</p>
+      <p>I worked with a nontechnical partner to identify document checks we could automate.</p>
     </div>
-    <a href="/experience/#independent">My contribution</a>
+    <a href="/experience/#independent">My role in the prototype</a>
   </article>
-  <h2 class="section-title">Operations and research</h2>
-  {supporting.map(({ slug, data }) => (
-    <article class="spread supporting">
-      <div>
-        <p class="eyebrow">{data.projectName} · {data.evidenceBasis}</p>
-        <h3>{data.title}</h3>
-        <p>{data.summary}</p>
-        <a href={'/projects/' + slug + '/'}>{data.linkLabel}</a>
-      </div>
-      {data.figures && <CaseFigure figure={data.figures[0]} />}
-    </article>
-  ))}
-  <h2 class="section-title">Project archive</h2>
-  {categories.map(category => (
-    <section class="entry">
-      <h3>{category}</h3>
+  <h2 class="section-title" id="archive" tabindex="-1">Project archive</h2>
+  {groups.map(({ title, entries }) => (
+    <details class="archive-group">
+      <summary>{title} ({entries.length})</summary>
       <ul>
-        {archive.filter(item => item.data.category === category).map(({ slug, data }) => (
-          <li><a href={'/projects/' + slug + '/'}>{data.title}</a> — {data.summary}</li>
+        {entries.map(({ slug, data }) => (
+          <li id={slug}>
+            <a href={'/projects/' + slug + '/'}>{data.projectName ?? data.title}</a>
+            {data.projectName && ' · ' + data.title}
+          </li>
         ))}
       </ul>
-    </section>
+    </details>
   ))}
 </BaseLayout>

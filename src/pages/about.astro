@@ -2,6 +2,7 @@
 import BaseLayout from '../components/layout/BaseLayout.astro';
 import CaseFigure from '../components/cases/CaseFigure.astro';
 import Publications from '../components/sections/Publications.astro';
+import { bankRole } from '../data/itsec';
 import profile from '../data/profile.json';
 import { education } from '../data/education.json';
 import { certifications } from '../data/certifications.json';
@@ -11,7 +12,7 @@ const degree = education[0];
   <header class="opening">
     <p class="eyebrow">{profile.title} · {profile.location}</p>
     <h1>{profile.name}</h1>
-    <p class="standfirst">At the bank, I often started with a question from someone looking at a report. Which record was missing, and where had it changed? I still start with one example. In <a href="/projects/procureflow/">ProcureFlow</a>, that might be a freight charge a buyer needs to check before approving an order. That’s where I want AI to help, with the original document close at hand.</p>
+    <p class="standfirst">At ITSEC Asia, I helped a bank’s fraud team investigate missing transactions and built reporting tools other engineers adopted. Today I build integrations and test how software handles exceptions, from a missing freight charge in <a href="/projects/procureflow/">ProcureFlow</a> to an impossible delivery date in <a href="/projects/releaseguard/">ReleaseGuard</a>.</p>
     <p class="link-row">
       <a href="/experience/">Full experience</a>
       <a href={profile.resume}>Résumé</a>
@@ -20,22 +21,22 @@ const degree = education[0];
   </header>
   <section class="entry">
     <h2>How I work</h2>
-    <p>Once we find where the result diverges from what a user expects, we agree on a change or a practical workaround. Before a release, I document how to roll it back and show users how to investigate the next issue.</p>
+    <p>I start with a record a user can point to. At the bank, I worked with staff to reproduce issues, tested changes with them and documented how to roll back a release. In <a href="/projects/fraudshield-rag/">FraudShield</a>, I applied the same approach to AI-assisted search. Analysts can check an answer against the source passages.</p>
   </section>
   <section class="entry">
     <h2>Tools I use</h2>
     <div>
-      <p>I used Postman, SAS and IBM Db2 in banking. Today I build review interfaces with React and TypeScript, APIs with FastAPI and PostgreSQL, and search tools with LangChain and Qdrant. I use Docker and GitHub Actions to package and test changes.</p>
+      <p>I used Postman, SAS Fraud Management and IBM Db2 in banking. Today I build review interfaces with React and TypeScript, APIs with FastAPI and PostgreSQL, and search tools with LangChain and Qdrant. I use Docker and GitHub Actions to package and test changes.</p>
       <p><a href="/projects/#independent">See the projects</a></p>
     </div>
   </section>
   <h2 class="section-title">Working with bank staff</h2>
-  <p class="muted">Two examples from my time as a Fraud Management Consultant (Resident Engineer) at <a href="/experience/">ITSEC Asia</a>.</p>
+  <p class="muted">{bankRole.title} at <a href="/experience/">ITSEC Asia</a> · {bankRole.dates}</p>
   <section class="spread supporting" id="reporting">
     <div>
       <h3>How did the monthly report become easier to prepare?</h3>
-      <p>I scheduled SQL extracts outside peak hours and wrote Python scripts to combine the daily files with application logs. The scripts filtered out non-transaction records and logged failures so engineers could see which runs needed attention.</p>
-      <p><strong>Other engineers used the scripts for their own reports.</strong> The output was ready for Excel. Reviewing and interpreting the figures was a separate step.</p>
+      <p><strong>Other engineers used my scripts to prepare Excel files for monthly reporting and one-off requests.</strong> I scheduled off-peak SQL extracts and wrote Python scripts that combined transaction data with application logs.</p>
+      <p>The scripts filtered out unrelated records and logged failures so engineers could identify runs that needed attention. The team reviewed and interpreted the figures separately.</p>
     </div>
     <CaseFigure figure={{ filename: 'reporting-workflow.svg', caption: 'Python prepares the files. Engineers review them separately.' }} eager />
   </section>

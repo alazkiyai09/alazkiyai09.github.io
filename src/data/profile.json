@@ -4,7 +4,9 @@
   "title": "Solutions & Implementation Engineer",
   "location": "Jakarta, Indonesia",
   "availability": "Open to relocation",
-  "intro": "I spent over three years at ITSEC Asia working with a bank’s fraud team. I traced missing transactions, built Python and SQL tools my teammates used and trained staff to investigate incidents. Today I build AI tools for purchasing and software testing.",
+  "intro": "I help teams connect systems, investigate production issues and automate reporting.",
+  "currentWork": "Today I build independent tools for purchase approvals, API testing and fraud investigations.",
+  "skills": ["Python", "SQL", "REST APIs", "Postman", "SAS Fraud Management"],
   "contact": { "email": "azka.alazkiyai@outlook.com" },
   "social": {
     "github": "https://github.com/alazkiyai09",
